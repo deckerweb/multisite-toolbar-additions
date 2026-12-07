@@ -8,7 +8,7 @@ Put your WordPress menu in the toolbar, alongside practical administration short
 
 I created Multisite Toolbar Additions in 2012 for my own needs. Since then, it has been part of every personal and client WordPress installation I manage, and it remains one of my favorite everyday helper plugins.
 
-**Release preparation:** Version 4.3.0 is prepared for approval. The latest published release remains [4.2.2](https://github.com/deckerweb/multisite-toolbar-additions/releases/tag/v4.2.2). The 4.3.0 download will follow after release approval. Compatibility checks include WordPress 7.2 RC5; this does not certify the forthcoming final Core release.
+Successfully tested with WordPress 7.2 RC5.
 
 ![Settings on a single WordPress site: toolbar menu, visibility, position and depth.](https://github.com/deckerweb/multisite-toolbar-additions/raw/master/assets/screenshots/settings-en.png)
 

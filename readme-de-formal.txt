@@ -19,7 +19,7 @@ Ihr WordPress-Menü in der Toolbar – ergänzt um praktische Schnellzugriffe f�
 
 Multisite Toolbar Additions habe ich 2012 für meinen eigenen Bedarf entwickelt. Seitdem gehört es zu jeder meiner privaten und Kundeninstallationen und ist bis heute eines meiner liebsten Helferplugins für den WordPress-Alltag.
 
-**Release-Vorbereitung:** Version 4.3.0 ist zur Freigabe vorbereitet. Die zuletzt veröffentlichte Version bleibt [4.2.2](https://github.com/deckerweb/multisite-toolbar-additions/releases/tag/v4.2.2). Der Download für 4.3.0 folgt nach der Release-Freigabe. Die Kompatibilitätsprüfung umfasst WordPress 7.2 RC5; sie ersetzt keine Prüfung des kommenden finalen Core-Releases.
+Erfolgreich mit WordPress 7.2 RC5 getestet.
 
 * Wählen Sie Quellwebsite und Menü unabhängig vom Theme. Zeigen Sie Haupteinträge einzeln oder gruppieren Sie sie unter dem Menünamen. Eine eigene Beschriftung ist optional.
 * Wählen Sie zuerst/zuletzt, vor/nach einem Bezugseintrag oder die rechte Seite. Zeigen Sie das Menü im Frontend, im WP-Admin oder in beiden. Wählen Sie eine bis zehn Kindebenen oder alle. Fehlt der Bezugseintrag, erscheint das Menü am Ende.

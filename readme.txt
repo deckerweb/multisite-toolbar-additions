@@ -19,7 +19,7 @@ Put your WordPress menu in the toolbar, alongside practical administration short
 
 I created Multisite Toolbar Additions in 2012 for my own needs. Since then, it has been part of every personal and client WordPress installation I manage, and it remains one of my favorite everyday helper plugins.
 
-**Release preparation:** Version 4.3.0 is prepared for approval. The latest published release remains [4.2.2](https://github.com/deckerweb/multisite-toolbar-additions/releases/tag/v4.2.2). The 4.3.0 download will follow after release approval. Compatibility checks include WordPress 7.2 RC5; this does not certify the forthcoming final Core release.
+Successfully tested with WordPress 7.2 RC5.
 
 * Select a source site and menu independently of your theme. Keep root entries separate or group them under the menu’s name. A custom label is optional.
 * Choose first/last, before/after a reference item or the right side. Show the menu on the frontend, in WP-Admin or both. Choose one to ten child levels, or all. Missing references fall back to the end.

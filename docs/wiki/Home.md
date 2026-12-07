@@ -13,9 +13,9 @@ Settings on a single WordPress site: toolbar menu, visibility, position and dept
 
 [Screenshot Deutsch](https://github.com/deckerweb/multisite-toolbar-additions/raw/master/assets/screenshots/settings-de.png)
 
-**Release preparation:** Version 4.3.0 is prepared for approval. The latest published release remains [4.2.2](https://github.com/deckerweb/multisite-toolbar-additions/releases/tag/v4.2.2). The 4.3.0 download will follow after release approval. Compatibility checks include WordPress 7.2 RC5; this does not certify the forthcoming final Core release.
+Successfully tested with WordPress 7.2 RC5.
 
-**Release-Vorbereitung:** Version 4.3.0 ist zur Freigabe vorbereitet. Die zuletzt veröffentlichte Version bleibt [4.2.2](https://github.com/deckerweb/multisite-toolbar-additions/releases/tag/v4.2.2). Der Download für 4.3.0 folgt nach der Release-Freigabe. Die Kompatibilitätsprüfung umfasst WordPress 7.2 RC5; sie ersetzt keine Prüfung des kommenden finalen Core-Releases.
+Erfolgreich mit WordPress 7.2 RC5 getestet.
 
 | English | Deutsch |
 | --- | --- |

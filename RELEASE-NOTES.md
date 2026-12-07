@@ -2,8 +2,6 @@
 
 ## English
 
-**Release preparation:** Version 4.3.0 is prepared for approval. The latest published release remains [4.2.2](https://github.com/deckerweb/multisite-toolbar-additions/releases/tag/v4.2.2). The 4.3.0 download will follow after release approval. Compatibility checks include WordPress 7.2 RC5; this does not certify the forthcoming final Core release.
-
 - **New:** Site Essentials shortcuts in Admin Tools open settings, PHP memory and system information, upload limits and website checks. Eligible network administrators can also open its network settings.
 - **New:** Saved block navigation can be selected as a toolbar source without being placed in a website template.
 - **New:** Choose which individual plugin integrations appear in the toolbar.
@@ -28,8 +26,6 @@
 - **Fixed:** Distinguish database read failures from missing settings and stop before writing.
 
 ## Deutsch
-
-**Release-Vorbereitung:** Version 4.3.0 ist zur Freigabe vorbereitet. Die zuletzt veröffentlichte Version bleibt [4.2.2](https://github.com/deckerweb/multisite-toolbar-additions/releases/tag/v4.2.2). Der Download für 4.3.0 folgt nach der Release-Freigabe. Die Kompatibilitätsprüfung umfasst WordPress 7.2 RC5; sie ersetzt keine Prüfung des kommenden finalen Core-Releases.
 
 - **Neu:** Site-Essentials-Verknüpfungen unter Admin-Werkzeuge öffnen Einstellungen, PHP-Speicher und Systeminformationen, Upload-Limits und Website-Prüfungen. Berechtigte Netzwerkadministratoren erreichen zusätzlich die Netzwerkeinstellungen.
 - **Neu:** Gespeicherte Block-Navigation kann ohne Einbindung in ein Website-Template als Toolbar-Quelle gewählt werden.

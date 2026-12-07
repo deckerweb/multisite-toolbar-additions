@@ -35,7 +35,7 @@ for lang in ['en','de']:
   for item in data['faq']:
    if item['group']==group:faq+='### '+item[lang]['question']+'\n\n'+item[lang]['answer']+'\n\n'
  (root/'docs/wiki'/('FAQ-Deutsch.md' if de else 'FAQ-English.md')).write_text(faq)
- full='# '+('Änderungsverlauf' if de else 'Changelog')+'\n\n[English](CHANGELOG.md) · [Deutsch](CHANGELOG-de.md)\n\n'+data['working_tree'][lang]+'\n\n'+changes(lang)
+ full='# '+('Änderungsverlauf' if de else 'Changelog')+'\n\n[English](CHANGELOG.md) · [Deutsch](CHANGELOG-de.md)\n\n'+data['compatibility_note'][lang]+'\n\n'+changes(lang)
  (root/'docs'/('CHANGELOG-de.md' if de else 'CHANGELOG.md')).write_text(full)
  wiki=full.replace('(CHANGELOG.md)','(Changelog-English.md)').replace('(CHANGELOG-de.md)','(Changelog-Deutsch.md)')
  (root/'docs/wiki'/('Changelog-Deutsch.md' if de else 'Changelog-English.md')).write_text(wiki)
@@ -43,7 +43,7 @@ for lang in ['en','de']:
  (root/'docs'/('changelog-full-de.txt' if de else 'changelog-full.txt')).write_text(changes(lang,wp=True))
  titles=['Kurzvorstellung','Auf einen Blick','Installation und erste Schritte','Hauptfunktionen','FAQ','Changelog','Über das Projekt','Hilfe und Sicherheit','Lizenz und Herkunft'] if de else ['About','At a glance','Installation and first steps','Main features','FAQ','Changelog','Project','Support and security','License and credits']
  def anchor(t):return t.lower().replace(' ','-')
- top='# Multisite Toolbar Additions\n\n![Multisite Toolbar Additions](assets-github/banner-'+lang+'-1280x640.png)\n\n## '+titles[0]+'\n\n**'+('Viele Sites. Ein Handgriff.' if de else 'Many sites. One move.')+'**\n\n'+'**'+data['scope'][lang]+'**\n\n'+intro[lang]+'\n\n'+data['about_history'][lang]+'\n\n**Version '+data['version']+' · WordPress 6.7+ · PHP 8.2+**\n\n'+data['working_tree'][lang]+'\n\n'
+ top='# Multisite Toolbar Additions\n\n![Multisite Toolbar Additions](assets-github/banner-'+lang+'-1280x640.png)\n\n## '+titles[0]+'\n\n**'+('Viele Sites. Ein Handgriff.' if de else 'Many sites. One move.')+'**\n\n'+'**'+data['scope'][lang]+'**\n\n'+intro[lang]+'\n\n'+data['about_history'][lang]+'\n\n**Version '+data['version']+' · WordPress 6.7+ · PHP 8.2+**\n\n'+data['compatibility_note'][lang]+'\n\n'
  top+='[English](README.md) · [Deutsch](README-de.md) · [Website](https://deckerwebplugins.com/'+lang+'/plugins/multisite-toolbar-additions/) · [Download]('+repo+'/releases/latest) · ['+faqtitle+']('+repo+'/wiki/FAQ-'+guide+')\n\n'
  top+=screenshot(data['screenshots'][0],lang)
  top+='## '+('Inhalt' if de else 'Contents')+'\n\n'+' · '.join('['+x+'](#'+anchor(x)+')' for x in titles[1:5]+['Screenshots']+titles[5:])+'\n\n'
@@ -63,7 +63,7 @@ for lang in ['en','de']:
  top+='## '+titles[8]+'\n\n© 2012–2026 David Decker – DECKERWEB. [GPL v2 or later](LICENSE).\n\n'+('Library und Updater: David Decker, GPL-2.0-or-later. Footer und Änderungsverlauf basieren auf den öffentlichen deckerweb Referenzplugins. Launch-Rail-Grafiken: David Decker, GPL-2.0-or-later; Manrope, SIL OFL 1.1. Quellen und Komponentenstände: [Gemeinsame Komponenten](docs/LIBRARIES-de.md).' if de else 'Library and Updater: David Decker, GPL-2.0-or-later. Footer and release history are based on public deckerweb reference plugins. Launch Rail artwork: David Decker, GPL-2.0-or-later; Manrope, SIL OFL 1.1. Sources and component versions: [Shared components](docs/LIBRARIES.md).')+'\n'
  (root/('README-de.md' if de else 'README.md')).write_text(top)
  # Directory-compatible format remains available for this direct-distribution plugin.
- txt='=== Multisite Toolbar Additions ===\nContributors: ddecker\nDonate link: https://paypal.me/deckerweb\nTags: toolbar, admin bar, multisite, navigation\nRequires at least: 6.7\nTested up to: 7.2\nRequires PHP: 8.2\nStable tag: '+data['version']+'\nLicense: GPLv2 or later\nLicense URI: https://www.gnu.org/licenses/gpl-2.0.html\n\n'+('WordPress-Menüs und Verwaltungsverknüpfungen in der Toolbar.' if de else 'WordPress menus and useful administration shortcuts in the toolbar.')+'\n\n== Description ==\n\n'+'**'+data['scope'][lang]+'**\n\n'+intro[lang]+'\n\n'+data['about_history'][lang]+'\n\n'+data['working_tree'][lang]+'\n\n'+'\n'.join('* '+v for k,v in features[lang])+'\n\n== Installation ==\n\n'+install[lang]+'\n\n== Frequently Asked Questions ==\n\n'
+ txt='=== Multisite Toolbar Additions ===\nContributors: ddecker\nDonate link: https://paypal.me/deckerweb\nTags: toolbar, admin bar, multisite, navigation\nRequires at least: 6.7\nTested up to: 7.2\nRequires PHP: 8.2\nStable tag: '+data['version']+'\nLicense: GPLv2 or later\nLicense URI: https://www.gnu.org/licenses/gpl-2.0.html\n\n'+('WordPress-Menüs und Verwaltungsverknüpfungen in der Toolbar.' if de else 'WordPress menus and useful administration shortcuts in the toolbar.')+'\n\n== Description ==\n\n'+'**'+data['scope'][lang]+'**\n\n'+intro[lang]+'\n\n'+data['about_history'][lang]+'\n\n'+data['compatibility_note'][lang]+'\n\n'+'\n'.join('* '+v for k,v in features[lang])+'\n\n== Installation ==\n\n'+install[lang]+'\n\n== Frequently Asked Questions ==\n\n'
  for i in short:txt+='= '+data['faq'][i][lang]['question']+' =\n\n'+data['faq'][i][lang]['answer']+'\n\n'
  txt+=faqtitle+': '+repo+'/wiki/FAQ-'+guide+'\n\n== Screenshots ==\n\n'+''.join(str(i+1)+'. '+shot[lang]+'\n' for i,shot in enumerate(data['screenshots']))+'\n== Changelog ==\n\n'+changes(lang,data['releases'][:7],wp=True)+'\n== Upgrade Notice ==\n\n= '+data['version']+' =\n'+('Site-Essentials-Verknüpfungen und die Katalogposition in der Toolbar verbessert. Einstellungen und WordPress-Menüs bleiben erhalten.' if de else 'Adds Site Essentials shortcuts and improves the catalog position in the toolbar. Settings and WordPress menus are retained.')+'\n\n== Credits ==\n\nDavid Decker – DECKERWEB, GPL-2.0-or-later.\n'+repo+'/blob/master/docs/LIBRARIES'+suffix+'.md\n'
  (root/('readme-de.txt' if de else 'readme.txt')).write_text(txt)
@@ -73,7 +73,7 @@ for lang in ['en','de']:
    formal=formal.replace(source,target)
   (root/'readme-de-formal.txt').write_text(formal)
 
- guide_text='# '+('Anleitung' if de else 'Guide')+'\n\n[English](English.md) · [Deutsch](Deutsch.md) · ['+faqtitle+'](FAQ-'+guide+'.md) · [Home](Home.md)\n\n'+'**'+data['scope'][lang]+'**\n\n'+intro[lang]+'\n\n'+data['about_history'][lang]+'\n\n'+data['working_tree'][lang]+'\n\n'+screenshot(data['screenshots'][0],lang,True)+'## '+titles[2]+'\n\n'+install[lang]+'\n\n'
+ guide_text='# '+('Anleitung' if de else 'Guide')+'\n\n[English](English.md) · [Deutsch](Deutsch.md) · ['+faqtitle+'](FAQ-'+guide+'.md) · [Home](Home.md)\n\n'+'**'+data['scope'][lang]+'**\n\n'+intro[lang]+'\n\n'+data['about_history'][lang]+'\n\n'+data['compatibility_note'][lang]+'\n\n'+screenshot(data['screenshots'][0],lang,True)+'## '+titles[2]+'\n\n'+install[lang]+'\n\n'
  for i,(k,v) in enumerate(features[lang]):
   guide_text+='## '+k+'\n\n'+v+'\n\n'
   shot={2:'uploader',5:'preview',8:'navigation',10:'transfer',12:'icons'}.get(i)
@@ -95,4 +95,4 @@ for path in [root/"README.md",root/"README-de.md",root/"readme.txt",root/"readme
 
 # Keep a current settings image near the top of the bilingual Wiki entry point.
 p=root/'docs/wiki/Home.md'
-text=p.read_text();text=text.replace('| English | Deutsch |',screenshot(data['screenshots'][0],'en',True)+'[Screenshot Deutsch]('+repo+'/raw/master/assets/screenshots/'+data['screenshots'][0]['file']+'-de.png)\n\n'+data['working_tree']['en']+'\n\n'+data['working_tree']['de']+'\n\n| English | Deutsch |',1);p.write_text(text)
+text=p.read_text();text=text.replace('| English | Deutsch |',screenshot(data['screenshots'][0],'en',True)+'[Screenshot Deutsch]('+repo+'/raw/master/assets/screenshots/'+data['screenshots'][0]['file']+'-de.png)\n\n'+data['compatibility_note']['en']+'\n\n'+data['compatibility_note']['de']+'\n\n| English | Deutsch |',1);p.write_text(text)

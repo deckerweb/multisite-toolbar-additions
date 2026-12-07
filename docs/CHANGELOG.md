@@ -2,7 +2,7 @@
 
 [English](CHANGELOG.md) · [Deutsch](CHANGELOG-de.md)
 
-**Release preparation:** Version 4.3.0 is prepared for approval. The latest published release remains [4.2.2](https://github.com/deckerweb/multisite-toolbar-additions/releases/tag/v4.2.2). The 4.3.0 download will follow after release approval. Compatibility checks include WordPress 7.2 RC5; this does not certify the forthcoming final Core release.
+Successfully tested with WordPress 7.2 RC5.
 
 ### 4.3.0 · 2026-12-07
 
@@ -80,7 +80,7 @@
 - **New:** Git Updater and DevKit Pro shortcuts are supported; Git Updater can install and update this plugin.
 - **Improved:** German language resources include native PHP translation catalogs.
 
-### 3.0.0 · 2025-03
+### 3.0.0 · 2025-03-14
 
 - **Improved:** Administration shortcuts use a smaller set of current integrations.
 - **Misc:** The restricted website-administrator menu, obsolete integrations and the former recommendations library were removed; the shared super-administrator menu remains.

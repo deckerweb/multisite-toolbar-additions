@@ -74,7 +74,7 @@
 * Neu: Verknüpfungen für Git Updater und DevKit Pro werden unterstützt; Git Updater kann dieses Plugin installieren und aktualisieren.
 * Verbessert: Deutsche Sprachdateien enthalten native PHP-Übersetzungskataloge.
 
-= 3.0.0 · 2025-03 =
+= 3.0.0 · 2025-03-14 =
 
 * Verbessert: Die Verwaltungsverknüpfungen verwenden eine kleinere Auswahl aktueller Integrationen.
 * Sonstiges: Das eingeschränkte Website-Administrator-Menü, veraltete Integrationen und die frühere Empfehlungs-Library wurden entfernt; das gemeinsame Super-Administrator-Menü bleibt erhalten.

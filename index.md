@@ -17,9 +17,9 @@ Toolbar-Menüs aus klassischen Menüs oder gespeicherter Block-Navigation konfig
 
 ![Toolbar settings](assets/screenshots/settings-en.png)
 
-**4.3.0 is prepared for approval. The latest published download remains 4.2.2.**
+**Successfully tested with WordPress 7.2 RC5.**
 
-**4.3.0 ist zur Freigabe vorbereitet. Der zuletzt veröffentlichte Download bleibt 4.2.2.**
+**Erfolgreich mit WordPress 7.2 RC5 getestet.**
 
 | English | Deutsch |
 | --- | --- |

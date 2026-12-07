@@ -1,9 +1,5 @@
 {
   "version": "4.3.0",
-  "working_tree": {
-    "en": "**Release preparation:** Version 4.3.0 is prepared for approval. The latest published release remains [4.2.2](https://github.com/deckerweb/multisite-toolbar-additions/releases/tag/v4.2.2). The 4.3.0 download will follow after release approval. Compatibility checks include WordPress 7.2 RC5; this does not certify the forthcoming final Core release.",
-    "de": "**Release-Vorbereitung:** Version 4.3.0 ist zur Freigabe vorbereitet. Die zuletzt veröffentlichte Version bleibt [4.2.2](https://github.com/deckerweb/multisite-toolbar-additions/releases/tag/v4.2.2). Der Download für 4.3.0 folgt nach der Release-Freigabe. Die Kompatibilitätsprüfung umfasst WordPress 7.2 RC5; sie ersetzt keine Prüfung des kommenden finalen Core-Releases."
-  },
   "releases": [
     {
       "version": "4.3.0",
@@ -324,7 +320,7 @@
     },
     {
       "version": "3.0.0",
-      "date": "2025-03",
+      "date": "2025-03-14",
       "items": [
         {
           "category": "Improved",
@@ -1124,5 +1120,9 @@
       "en": "Upload a plugin ZIP with clear selection, review and installation steps.",
       "de": "Eine Plugin-ZIP mit klaren Schritten für Auswahl, Prüfung und Installation hochladen."
     }
-  ]
+  ],
+  "compatibility_note": {
+    "en": "Successfully tested with WordPress 7.2 RC5.",
+    "de": "Erfolgreich mit WordPress 7.2 RC5 getestet."
+  }
 }

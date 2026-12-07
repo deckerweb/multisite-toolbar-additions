@@ -14,7 +14,7 @@ I created Multisite Toolbar Additions in 2012 for my own needs. Since then, it h
 
 **Version 4.3.0 · WordPress 6.7+ · PHP 8.2+**
 
-**Release preparation:** Version 4.3.0 is prepared for approval. The latest published release remains [4.2.2](https://github.com/deckerweb/multisite-toolbar-additions/releases/tag/v4.2.2). The 4.3.0 download will follow after release approval. Compatibility checks include WordPress 7.2 RC5; this does not certify the forthcoming final Core release.
+Successfully tested with WordPress 7.2 RC5.
 
 [English](README.md) · [Deutsch](README-de.md) · [Website](https://deckerwebplugins.com/en/plugins/multisite-toolbar-additions/) · [Download](https://github.com/deckerweb/multisite-toolbar-additions/releases/latest) · [FAQ by topic](https://github.com/deckerweb/multisite-toolbar-additions/wiki/FAQ-English)
 
