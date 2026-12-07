@@ -7,7 +7,7 @@
 - **New:** Choose which individual plugin integrations appear in the toolbar.
 - **New:** Export portable settings as JSON and review an import before applying it.
 - **New:** Optional shortcuts in the native WordPress command palette.
-- **New:** Optional read-only assistant diagnostics through deckerweb Abilities, disabled by default.
+- **New:** Optional read-only diagnostics for AI assistants via deckerweb Abilities, disabled by default.
 - **New:** Create independent block navigation directly in toolbar settings without changing a header or template.
 - **New:** Eight original SVG icons and text, icon-and-text or icon-only display for a shared toolbar entry or a single menu root.
 - **Improved:** Plugin information links lead to the appropriate English or German product website.
@@ -32,7 +32,7 @@
 - **Neu:** Einzeln auswählen, welche Plugin-Integrationen in der Toolbar erscheinen.
 - **Neu:** Übertragbare Einstellungen als JSON exportieren und einen Import vor der Übernahme prüfen.
 - **Neu:** Optionale Verknüpfungen in der nativen WordPress-Befehlspalette.
-- **Neu:** Optionale rein lesende Assistenz-Diagnose über deckerweb Abilities, standardmäßig deaktiviert.
+- **Neu:** Optionale rein lesende Diagnose für KI-Assistenten über deckerweb Abilities, standardmäßig deaktiviert.
 - **Neu:** Eigenständige Block-Navigation direkt in den Toolbar-Einstellungen anlegen, ohne Header oder Templates zu verändern.
 - **Neu:** Acht eigene SVG-Icons und die Darstellung als Text, Icon und Text oder nur Icon für einen gemeinsamen Toolbar-Eintrag oder einen einzelnen Stamm-Eintrag.
 - **Verbessert:** Plugin-Informationen verlinken auf die passende englische oder deutsche Produktwebsite.

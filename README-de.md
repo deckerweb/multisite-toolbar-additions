@@ -164,7 +164,7 @@ Eine Plugin-ZIP mit klaren Schritten für Auswahl, Prüfung und Installation hoc
 - **Neu:** Einzeln auswählen, welche Plugin-Integrationen in der Toolbar erscheinen.
 - **Neu:** Übertragbare Einstellungen als JSON exportieren und einen Import vor der Übernahme prüfen.
 - **Neu:** Optionale Verknüpfungen in der nativen WordPress-Befehlspalette.
-- **Neu:** Optionale rein lesende Assistenz-Diagnose über deckerweb Abilities, standardmäßig deaktiviert.
+- **Neu:** Optionale rein lesende Diagnose für KI-Assistenten über deckerweb Abilities, standardmäßig deaktiviert.
 - **Neu:** Eigenständige Block-Navigation direkt in den Toolbar-Einstellungen anlegen, ohne Header oder Templates zu verändern.
 - **Neu:** Acht eigene SVG-Icons und die Darstellung als Text, Icon und Text oder nur Icon für einen gemeinsamen Toolbar-Eintrag oder einen einzelnen Stamm-Eintrag.
 - **Verbessert:** Plugin-Informationen verlinken auf die passende englische oder deutsche Produktwebsite.

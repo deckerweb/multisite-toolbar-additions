@@ -52,8 +52,8 @@
         },
         {
           "category": "New",
-          "en": "Optional read-only assistant diagnostics through deckerweb Abilities, disabled by default.",
-          "de": "Optionale rein lesende Assistenz-Diagnose über deckerweb Abilities, standardmäßig deaktiviert."
+          "en": "Optional read-only diagnostics for AI assistants via deckerweb Abilities, disabled by default.",
+          "de": "Optionale rein lesende Diagnose für KI-Assistenten über deckerweb Abilities, standardmäßig deaktiviert."
         },
         {
           "category": "Improved",

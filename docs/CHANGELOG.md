@@ -11,7 +11,7 @@ Successfully tested with WordPress 7.2 RC5.
 - **New:** Choose which individual plugin integrations appear in the toolbar.
 - **New:** Export portable settings as JSON and review an import before applying it.
 - **New:** Optional shortcuts in the native WordPress command palette.
-- **New:** Optional read-only assistant diagnostics through deckerweb Abilities, disabled by default.
+- **New:** Optional read-only diagnostics for AI assistants via deckerweb Abilities, disabled by default.
 - **New:** Create independent block navigation directly in toolbar settings without changing a header or template.
 - **New:** Eight original SVG icons and text, icon-and-text or icon-only display for a shared toolbar entry or a single menu root.
 - **Improved:** Plugin information links lead to the appropriate English or German product website.
