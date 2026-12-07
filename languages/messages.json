@@ -1196,8 +1196,8 @@
     "de_DE_formal": "Admin-Werkzeuge"
   },
   "Administration only": {
-    "de_DE": "Nur in der Verwaltung",
-    "de_DE_formal": "Nur in der Verwaltung"
+    "de_DE": "Nur im WP-Admin",
+    "de_DE_formal": "Nur im WP-Admin"
   },
   "Administrators": {
     "de_DE": "Administratoren",
@@ -1420,8 +1420,8 @@
     "de_DE_formal": "Links an erster Stelle"
   },
   "Frontend and administration": {
-    "de_DE": "Website und Verwaltung",
-    "de_DE_formal": "Website und Verwaltung"
+    "de_DE": "Website und WP-Admin",
+    "de_DE_formal": "Website und WP-Admin"
   },
   "Frontend only": {
     "de_DE": "Nur auf der Website",
@@ -1596,8 +1596,8 @@
     "de_DE_formal": "Netzwerk-Themes"
   },
   "Network administration and network New menu": {
-    "de_DE": "Netzwerkverwaltung und Netzwerk-Menü „Neu“",
-    "de_DE_formal": "Netzwerkverwaltung und Netzwerk-Menü „Neu“"
+    "de_DE": "Netzwerk-Admin und Netzwerk-Menü „Neu“",
+    "de_DE_formal": "Netzwerk-Admin und Netzwerk-Menü „Neu“"
   },
   "Network-activate this plugin or activate it on the source website before selecting that menu.": {
     "de_DE": "Aktiviere dieses Plugin netzwerkweit oder auf der Quellwebsite, bevor du deren Menü auswählst.",
@@ -1616,8 +1616,8 @@
     "de_DE_formal": "Es sind keine erreichbaren Haupteinträge vorhanden. Prüfen Sie die übergeordneten Einträge im WordPress-Menü."
   },
   "No source menu is available. Choose an existing menu, or assign one to the legacy toolbar location.": {
-    "de_DE": "Es ist kein Quellmenü verfügbar. Wähle ein bestehendes Menü oder weise eines der bisherigen Toolbar-Menüposition zu.",
-    "de_DE_formal": "Es ist kein Quellmenü verfügbar. Wählen Sie ein bestehendes Menü oder weisen Sie eines der bisherigen Toolbar-Menüposition zu."
+    "de_DE": "Es ist kein Quellmenü verfügbar. Wähle ein bestehendes Menü oder verwende die bisherige Toolbar-Zuweisung.",
+    "de_DE_formal": "Es ist kein Quellmenü verfügbar. Wählen Sie ein bestehendes Menü oder verwenden Sie die bisherige Toolbar-Zuweisung."
   },
   "Off by default. Deactivation keeps your data. Uninstall always clears this plugin’s update cache. This option deletes toolbar settings for this site or network; WordPress menus, installed plugins and shared Library data are not deleted by it.": {
     "de_DE": "Standardmäßig aus. Deaktivierung erhält deine Daten. Deinstallation leert immer den Updatecache dieses Plugins. Diese Option löscht Toolbar-Einstellungen für diese Website bzw. das Netzwerk; WordPress-Menüs, installierte Plugins und gemeinsame Library-Daten werden dadurch nicht gelöscht.",
@@ -1968,8 +1968,8 @@
     "de_DE_formal": "Dieses Release benötigt eine neuere WordPress- oder PHP-Version. Die installierte Version bleibt erhalten."
   },
   "This site-only activation manages network toolbar settings from this website. Network-activate this plugin to use its Library in Network Admin.": {
-    "de_DE": "Bei dieser Einzelaktivierung verwaltest du die Netzwerk-Toolbar-Einstellungen von dieser Website aus. Aktiviere das Plugin netzwerkweit, um seine Library in der Netzwerkverwaltung zu nutzen.",
-    "de_DE_formal": "Bei dieser Einzelaktivierung verwalten Sie die Netzwerk-Toolbar-Einstellungen von dieser Website aus. Aktivieren Sie das Plugin netzwerkweit, um seine Library in der Netzwerkverwaltung zu nutzen."
+    "de_DE": "Bei dieser Einzelaktivierung verwaltest du die Netzwerk-Toolbar-Einstellungen von dieser Website aus. Aktiviere das Plugin netzwerkweit, um seine Library in der Netzwerk-Admin zu nutzen.",
+    "de_DE_formal": "Bei dieser Einzelaktivierung verwalten Sie die Netzwerk-Toolbar-Einstellungen von dieser Website aus. Aktivieren Sie das Plugin netzwerkweit, um seine Library in der Netzwerk-Admin zu nutzen."
   },
   "This view describes the saved settings. The preview does not change your menu, grant access to destinations, or override personal toolbar visibility.": {
     "de_DE": "Diese Ansicht zeigt die gespeicherten Einstellungen. Die Vorschau verändert dein Menü nicht, erteilt keine Zugriffsrechte auf verlinkte Seiten und setzt die persönliche Toolbar-Sichtbarkeit nicht außer Kraft.",
@@ -1980,8 +1980,8 @@
     "de_DE_formal": "Toolbar-Erweiterungen"
   },
   "Toolbar Menu (legacy location)": {
-    "de_DE": "Toolbar-Menü (bisherige Menüposition)",
-    "de_DE_formal": "Toolbar-Menü (bisherige Menüposition)"
+    "de_DE": "Toolbar-Menü (bisherige Zuweisung)",
+    "de_DE_formal": "Toolbar-Menü (bisherige Zuweisung)"
   },
   "Toolbar Settings": {
     "de_DE": "Toolbar-Einstellungen",
@@ -2000,8 +2000,8 @@
     "de_DE_formal": "Toolbar-Einstellungen"
   },
   "Toolbox": {
-    "de_DE": "Werkzeugkasten",
-    "de_DE_formal": "Werkzeugkasten"
+    "de_DE": "Werkzeugkoffer",
+    "de_DE_formal": "Werkzeugkoffer"
   },
   "Tools icon": {
     "de_DE": "Icon der Werkzeuge",
@@ -2140,8 +2140,8 @@
     "de_DE_formal": "Website"
   },
   "Website administration, content types and Site Health": {
-    "de_DE": "Website-Verwaltung, Inhaltstypen und Website-Zustand",
-    "de_DE_formal": "Website-Verwaltung, Inhaltstypen und Website-Zustand"
+    "de_DE": "WP-Admin, Inhaltstypen und Website-Zustand",
+    "de_DE_formal": "WP-Admin, Inhaltstypen und Website-Zustand"
   },
   "Website name": {
     "de_DE": "Website-Name",
@@ -2206,5 +2206,501 @@
   "Shared uploader": {
     "de_DE": "Gemeinsamer Uploader",
     "de_DE_formal": "Gemeinsamer Uploader"
+  },
+  "PHP Memory and System Information": {
+    "de_DE": "PHP-Speicher und Systeminformationen",
+    "de_DE_formal": "PHP-Speicher und Systeminformationen"
+  },
+  "Upload Limits": {
+    "de_DE": "Upload-Limits",
+    "de_DE_formal": "Upload-Limits"
+  },
+  "Website Checks": {
+    "de_DE": "Website-Prüfungen",
+    "de_DE_formal": "Website-Prüfungen"
+  },
+  "Check previous result": {
+    "de_DE": "Vorheriges Ergebnis prüfen",
+    "de_DE_formal": "Vorheriges Ergebnis prüfen"
+  },
+  "Creates a proposal only; does not apply the domain change. Give review_url to the user for personal review in their signed-in browser. Never open or submit the confirmation on their behalf. After confirmation call the matching -apply ability with proposal_id and one stable 32-character lowercase hexadecimal request_id.": {
+    "de_DE": "Erstellt nur einen Vorschlag und wendet die fachliche Änderung noch nicht an. Gib review_url zur persönlichen Prüfung im angemeldeten Browser an den Benutzer weiter. Öffne oder bestätige das Formular niemals für ihn. Rufe nach seiner Bestätigung die zugehörige -apply-Funktion mit proposal_id und einer gleichbleibenden request_id aus 32 kleinen Hexzeichen auf.",
+    "de_DE_formal": "Erstellt nur einen Vorschlag und wendet die fachliche Änderung noch nicht an. Geben Sie review_url zur persönlichen Prüfung im angemeldeten Browser an den Benutzer weiter. Öffnen oder bestätigen Sie das Formular niemals für ihn. Rufen Sie nach seiner Bestätigung die zugehörige -apply-Funktion mit proposal_id und einer gleichbleibenden request_id aus 32 kleinen Hexzeichen auf."
+  },
+  "Applies only the exact proposal previously confirmed by the user in their browser. Keep the same request_id for retries. On uncertain outcome query the matching -result ability; never create or execute a replacement change automatically.": {
+    "de_DE": "Wendet ausschließlich den zuvor im Browser bestätigten Vorschlag an. Verwende bei Wiederholungen dieselbe request_id. Frage bei unklarem Ausgang die zugehörige -result-Funktion ab; erstelle oder führe nicht automatisch eine Ersatzänderung aus.",
+    "de_DE_formal": "Wendet ausschließlich den zuvor im Browser bestätigten Vorschlag an. Verwenden Sie bei Wiederholungen dieselbe request_id. Fragen Sie bei unklarem Ausgang die zugehörige -result-Funktion ab; erstellen oder führen Sie nicht automatisch eine Ersatzänderung aus."
+  },
+  "Checks a previous application attempt using its original proposal_id and request_id. Never repeats the domain change. An indeterminate outcome requires review rather than another application attempt.": {
+    "de_DE": "Prüft einen bisherigen Anwendungsversuch mit dessen ursprünglicher proposal_id und request_id. Wiederholt die fachliche Änderung niemals. Ein unklarer Ausgang erfordert Prüfung statt eines weiteren Anwendungsversuchs.",
+    "de_DE_formal": "Prüft einen bisherigen Anwendungsversuch mit dessen ursprünglicher proposal_id und request_id. Wiederholt die fachliche Änderung niemals. Ein unklarer Ausgang erfordert Prüfung statt eines weiteren Anwendungsversuchs."
+  },
+  "Too many proposals. Please wait before creating another.": {
+    "de_DE": "Zu viele Vorschläge. Bitte warte, bevor du einen weiteren erstellst.",
+    "de_DE_formal": "Zu viele Vorschläge. Bitte warten Sie, bevor Sie einen weiteren erstellen."
+  },
+  "This operation is not permitted for the current account and website.": {
+    "de_DE": "Dieser Vorgang ist für das aktuelle Konto und diese Website nicht erlaubt.",
+    "de_DE_formal": "Dieser Vorgang ist für das aktuelle Konto und diese Website nicht erlaubt."
+  },
+  "The request contains invalid values.": {
+    "de_DE": "Die Anfrage enthält ungültige Werte.",
+    "de_DE_formal": "Die Anfrage enthält ungültige Werte."
+  },
+  "The operation could not be completed.": {
+    "de_DE": "Der Vorgang konnte nicht abgeschlossen werden.",
+    "de_DE_formal": "Der Vorgang konnte nicht abgeschlossen werden."
+  },
+  "The operation returned an invalid result.": {
+    "de_DE": "Der Vorgang hat ein ungültiges Ergebnis zurückgegeben.",
+    "de_DE_formal": "Der Vorgang hat ein ungültiges Ergebnis zurückgegeben."
+  },
+  "The proposed change could not be stored.": {
+    "de_DE": "Der Änderungsvorschlag konnte nicht gespeichert werden.",
+    "de_DE_formal": "Der Änderungsvorschlag konnte nicht gespeichert werden."
+  },
+  "The state changed. Create and review a new proposal.": {
+    "de_DE": "Der Zustand hat sich geändert. Erstelle einen neuen Vorschlag und prüfe ihn.",
+    "de_DE_formal": "Der Zustand hat sich geändert. Erstellen Sie einen neuen Vorschlag und prüfen Sie ihn."
+  },
+  "The confirmation is missing, expired or already used.": {
+    "de_DE": "Die Bestätigung fehlt, ist abgelaufen oder bereits verwendet worden.",
+    "de_DE_formal": "Die Bestätigung fehlt, ist abgelaufen oder bereits verwendet worden."
+  },
+  "The outcome is uncertain. Do not repeat the change without checking its result.": {
+    "de_DE": "Das Ergebnis ist unklar. Prüfe das Ergebnis, bevor du die Änderung erneut veranlasst.",
+    "de_DE_formal": "Das Ergebnis ist unklar. Prüfen Sie das Ergebnis, bevor Sie die Änderung erneut veranlassen."
+  },
+  "Review proposed change": {
+    "de_DE": "Änderungsvorschlag prüfen",
+    "de_DE_formal": "Änderungsvorschlag prüfen"
+  },
+  "Review the exact changes below. Confirmation permits this proposal once and does not execute it.": {
+    "de_DE": "Prüfe die folgenden konkreten Änderungen. Die Bestätigung erlaubt diesen Vorschlag einmalig und führt ihn noch nicht aus.",
+    "de_DE_formal": "Prüfen Sie die folgenden konkreten Änderungen. Die Bestätigung erlaubt diesen Vorschlag einmalig und führt ihn noch nicht aus."
+  },
+  "I approve exactly this proposed change.": {
+    "de_DE": "Ich stimme genau dieser vorgeschlagenen Änderung zu.",
+    "de_DE_formal": "Ich stimme genau dieser vorgeschlagenen Änderung zu."
+  },
+  "Confirm proposal": {
+    "de_DE": "Vorschlag bestätigen",
+    "de_DE_formal": "Vorschlag bestätigen"
+  },
+  "Cancel proposal": {
+    "de_DE": "Vorschlag verwerfen",
+    "de_DE_formal": "Vorschlag verwerfen"
+  },
+  "The proposal is confirmed. It has not been applied.": {
+    "de_DE": "Der Vorschlag ist bestätigt. Er wurde noch nicht angewendet.",
+    "de_DE_formal": "Der Vorschlag ist bestätigt. Er wurde noch nicht angewendet."
+  },
+  "The proposal was cancelled. Nothing was applied.": {
+    "de_DE": "Der Vorschlag wurde verworfen. Es wurde nichts angewendet.",
+    "de_DE_formal": "Der Vorschlag wurde verworfen. Es wurde nichts angewendet."
+  },
+  "Setting": {
+    "de_DE": "Einstellung",
+    "de_DE_formal": "Einstellung"
+  },
+  "Before": {
+    "de_DE": "Bisher",
+    "de_DE_formal": "Bisher"
+  },
+  "After": {
+    "de_DE": "Danach",
+    "de_DE_formal": "Danach"
+  },
+  "Effects": {
+    "de_DE": "Auswirkungen",
+    "de_DE_formal": "Auswirkungen"
+  },
+  "Please note": {
+    "de_DE": "Bitte beachten",
+    "de_DE_formal": "Bitte beachten"
+  },
+  "Valid until": {
+    "de_DE": "Gültig bis",
+    "de_DE_formal": "Gültig bis"
+  },
+  "Apply confirmed change": {
+    "de_DE": "Bestätigte Änderung anwenden",
+    "de_DE_formal": "Bestätigte Änderung anwenden"
+  },
+  "A circular navigation reference was skipped.": {
+    "de_DE": "Ein zyklischer Navigationsverweis wurde übersprungen.",
+    "de_DE_formal": "Ein zyklischer Navigationsverweis wurde übersprungen."
+  },
+  "Add shortcuts to the WordPress command palette": {
+    "de_DE": "Verknüpfungen zur WordPress-Befehlspalette hinzufügen",
+    "de_DE_formal": "Verknüpfungen zur WordPress-Befehlspalette hinzufügen"
+  },
+  "All detected integration links are disabled by the main switch.": {
+    "de_DE": "Alle erkannten Integrationslinks sind durch den Hauptschalter deaktiviert.",
+    "de_DE_formal": "Alle erkannten Integrationslinks sind durch den Hauptschalter deaktiviert."
+  },
+  "Allow read-only assistant diagnostics": {
+    "de_DE": "Rein lesende Assistenz-Diagnose erlauben",
+    "de_DE_formal": "Rein lesende Assistenz-Diagnose erlauben"
+  },
+  "Assistant access is optional and requires WordPress 6.9 or newer. It cannot change settings, menus or installations.": {
+    "de_DE": "Der Assistenz-Zugang ist optional und benötigt WordPress ab 6.9. Er kann keine Einstellungen, Menüs oder Installationen verändern.",
+    "de_DE_formal": "Der Assistenz-Zugang ist optional und benötigt WordPress ab 6.9. Er kann keine Einstellungen, Menüs oder Installationen verändern."
+  },
+  "Block navigation": {
+    "de_DE": "Block-Navigation",
+    "de_DE_formal": "Block-Navigation"
+  },
+  "Classic menu": {
+    "de_DE": "Klassisches Menü",
+    "de_DE_formal": "Klassisches Menü"
+  },
+  "Configure toolbar": {
+    "de_DE": "Toolbar konfigurieren",
+    "de_DE_formal": "Toolbar konfigurieren"
+  },
+  "Currently saved": {
+    "de_DE": "Aktuell gespeichert",
+    "de_DE_formal": "Aktuell gespeichert"
+  },
+  "Destination menu": {
+    "de_DE": "Zielmenü",
+    "de_DE_formal": "Zielmenü"
+  },
+  "Detected": {
+    "de_DE": "Erkannt",
+    "de_DE_formal": "Erkannt"
+  },
+  "Download settings JSON": {
+    "de_DE": "Einstellungen als JSON herunterladen",
+    "de_DE_formal": "Einstellungen als JSON herunterladen"
+  },
+  "Edit toolbar source menu": {
+    "de_DE": "Quellmenü der Toolbar bearbeiten",
+    "de_DE_formal": "Quellmenü der Toolbar bearbeiten"
+  },
+  "Choose a valid MSTBA settings JSON file, at most 64 KB.": {
+    "de_DE": "Wähle eine gültige MSTBA-Einstellungsdatei im JSON-Format mit höchstens 64 KB.",
+    "de_DE_formal": "Wählen Sie eine gültige MSTBA-Einstellungsdatei im JSON-Format mit höchstens 64 KB."
+  },
+  "Choose which detected tools may appear. The main integrations switch, target permissions and availability still apply.": {
+    "de_DE": "Wähle, welche erkannten Werkzeuge erscheinen dürfen. Der Hauptschalter, die Zugriffsrechte und die Verfügbarkeit gelten weiterhin.",
+    "de_DE_formal": "Wählen Sie, welche erkannten Werkzeuge erscheinen dürfen. Der Hauptschalter, die Zugriffsrechte und die Verfügbarkeit gelten weiterhin."
+  },
+  "Export preferences without menu IDs, website IDs or assistant grants. Import first shows a comparison and uses the configured source website; choose its destination menu before saving.": {
+    "de_DE": "Exportiert Einstellungen ohne Menü-IDs, Website-IDs oder Assistenz-Freigaben. Der Import zeigt zuerst einen Vergleich und verwendet die eingestellte Quellwebsite. Wähle deren Zielmenü vor dem Speichern.",
+    "de_DE_formal": "Exportiert Einstellungen ohne Menü-IDs, Website-IDs oder Assistenz-Freigaben. Der Import zeigt zuerst einen Vergleich und verwendet die eingestellte Quellwebsite. Wählen Sie deren Zielmenü vor dem Speichern."
+  },
+  "Hidden by your integration preferences: %s": {
+    "de_DE": "Durch deine Integrationsauswahl ausgeblendet: %s",
+    "de_DE_formal": "Durch Ihre Integrationsauswahl ausgeblendet: %s"
+  },
+  "Home": {
+    "de_DE": "Startseite",
+    "de_DE_formal": "Startseite"
+  },
+  "I reviewed the current settings and want to save these changes.": {
+    "de_DE": "Ich habe die aktuellen Einstellungen geprüft und möchte diese Änderungen speichern.",
+    "de_DE_formal": "Ich habe die aktuellen Einstellungen geprüft und möchte diese Änderungen speichern."
+  },
+  "Individual integrations": {
+    "de_DE": "Einzelne Integrationen",
+    "de_DE_formal": "Einzelne Integrationen"
+  },
+  "Integration": {
+    "de_DE": "Integration",
+    "de_DE_formal": "Integration"
+  },
+  "Manage block navigation": {
+    "de_DE": "Block-Navigation verwalten",
+    "de_DE_formal": "Block-Navigation verwalten"
+  },
+  "Network administration": {
+    "de_DE": "Netzwerk-Admin",
+    "de_DE_formal": "Netzwerk-Admin"
+  },
+  "No": {
+    "de_DE": "Nein",
+    "de_DE_formal": "Nein"
+  },
+  "Not detected": {
+    "de_DE": "Nicht erkannt",
+    "de_DE_formal": "Nicht erkannt"
+  },
+  "Only super administrators may see this menu.": {
+    "de_DE": "Nur Super-Administratoren dürfen dieses Menü sehen.",
+    "de_DE_formal": "Nur Super-Administratoren dürfen dieses Menü sehen."
+  },
+  "Preview import": {
+    "de_DE": "Importvorschau",
+    "de_DE_formal": "Importvorschau"
+  },
+  "No settings have changed yet. Review the differences and choose the destination menu.": {
+    "de_DE": "Bisher wurde nichts geändert. Prüfe die Unterschiede und wähle das Zielmenü.",
+    "de_DE_formal": "Bisher wurde nichts geändert. Prüfen Sie die Unterschiede und wählen Sie das Zielmenü."
+  },
+  "Read toolbar configuration status and visibility reasons. Does not expose menu contents or change anything.": {
+    "de_DE": "Toolbar-Konfiguration und Gründe für die Sichtbarkeit lesen. Gibt keine Menüinhalte preis und verändert nichts.",
+    "de_DE_formal": "Toolbar-Konfiguration und Gründe für die Sichtbarkeit lesen. Gibt keine Menüinhalte preis und verändert nichts."
+  },
+  "Review and confirm these changes first.": {
+    "de_DE": "Prüfe und bestätige diese Änderungen zuerst.",
+    "de_DE_formal": "Prüfen und bestätigen Sie diese Änderungen zuerst."
+  },
+  "Review toolbar settings": {
+    "de_DE": "Toolbar-Einstellungen prüfen",
+    "de_DE_formal": "Toolbar-Einstellungen prüfen"
+  },
+  "Save reviewed changes": {
+    "de_DE": "Geprüfte Änderungen speichern",
+    "de_DE_formal": "Geprüfte Änderungen speichern"
+  },
+  "Settings JSON (maximum 64 KB)": {
+    "de_DE": "Einstellungsdatei im JSON-Format (höchstens 64 KB)",
+    "de_DE_formal": "Einstellungsdatei im JSON-Format (höchstens 64 KB)"
+  },
+  "Settings changed in another tab or session. Your inputs are preserved below. Compare them before saving.": {
+    "de_DE": "Die Einstellungen wurden in einem anderen Tab oder einer anderen Sitzung geändert. Deine Eingaben stehen weiterhin unten. Vergleiche sie vor dem Speichern.",
+    "de_DE_formal": "Die Einstellungen wurden in einem anderen Tab oder einer anderen Sitzung geändert. Ihre Eingaben stehen weiterhin unten. Vergleichen Sie diese vor dem Speichern."
+  },
+  "Show": {
+    "de_DE": "Anzeigen",
+    "de_DE_formal": "Anzeigen"
+  },
+  "Show website and network destination hints": {
+    "de_DE": "Hinweise auf Website- und Netzwerkziele anzeigen",
+    "de_DE_formal": "Hinweise auf Website- und Netzwerkziele anzeigen"
+  },
+  "Some menu entries have missing parents or circular relationships and are skipped.": {
+    "de_DE": "Einige Menüeinträge haben fehlende übergeordnete Einträge oder zyklische Zuordnungen und werden übersprungen.",
+    "de_DE_formal": "Einige Menüeinträge haben fehlende übergeordnete Einträge oder zyklische Zuordnungen und werden übersprungen."
+  },
+  "Some navigation entries have no usable label or link and are skipped.": {
+    "de_DE": "Einige Navigationseinträge haben keine verwendbare Beschriftung oder Verknüpfung und werden übersprungen.",
+    "de_DE_formal": "Einige Navigationseinträge haben keine verwendbare Beschriftung oder Verknüpfung und werden übersprungen."
+  },
+  "Some navigation targets or referenced menus are missing or unavailable.": {
+    "de_DE": "Einige Navigationsziele oder verknüpfte Menüs fehlen oder sind nicht verfügbar.",
+    "de_DE_formal": "Einige Navigationsziele oder verknüpfte Menüs fehlen oder sind nicht verfügbar."
+  },
+  "Some submenu entries are hidden by the configured depth limit.": {
+    "de_DE": "Einige Untermenüeinträge sind durch die eingestellte Menütiefe ausgeblendet.",
+    "de_DE_formal": "Einige Untermenüeinträge sind durch die eingestellte Menütiefe ausgeblendet."
+  },
+  "Status": {
+    "de_DE": "Status",
+    "de_DE_formal": "Status"
+  },
+  "The block navigation exceeded a safe parsing limit. Simplify the menu.": {
+    "de_DE": "Die Block-Navigation überschreitet eine sichere Verarbeitungsgrenze. Vereinfache das Menü.",
+    "de_DE_formal": "Die Block-Navigation überschreitet eine sichere Verarbeitungsgrenze. Vereinfachen Sie das Menü."
+  },
+  "The custom toolbar menu is disabled.": {
+    "de_DE": "Das eigene Toolbar-Menü ist deaktiviert.",
+    "de_DE_formal": "Das eigene Toolbar-Menü ist deaktiviert."
+  },
+  "The menu is restricted to the configured frontend or administration context.": {
+    "de_DE": "Das Menü ist auf den eingestellten Website- oder WP-Admin-Kontext begrenzt.",
+    "de_DE_formal": "Das Menü ist auf den eingestellten Website- oder WP-Admin-Kontext begrenzt."
+  },
+  "This block menu contains unsupported blocks. Only links and submenus appear in the toolbar.": {
+    "de_DE": "Dieses Block-Menü enthält nicht unterstützte Blöcke. Nur Verknüpfungen und Untermenüs erscheinen in der Toolbar.",
+    "de_DE_formal": "Dieses Block-Menü enthält nicht unterstützte Blöcke. Nur Verknüpfungen und Untermenüs erscheinen in der Toolbar."
+  },
+  "Toolbar diagnostics": {
+    "de_DE": "Toolbar-Diagnose",
+    "de_DE_formal": "Toolbar-Diagnose"
+  },
+  "Transfer settings": {
+    "de_DE": "Einstellungen übertragen",
+    "de_DE_formal": "Einstellungen übertragen"
+  },
+  "Website administration": {
+    "de_DE": "WP-Admin",
+    "de_DE_formal": "WP-Admin"
+  },
+  "Yes": {
+    "de_DE": "Ja",
+    "de_DE_formal": "Ja"
+  },
+  "Your changes": {
+    "de_DE": "Deine Änderungen",
+    "de_DE_formal": "Ihre Änderungen"
+  },
+  "Your profile hides the toolbar on the frontend. Check your profile preference.": {
+    "de_DE": "Dein Profil blendet die Toolbar im Frontend aus. Prüfe deine Profileinstellung.",
+    "de_DE_formal": "Ihr Profil blendet die Toolbar im Frontend aus. Prüfen Sie Ihre Profileinstellung."
+  },
+  "Comfort and assistant access": {
+    "de_DE": "Komfort und Assistenz-Zugang",
+    "de_DE_formal": "Komfort und Assistenz-Zugang"
+  },
+  "Menu source type": {
+    "de_DE": "Art der Menüquelle",
+    "de_DE_formal": "Art der Menüquelle"
+  },
+  "Creating navigation…": {
+    "de_DE": "Block-Navigation wird angelegt…",
+    "de_DE_formal": "Block-Navigation wird angelegt…"
+  },
+  "The navigation could not be created. Your toolbar settings have not changed.": {
+    "de_DE": "Die Navigation konnte nicht angelegt werden. Deine Toolbar-Einstellungen wurden nicht verändert.",
+    "de_DE_formal": "Die Navigation konnte nicht angelegt werden. Ihre Toolbar-Einstellungen wurden nicht verändert."
+  },
+  "Navigation created and selected in the menu list. Save your toolbar settings to use it. Header and templates remain unchanged.": {
+    "de_DE": "Die Navigation wurde angelegt und in der Menüauswahl ausgewählt. Speichere die Toolbar-Einstellungen, um sie zu verwenden. Header und Templates bleiben unverändert.",
+    "de_DE_formal": "Die Navigation wurde angelegt und in der Menüauswahl ausgewählt. Speichern Sie die Toolbar-Einstellungen, um sie zu verwenden. Header und Templates bleiben unverändert."
+  },
+  "Edit this block navigation": {
+    "de_DE": "Diese Block-Navigation bearbeiten",
+    "de_DE_formal": "Diese Block-Navigation bearbeiten"
+  },
+  "Enter a navigation name of at most 100 characters.": {
+    "de_DE": "Gib einen Namen mit höchstens 100 Zeichen ein.",
+    "de_DE_formal": "Geben Sie einen Namen mit höchstens 100 Zeichen ein."
+  },
+  "The source theme does not provide the native navigation editor.": {
+    "de_DE": "Das Theme der Quellwebsite stellt den nativen Navigationseditor nicht bereit.",
+    "de_DE_formal": "Das Theme der Quellwebsite stellt den nativen Navigationseditor nicht bereit."
+  },
+  "Create new block navigation": {
+    "de_DE": "Neue Block-Navigation anlegen",
+    "de_DE_formal": "Neue Block-Navigation anlegen"
+  },
+  "Create an independent empty menu. No header or template will be changed.": {
+    "de_DE": "Legt ein eigenständiges, leeres Menü an. Header und Templates werden nicht verändert.",
+    "de_DE_formal": "Legt ein eigenständiges, leeres Menü an. Header und Templates werden nicht verändert."
+  },
+  "Navigation name": {
+    "de_DE": "Name der Navigation",
+    "de_DE_formal": "Name der Navigation"
+  },
+  "Create navigation": {
+    "de_DE": "Navigation anlegen",
+    "de_DE_formal": "Navigation anlegen"
+  },
+  "Creating navigation here requires JavaScript. You can also use the native navigation editor.": {
+    "de_DE": "Zum Anlegen an dieser Stelle wird JavaScript benötigt. Du kannst auch den nativen Navigationseditor verwenden.",
+    "de_DE_formal": "Zum Anlegen an dieser Stelle wird JavaScript benötigt. Sie können auch den nativen Navigationseditor verwenden."
+  },
+  "Manage classic menus": {
+    "de_DE": "Klassische Menüs verwalten",
+    "de_DE_formal": "Klassische Menüs verwalten"
+  },
+  "Website and WP-Admin": {
+    "de_DE": "Website und WP-Admin",
+    "de_DE_formal": "Website und WP-Admin"
+  },
+  "WP-Admin only": {
+    "de_DE": "Nur im WP-Admin",
+    "de_DE_formal": "Nur im WP-Admin"
+  },
+  "WP-Admin": {
+    "de_DE": "WP-Admin",
+    "de_DE_formal": "WP-Admin"
+  },
+  "Network Admin": {
+    "de_DE": "Netzwerk-Admin",
+    "de_DE_formal": "Netzwerk-Admin"
+  },
+  "WP-Admin, content types and Site Health": {
+    "de_DE": "WP-Admin, Inhaltstypen und Website-Zustand",
+    "de_DE_formal": "WP-Admin, Inhaltstypen und Website-Zustand"
+  },
+  "Network Admin and network New menu": {
+    "de_DE": "Netzwerk-Admin und Netzwerk-Menü „Neu“",
+    "de_DE_formal": "Netzwerk-Admin und Netzwerk-Menü „Neu“"
+  },
+  "The menu is restricted to the configured website or WP-Admin context.": {
+    "de_DE": "Das Menü ist auf den eingestellten Website- oder WP-Admin-Kontext begrenzt.",
+    "de_DE_formal": "Das Menü ist auf den eingestellten Website- oder WP-Admin-Kontext begrenzt."
+  },
+  "Toolbar Menu (previous assignment)": {
+    "de_DE": "Toolbar-Menü (bisherige Zuweisung)",
+    "de_DE_formal": "Toolbar-Menü (bisherige Zuweisung)"
+  },
+  "No source menu is available. Choose an existing menu, or use the previous toolbar assignment.": {
+    "de_DE": "Es ist kein Quellmenü verfügbar. Wähle ein bestehendes Menü oder verwende die bisherige Toolbar-Zuweisung.",
+    "de_DE_formal": "Es ist kein Quellmenü verfügbar. Wählen Sie ein bestehendes Menü oder verwenden Sie die bisherige Toolbar-Zuweisung."
+  },
+  "Menu source": {
+    "de_DE": "Menüquelle",
+    "de_DE_formal": "Menüquelle"
+  },
+  "Use the menu from the previous toolbar assignment": {
+    "de_DE": "Menü aus bisheriger Toolbar-Zuweisung verwenden",
+    "de_DE_formal": "Menü aus bisheriger Toolbar-Zuweisung verwenden"
+  },
+  "Choose a menu directly. Existing setups from version 3.x can continue to use their previous toolbar assignment.": {
+    "de_DE": "Wähle ein Menü direkt aus. Für bestehende Einrichtungen aus Version 3.x kannst du weiterhin die bisherige Toolbar-Zuweisung verwenden.",
+    "de_DE_formal": "Wählen Sie ein Menü direkt aus. Für bestehende Einrichtungen aus Version 3.x können Sie weiterhin die bisherige Toolbar-Zuweisung verwenden."
+  },
+  "Toolbar icon": {
+    "de_DE": "Toolbar-Icon",
+    "de_DE_formal": "Toolbar-Icon"
+  },
+  "Main item display": {
+    "de_DE": "Darstellung des Haupteintrags",
+    "de_DE_formal": "Darstellung des Haupteintrags"
+  },
+  "Text": {
+    "de_DE": "Text",
+    "de_DE_formal": "Text"
+  },
+  "Icon and text": {
+    "de_DE": "Icon und Text",
+    "de_DE_formal": "Icon und Text"
+  },
+  "Icon only": {
+    "de_DE": "Nur Icon",
+    "de_DE_formal": "Nur Icon"
+  },
+  "Control center": {
+    "de_DE": "Schaltzentrale",
+    "de_DE_formal": "Schaltzentrale"
+  },
+  "Menu tree": {
+    "de_DE": "Menübaum",
+    "de_DE_formal": "Menübaum"
+  },
+  "Rocket": {
+    "de_DE": "Rakete",
+    "de_DE_formal": "Rakete"
+  },
+  "Bookmark": {
+    "de_DE": "Lesezeichen",
+    "de_DE_formal": "Lesezeichen"
+  },
+  "Network": {
+    "de_DE": "Netzwerk",
+    "de_DE_formal": "Netzwerk"
+  },
+  "Star": {
+    "de_DE": "Stern",
+    "de_DE_formal": "Stern"
+  },
+  "An icon appears on the shared toolbar item or the only root item in your menu. Menus with several root items keep their text labels.": {
+    "de_DE": "Das Icon erscheint am gemeinsamen Toolbar-Eintrag oder am einzigen Stamm-Eintrag deines Menüs. Bei mehreren Stamm-Einträgen bleiben die Textbeschriftungen erhalten.",
+    "de_DE_formal": "Das Icon erscheint am gemeinsamen Toolbar-Eintrag oder am einzigen Stamm-Eintrag Ihres Menüs. Bei mehreren Stamm-Einträgen bleiben die Textbeschriftungen erhalten."
+  },
+  "This menu has several root items. Its toolbar entries use text without an icon.": {
+    "de_DE": "Dieses Menü hat mehrere Stamm-Einträge. Seine Toolbar-Einträge erscheinen deshalb als Text ohne Icon.",
+    "de_DE_formal": "Dieses Menü hat mehrere Stamm-Einträge. Seine Toolbar-Einträge erscheinen deshalb als Text ohne Icon."
+  },
+  "View details": {
+    "de_DE": "Details anzeigen",
+    "de_DE_formal": "Details anzeigen"
+  },
+  "GitHub repository": {
+    "de_DE": "GitHub-Repository",
+    "de_DE_formal": "GitHub-Repository"
+  },
+  "Newsletter": {
+    "de_DE": "Newsletter",
+    "de_DE_formal": "Newsletter"
+  },
+  "The settings could not be read from the database. Nothing was saved. Please try again.": {
+    "de_DE": "Die Einstellungen konnten nicht aus der Datenbank gelesen werden. Es wurde nichts gespeichert. Bitte versuche es erneut.",
+    "de_DE_formal": "Die Einstellungen konnten nicht aus der Datenbank gelesen werden. Es wurde nichts gespeichert. Bitte versuchen Sie es erneut."
   }
 }

@@ -1,0 +1,16 @@
+{
+  "version": "0.1.0",
+  "protocol": 1,
+  "requires_php": "8.2",
+  "requires_wp": "6.9",
+  "hashes": {
+    "assets/confirmation.css": "13a9602ee15428694a19c32ca94bd537ad7c23c5313d6275928613e0c4e41828",
+    "runtime.php": "70ab8977da044db76caca1a2737224dfff78fa0ed08628cb4c2d79713ad16ebf",
+    "src/AtomicOption.php": "1beed22e69551117835f0c30845b08028ad0d24f236ca595931bd3f3c8fc078f",
+    "src/Confirmation.php": "86744253d286c30e3ffb7130a7b849acd3d66fa2b73c593ee20d07ac9c36136b",
+    "src/Data.php": "30b43c3afcc936b4a2a1d9e5ede54b0c2dd9b573feb82042208143261cb59b39",
+    "src/Messages.php": "4a28d8c4fb5c66ea040600244e3d4b0764920a05684c73fbfa9d5ad262c1de54",
+    "src/Runtime.php": "beac8cd634eaf7828642ffce5f108f10f7fb58205d513a0cd32c0e6f7debfc07",
+    "src/Store.php": "6c27b90f47bafc8c34781fee28fe70e0f23c52141f1b982fe886ea45e8b4e276"
+  }
+}

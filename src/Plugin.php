@@ -16,6 +16,7 @@ final class Plugin {
 	 * @return void No value; output or hooks are updated as described.
 	 */
 	public function register() {
+		add_filter( 'plugin_row_meta', [ PageChrome::class, 'plugin_metadata_links' ], 20, 2 );
 		add_action( 'admin_notices', [ $this, 'library_notice' ] );
 		add_action( 'network_admin_notices', [ $this, 'library_notice' ] );
 		$settings = new Settings();
@@ -24,7 +25,7 @@ final class Plugin {
 		( new Shortcuts( $settings ) )->register();
 		( new MenuGuard( $settings ) )->register();
 		( new GitHubUpdates() )->register();
-		Uploads::register();
+		Uploads::register(); SettingsTransfer::register(); (new Commands($settings))->register();
 		if ( is_admin() ) { ( new Admin( $settings ) )->register(); }
 		add_action( 'init', /** Run the scoped WordPress callback without persisting settings.
  * @return void No return value.
@@ -33,7 +34,7 @@ static function () {
 			load_plugin_textdomain( 'multisite-toolbar-additions', false, dirname( plugin_basename( MSTBA_PLUGIN_FILE ) ) . '/languages' );
 			// The legacy location is retained solely as an upgrade fallback.
 			if ( ! is_multisite() || is_super_admin() ) {
-				register_nav_menu( 'mstba_menu', __( 'Toolbar Menu (legacy location)', 'multisite-toolbar-additions' ) );
+				register_nav_menu( 'mstba_menu', __( 'Toolbar Menu (previous assignment)', 'multisite-toolbar-additions' ) );
 			}
 		} );
 		add_action( 'enqueue_block_editor_assets', /** Run the scoped WordPress callback without persisting settings.

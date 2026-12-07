@@ -1,3 +1,28 @@
+= 4.3.0 · 2026-12-07 =
+
+* Neu: Site-Essentials-Verknüpfungen unter Admin-Werkzeuge öffnen Einstellungen, PHP-Speicher und Systeminformationen, Upload-Limits und Website-Prüfungen. Berechtigte Netzwerkadministratoren erreichen zusätzlich die Netzwerkeinstellungen.
+* Neu: Gespeicherte Block-Navigation kann ohne Einbindung in ein Website-Template als Toolbar-Quelle gewählt werden.
+* Neu: Einzeln auswählen, welche Plugin-Integrationen in der Toolbar erscheinen.
+* Neu: Übertragbare Einstellungen als JSON exportieren und einen Import vor der Übernahme prüfen.
+* Neu: Optionale Verknüpfungen in der nativen WordPress-Befehlspalette.
+* Neu: Optionale rein lesende Assistenz-Diagnose über deckerweb Abilities, standardmäßig deaktiviert.
+* Neu: Eigenständige Block-Navigation direkt in den Toolbar-Einstellungen anlegen, ohne Header oder Templates zu verändern.
+* Neu: Acht eigene SVG-Icons und die Darstellung als Text, Icon und Text oder nur Icon für einen gemeinsamen Toolbar-Eintrag oder einen einzelnen Stamm-Eintrag.
+* Verbessert: Plugin-Informationen verlinken auf die passende englische oder deutsche Produktwebsite.
+* Verbessert: Das Netzwerkmenü Neu verwendet das native SVG-Plus-Icon von WordPress 7.2 und behält den Rückfall für ältere WordPress-Versionen.
+* Verbessert: Die Sichtbarkeitsdiagnose erklärt übersprungene Menüeinträge und persönliche Toolbar-Einstellungen.
+* Verbessert: Zielhinweise unterscheiden Verknüpfungen zum WP-Admin und zum Netzwerk-Admin.
+* Verbessert: Klarere Beschriftungen für Menüquelle und bisherige Toolbar-Zuweisung sowie einheitliche Bezeichnung WP-Admin.
+* Verbessert: Die Plugins-Seite bietet native Plugin-Details und sprachabhängige Newsletter-Links.
+* Verbessert: Der Admin-Footer verlinkt auf das Repository und den sprachabhängigen Newsletter.
+* Verbessert: Die Auswertung von Block-Navigation nutzt Ergebnisse innerhalb der Anfrage erneut und begrenzt Gesamtgröße, Referenzen und Traversierung. Unvollständige Referenzgraphen erweitern keine Bearbeitungsrechte.
+* Behoben: Der deckerweb Plugin-Katalog steht unter Neu → Plugin installieren unterhalb von Plugin-ZIP hochladen und beachtet die Sichtbarkeit des Plugin-Eintrags.
+* Behoben: Gruppierte Toolbar-Menüs und Admin-Werkzeuge sind per Tastatur erreichbar und lassen sich mit Enter öffnen.
+* Behoben: Gleichzeitige Einstellungsänderungen werden vor dem Speichern erkannt, auch bei der ersten Einrichtung einer Website oder eines Netzwerks. Ein Vergleich erhält deine Eingaben.
+* Behoben: Die bisherige gemeinsame Toolbar-Menüzuweisung bleibt erhalten, wenn ein Website-Administrator andere Menüpositionen speichert.
+* Behoben: Die Liste übertragbarer Felder wird bei der Importübernahme erneut durchgesetzt, getrennt von der Bestätigung vollständiger Einstellungskonflikte.
+* Behoben: Datenbank-Lesefehler werden von fehlenden Einstellungen unterschieden und stoppen die Speicherung vor dem Schreibzugriff.
+
 = 4.2.2 · 2026-11-08 =
 
 * Behoben: deckerweb Library auf 1.3.0 und Updater auf 2.4.0 aktualisiert: Updates unabhängig vom Katalog, begrenzte Downloads und strengere Paketprüfung.
@@ -48,9 +73,3 @@
 * Neu: Die Toolbar bleibt im Vollbildmodus des Block-Editors verfügbar.
 * Neu: Verknüpfungen für Git Updater und DevKit Pro werden unterstützt; Git Updater kann dieses Plugin installieren und aktualisieren.
 * Verbessert: Deutsche Sprachdateien enthalten native PHP-Übersetzungskataloge.
-
-= 3.0.0 · 2025-03 =
-
-* Verbessert: Die Verwaltungsverknüpfungen verwenden eine kleinere Auswahl aktueller Integrationen.
-* Sonstiges: Das eingeschränkte Website-Administrator-Menü, veraltete Integrationen und die frühere Empfehlungs-Library wurden entfernt; das gemeinsame Super-Administrator-Menü bleibt erhalten.
-* Sonstiges: Der Vertrieb wechselte von WordPress.org zur direkten ZIP-Installation und GitHub.

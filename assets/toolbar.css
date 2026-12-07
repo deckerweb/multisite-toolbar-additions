@@ -37,3 +37,10 @@
  #wpadminbar .mstba-tools-root > .ab-sub-wrapper { position: fixed; top: 46px; left: 0; right: 0; width: 100%; max-height: calc(100vh - 46px); overflow-y: auto; }
  #wpadminbar .mstba-tools-root .ab-sub-wrapper .ab-sub-wrapper { position: static; margin-left: 12px; min-width: 0; box-shadow: none; }
 }
+
+#wpadminbar .mstba-with-main-icon > .ab-item{display:flex;align-items:center;gap:6px}
+#wpadminbar .mstba-main-icon{display:inline-block;flex:0 0 20px;width:20px;height:20px;vertical-align:middle;color:inherit}
+#wpadminbar .mstba-main-icon-only > .ab-item{min-width:20px;justify-content:center}
+#wpadminbar .mstba-main-icon-only > .ab-item .screen-reader-text{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:782px){#wpadminbar .mstba-main-icon{width:24px;height:24px;flex-basis:24px}#wpadminbar .mstba-with-main-icon > .ab-item{height:46px}}
+#wpadminbar .mstba-with-main-icon .mstba-main-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

@@ -13,6 +13,7 @@ final class MenuRepository {
 	private $settings;
 	private $items;
 	private $name = '';
+	private array $issues = [];
 	/**
 	 * Store the services used by this instance without persistent writes.
 	 *
@@ -63,6 +64,7 @@ final class MenuRepository {
  */
 function () {
 			$id = (int) $this->settings->get( 'menu_id' );
+			if ( 'block' === $this->settings->get('menu_type') ) { $data=BlockNavigation::read($id); $this->name=$data['name']; $this->issues=$data['issues']; return $data['items']; }
 			// Upgrade fallback: the old theme location keeps working until a menu is explicitly selected.
 			if ( ! $id ) {
 				$locations = get_nav_menu_locations();
@@ -75,4 +77,7 @@ function () {
 			return is_array( $items ) ? $items : [];
 		} );
 	}
+	/** Return bounded block-navigation diagnostic codes. @return array */
+	public function issues(): array { $this->items(); return $this->issues; }
+
 }

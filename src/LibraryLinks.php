@@ -55,8 +55,8 @@ final class LibraryLinks {
 				$bar->add_node( [ 'id' => 'ddw-mstba-library-' . $key, 'parent' => 'ddw-mstba-settings', 'title' => esc_html( $labels[ $key ] ), 'href' => esc_url( $urls[ $key ] ) ] );
 			}
 		}
-		if ( isset( $urls['catalog'] ) && $bar->get_node( 'new-content' ) ) {
-			$bar->add_node( [ 'id' => 'ddw-mstba-new-library', 'parent' => 'new-content', 'title' => esc_html( $labels['catalog'] ), 'href' => esc_url( $urls['catalog'] ) ] );
+		if ( isset( $urls['catalog'] ) && $bar->get_node( 'ddw-mstba-addnew_plugin' ) ) {
+			$bar->add_node( [ 'id' => 'ddw-mstba-new-library', 'parent' => 'ddw-mstba-addnew_plugin', 'title' => esc_html( $labels['catalog'] ), 'href' => esc_url( $urls['catalog'] ) ] );
 		}
 	}
 }

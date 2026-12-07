@@ -31,7 +31,7 @@ final class AdminTools {
 		$user = wp_get_current_user();
 		if ( ! $this->settings->get( 'integrations' ) || 'right' !== $this->settings->get( 'admin_tools_position' ) || ! is_admin_bar_showing() || ! current_user_can( 'manage_options' ) ) { return; }
 		if ( ! in_array( 'administrator', (array) $user->roles, true ) && ! ( is_multisite() && is_super_admin() ) ) { return; }
-		if ( ! defined( 'DPDEVKIT_URL' ) && ! defined( 'DBTK_DEBUG_TOOLKIT_FILE' ) && ! defined( 'DPLUGINS_AC_ADMIN_SLUG' ) ) { return; }
+		if ( ! defined( 'DPDEVKIT_URL' ) && ! defined( 'DBTK_DEBUG_TOOLKIT_FILE' ) && ! defined( 'DPLUGINS_AC_ADMIN_SLUG' ) && ! self::site_essentials_available() ) { return; }
 		wp_enqueue_style( 'mstba-toolbar', plugins_url( 'assets/toolbar.css', MSTBA_PLUGIN_FILE ), [ 'admin-bar' ], PageChrome::asset_version( 'toolbar.css' ) );
 	}
 
@@ -61,7 +61,7 @@ final class AdminTools {
 	/**
 	 * Add a compact site tools section for administrators and super administrators.
 	 *
-	 * All destinations belong to the current website, including in network admin.
+	 * Site destinations belong to the current website; network policies have an explicit link.
 	 * No actions, license checks, external requests or settings writes are performed.
 	 *
 	 * @param \WP_Admin_Bar $bar Toolbar receiving escaped destinations.
@@ -75,6 +75,22 @@ final class AdminTools {
 		if ( ! current_user_can( 'manage_options' ) || ( ! $administrator && ! ( is_multisite() && is_super_admin() ) ) ) { return; }
 		if ( ! $right && ( ! $bar->get_node( 'site-name' ) || ( defined( 'MSTBA_DISPLAY_SITE_EXTEND_GROUP' ) && ! MSTBA_DISPLAY_SITE_EXTEND_GROUP ) ) ) { return; }
 		$tools = [];
+		if ( self::site_essentials_available() && $this->page_available( 'site-essentials', 'options-general.php' ) ) {
+			$path = 'options-general.php?page=site-essentials';
+			$children = [
+				[ 'settings', __( 'Settings', 'multisite-toolbar-additions' ), '' ],
+			];
+			if ( $this->page_available( 'site-essentials-php', 'tools.php' ) ) {
+				$children[] = [ 'memory', __( 'PHP Memory and System Information', 'multisite-toolbar-additions' ), admin_url( 'tools.php?page=site-essentials-php#se-system-memory' ), true ];
+				$children[] = [ 'upload-limits', __( 'Upload Limits', 'multisite-toolbar-additions' ), admin_url( 'tools.php?page=site-essentials-php#se-system-uploads' ), true ];
+			}
+			$children[] = [ 'website-checks', __( 'Website Checks', 'multisite-toolbar-additions' ), admin_url( $path . '#se-checks' ), true ];
+			if ( is_multisite() && current_user_can( 'manage_network_options' )
+				&& isset( ( (array) get_site_option( 'active_sitewide_plugins', [] ) )[ plugin_basename( SITE_ESSENTIALS_FILE ) ] ) ) {
+				$children[] = [ 'network-settings', __( 'Network Settings', 'multisite-toolbar-additions' ), network_admin_url( 'settings.php?page=site-essentials' ), true ];
+			}
+			$tools[] = [ 'site-essentials', 'Site Essentials', $path, $children ];
+		}
 		if ( defined( 'DPDEVKIT_URL' ) && $this->page_available( 'devkit', '' ) ) {
 			$children = [
 				[ 'error-log', __( 'Error Log', 'multisite-toolbar-additions' ), 'module=error-log&sub=viewer' ],
@@ -106,6 +122,8 @@ final class AdminTools {
 		if ( defined( 'DPLUGINS_AC_ADMIN_SLUG' ) && $this->cleaner_available( $administrator, (int) $user->ID ) && $this->page_available( 'dplugins_admin_cleaner', 'tools.php' ) ) {
 			$tools[] = [ 'admin-cleaner', 'WP Admin Cleaner', 'tools.php?page=dplugins_admin_cleaner', [] ];
 		}
+		$disabled=(array)$this->settings->get('disabled_integrations');
+		$tools=array_values(array_filter($tools,static fn($tool)=>!in_array($tool[0],$disabled,true)));
 		if ( ! $tools ) { return; }
 		$label = trim( (string) $this->settings->get( 'admin_tools_label' ) );
 		$label = '' !== $label ? $label : __( 'Admin Tools', 'multisite-toolbar-additions' );
@@ -118,17 +136,32 @@ final class AdminTools {
 			$bar->add_group( [ 'id' => 'ddw-mstba-admintoolsgroup', 'parent' => 'site-name' ] );
 			$parent = 'ddw-mstba-admintoolsgroup';
 		}
-		$bar->add_node( [ 'id' => 'ddw-mstba-admin-tools', 'parent' => $parent, 'title' => $title, 'meta' => [ 'class' => $right ? 'mstba-tools-root' : '', 'title' => $label, 'menu_title' => $label ] ] );
+		// Core's disclosure controller updates aria-expanded on anchor toggles.
+		$bar->add_node( [ 'id' => 'ddw-mstba-admin-tools', 'parent' => $parent, 'href' => '#', 'title' => $title, 'meta' => [ 'class' => $right ? 'mstba-tools-root' : '', 'title' => $label, 'menu_title' => $label, 'tabindex' => 0 ] ] );
 		foreach ( $tools as $tool ) {
 			[ $id, $label, $path, $children ] = $tool;
 			$node = 'ddw-mstba-' . $id;
-			$bar->add_node( [ 'id' => $node, 'parent' => 'ddw-mstba-admin-tools', 'title' => esc_html( $label ), 'href' => esc_url( $tool[4] ?? admin_url( $path ) ) ] );
+			$context_title = $this->settings->get('context_hints') ? ContextHints::label(false) : '';
+			$bar->add_node( [ 'id' => $node, 'parent' => 'ddw-mstba-admin-tools', 'title' => esc_html( $label ), 'href' => esc_url( $tool[4] ?? admin_url( $path ) ), 'meta'=>['title'=>$context_title] ] );
 			foreach ( $children as $destination ) {
 				[ $child, $title, $query ] = $destination;
 				$url = ! empty( $destination[3] ) ? $query : admin_url( $path . ( '' !== $query ? '&' . $query : '' ) );
-				$bar->add_node( [ 'id' => $node . '-' . $child, 'parent' => $node, 'title' => esc_html( $title ), 'href' => esc_url( $url ) ] );
+				$bar->add_node( [ 'id' => $node . '-' . $child, 'parent' => $node, 'title' => esc_html( $title ), 'href' => esc_url( $url ), 'meta'=>['title'=>$this->settings->get('context_hints')?ContextHints::label('network-settings'===$child):''] ] );
 			}
 		}
+	}
+
+	/**
+	 * Detect the loaded Site Essentials generation with the linked information sections.
+	 *
+	 * No plugin files are included or settings read. Missing or older versions remain optional.
+	 *
+	 * @return bool Whether the active plugin declares the supported page generation.
+	 */
+	private static function site_essentials_available(): bool {
+		return defined( 'SITE_ESSENTIALS_FILE' ) && defined( 'SITE_ESSENTIALS_VERSION' )
+			&& is_string( SITE_ESSENTIALS_FILE ) && is_string( SITE_ESSENTIALS_VERSION )
+			&& version_compare( SITE_ESSENTIALS_VERSION, '1.1.0', '>=' );
 	}
 
 	/**

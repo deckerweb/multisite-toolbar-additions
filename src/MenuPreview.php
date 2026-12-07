@@ -15,7 +15,7 @@ final class MenuPreview {
 	 * @return array
 	 */
 	public static function config(): array {
-		return [ 'url' => admin_url( 'admin-ajax.php' ), 'nonce' => wp_create_nonce( 'mstba_menu_preview' ), 'labels' => [
+		return [ 'icons' => ToolbarIcon::paths(), 'url' => admin_url( 'admin-ajax.php' ), 'nonce' => wp_create_nonce( 'mstba_menu_preview' ), 'labels' => [
 			'draft' => __( 'Preview of unsaved settings. Save changes to apply them.', 'multisite-toolbar-additions' ),
 			'busy' => __( 'Updating preview…', 'multisite-toolbar-additions' ),
 			'error' => __( 'The preview could not be updated. Your settings have not been changed.', 'multisite-toolbar-additions' ),
@@ -37,7 +37,7 @@ final class MenuPreview {
 	 * @return array
 	 */
 	public static function snapshot( Settings $settings ): array {
-		$warnings = [];
+		$warnings = Diagnostics::reasons($settings);
 		$source = $settings->source();
 		if ( defined( 'MSTBA_SUPER_ADMIN_NAV_MENU' ) ) { $warnings[] = __( 'A legacy constant controls whether this menu is enabled. Changing the checkbox cannot override it.', 'multisite-toolbar-additions' ); }
 		$valid = true;
@@ -50,7 +50,7 @@ final class MenuPreview {
 		$repository = new MenuRepository( $settings );
 		$items = $valid ? $repository->items() : [];
 		$name = $valid ? $repository->name() : '';
-		if ( $valid && '' === $name ) { $warnings[] = __( 'No source menu is available. Choose an existing menu, or assign one to the legacy toolbar location.', 'multisite-toolbar-additions' ); }
+		if ( $valid && '' === $name ) { $warnings[] = __( 'No source menu is available. Choose an existing menu, or use the previous toolbar assignment.', 'multisite-toolbar-additions' ); }
 		elseif ( $valid && ! $items ) { $warnings[] = __( 'The selected menu has no published entries. Add menu items before using it in the toolbar.', 'multisite-toolbar-additions' ); }
 		$tree = ToolbarMenu::tree( $items, (int) $settings->get( 'child_depth' ) );
 		if ( $items && ! $tree ) { $warnings[] = __( 'No reachable root entries exist. Check the parent relationships in the WordPress menu.', 'multisite-toolbar-additions' ); }
@@ -63,11 +63,12 @@ final class MenuPreview {
 			foreach ( array_reverse( $children[ (int) $item->ID ] ?? [] ) as $child ) { $stack[] = $child; }
 		}
 		if ( count( $tree ) > 200 ) { $warnings[] = __( 'The preview shows the first 200 entries. The toolbar continues to use the full menu and your configured depth.', 'multisite-toolbar-additions' ); }
-		$contexts = [ 'both' => __( 'Frontend and administration', 'multisite-toolbar-additions' ), 'admin' => __( 'Administration only', 'multisite-toolbar-additions' ), 'frontend' => __( 'Frontend only', 'multisite-toolbar-additions' ) ];
+		$contexts = [ 'both' => __( 'Website and WP-Admin', 'multisite-toolbar-additions' ), 'admin' => __( 'WP-Admin only', 'multisite-toolbar-additions' ), 'frontend' => __( 'Frontend only', 'multisite-toolbar-additions' ) ];
 		$positions = [ 'first' => __( 'First on the left', 'multisite-toolbar-additions' ), 'last' => __( 'Last on the left', 'multisite-toolbar-additions' ), 'right' => __( 'On the right, beside the account menu', 'multisite-toolbar-additions' ), 'before' => __( 'Before the following item', 'multisite-toolbar-additions' ), 'after' => __( 'After the following item', 'multisite-toolbar-additions' ) ];
 		$summary = [
 			__( 'Custom menu', 'multisite-toolbar-additions' ) => $settings->get( 'enabled' ) ? __( 'Enabled', 'multisite-toolbar-additions' ) : __( 'Disabled', 'multisite-toolbar-additions' ),
 			__( 'Source website', 'multisite-toolbar-additions' ) => ( is_multisite() ? ( $valid ? $site->domain . $site->path : __( 'Unavailable', 'multisite-toolbar-additions' ) ) : wp_strip_all_tags( get_bloginfo( 'name' ) ) ) . ' · #' . $source,
+			__('Menu source type','multisite-toolbar-additions') => 'block'===$settings->get('menu_type')?__('Block navigation','multisite-toolbar-additions'):__('Classic menu','multisite-toolbar-additions'),
 			__( 'WordPress menu', 'multisite-toolbar-additions' ) => $name ?: __( 'Unavailable', 'multisite-toolbar-additions' ),
 			__( 'Show in', 'multisite-toolbar-additions' ) => $contexts[ $settings->get( 'context' ) ] ?? '',
 			__( 'Visible to', 'multisite-toolbar-additions' ) => is_multisite() && 'administrators' === $settings->get( 'audience' ) ? __( 'Super administrators only', 'multisite-toolbar-additions' ) : ( is_multisite() ? __( 'Super administrators and website administrators', 'multisite-toolbar-additions' ) : __( 'Administrators', 'multisite-toolbar-additions' ) ),
@@ -75,12 +76,19 @@ final class MenuPreview {
 			__( 'Child levels', 'multisite-toolbar-additions' ) => $settings->get( 'child_depth' ) ? (string) $settings->get( 'child_depth' ) : __( 'All levels', 'multisite-toolbar-additions' ),
 			__( 'Layout', 'multisite-toolbar-additions' ) => 'grouped' === $settings->get( 'layout' ) ? __( 'Everything under one toolbar item', 'multisite-toolbar-additions' ) : __( 'Each root item in the toolbar', 'multisite-toolbar-additions' ),
 		];
+		$grouped = 'grouped' === $settings->get('layout');
+		$eligible = ToolbarIcon::eligible($grouped,$tree);
+		$mode = $eligible && in_array($settings->get('menu_display'),['both','icon'],true) ? $settings->get('menu_display') : 'text';
+		$paths=ToolbarIcon::paths();$icon=isset($paths[$settings->get('menu_icon')])?$settings->get('menu_icon'):'compass';
+		if (!$grouped && !$eligible && 'text'!==$settings->get('menu_display') && $tree) { $warnings[]=__('This menu has several root items. Its toolbar entries use text without an icon.','multisite-toolbar-additions'); }
+		$summary[__('Main item display','multisite-toolbar-additions')] = ToolbarIcon::modes()[$mode];
+		if ('text'!==$mode) { $summary[__('Toolbar icon','multisite-toolbar-additions')]=ToolbarIcon::choices()[$icon]; }
 		$summary[ __( 'ZIP submenu links', 'multisite-toolbar-additions' ) ] = 'Plugin: ' . ( $settings->get( 'plugin_zip_submenu' ) ? __( 'Enabled', 'multisite-toolbar-additions' ) : __( 'Disabled', 'multisite-toolbar-additions' ) ) . ' · Theme: ' . ( $settings->get( 'theme_zip_submenu' ) ? __( 'Enabled', 'multisite-toolbar-additions' ) : __( 'Disabled', 'multisite-toolbar-additions' ) );
 		$summary[ __( 'Additions under New', 'multisite-toolbar-additions' ) ] = 'Plugin: ' . ( $settings->get( 'new_plugins' ) ? __( 'Enabled', 'multisite-toolbar-additions' ) : __( 'Disabled', 'multisite-toolbar-additions' ) ) . ' · Theme: ' . ( $settings->get( 'new_themes' ) ? __( 'Enabled', 'multisite-toolbar-additions' ) : __( 'Disabled', 'multisite-toolbar-additions' ) );
 		foreach ( [ 'plugin', 'theme' ] as $type ) {
 			$summary[ self::uploader_label( $type ) ] = ! Uploads::allowed( $type ) ? __( 'Unavailable for your account', 'multisite-toolbar-additions' ) : ( Uploads::leitstand( $type ) ? __( 'Shared uploader', 'multisite-toolbar-additions' ) : 'Multisite Toolbar Additions' );
 		}
-		return [ 'rows' => $rows, 'summary' => $summary, 'warnings' => $warnings, 'group' => 'grouped' === $settings->get( 'layout' ) ? ( $settings->get( 'label' ) ?: $name ) : '', 'position' => $settings->get( 'position' ), 'anchor' => $settings->get( 'anchor' ) ];
+		return [ 'mainDisplay'=>$mode, 'mainIcon'=>$icon, 'iconTarget'=>$eligible?($grouped?'group':'root'):'', 'rows' => $rows, 'summary' => $summary, 'warnings' => $warnings, 'group' => 'grouped' === $settings->get( 'layout' ) ? ( $settings->get( 'label' ) ?: $name ) : '', 'position' => $settings->get( 'position' ), 'anchor' => $settings->get( 'anchor' ) ];
 	}
 	/**
 	 * Return a translated summary label for each uploader provider.
@@ -115,7 +123,7 @@ final class MenuPreview {
 	 */
 	private static function model( array $data ): void {
 		echo '<div class="mstba-toolbar-model' . ( 'right' === $data['position'] ? ' mstba-model-right' : '' ) . '"><p class="mstba-model-note">' . esc_html__( 'Simplified toolbar preview. Expand entries to explore their children; destination links are not opened.', 'multisite-toolbar-additions' ) . '</p>';
-		if ( $data['group'] ) { echo '<details class="mstba-model-group" open><summary>' . esc_html( $data['group'] ) . '</summary>'; }
+		if ( $data['group'] ) { echo '<details class="mstba-model-group" open><summary>' . wp_kses(ToolbarIcon::title((string)$data['group'],$data['mainDisplay'],$data['mainIcon']),ToolbarIcon::tags()) . '</summary>'; }
 		echo '<ul class="mstba-preview-tree' . ( $data['group'] ? '' : ' mstba-model-roots' ) . '">';
 		$stack = [];
 		foreach ( $data['rows'] as $index => $row ) {
@@ -123,9 +131,9 @@ final class MenuPreview {
 			$has_children = isset( $data['rows'][ $index + 1 ] ) && $data['rows'][ $index + 1 ]['depth'] > $row['depth'];
 			echo '<li class="mstba-level-' . esc_attr( min( 4, $row['depth'] ) ) . '">';
 			/* translators: Placeholder values are the displayed count, website identifier or formatted upload size. */
-			$title = esc_html( $row['title'] ) . '<span class="screen-reader-text"> · ' . esc_html( sprintf( __( 'Level %d', 'multisite-toolbar-additions' ), $row['depth'] ) ) . '</span>';
-			if ( $has_children ) { echo '<details open><summary>' . wp_kses( $title, [ 'span' => [ 'class' => true ] ] ) . '</summary><ul>'; $stack[] = $row['depth']; }
-			else { echo '<span class="mstba-model-label">' . wp_kses( $title, [ 'span' => [ 'class' => true ] ] ) . '</span></li>'; }
+			$title = ToolbarIcon::title((string)$row['title'],('root'===$data['iconTarget'] && 0===(int)$row['depth'])?$data['mainDisplay']:'text',$data['mainIcon']) . '<span class="screen-reader-text"> · ' . esc_html( sprintf( __( 'Level %d', 'multisite-toolbar-additions' ), $row['depth'] ) ) . '</span>';
+			if ( $has_children ) { echo '<details open><summary>' . wp_kses( $title, ToolbarIcon::tags() ) . '</summary><ul>'; $stack[] = $row['depth']; }
+			else { echo '<span class="mstba-model-label">' . wp_kses( $title, ToolbarIcon::tags() ) . '</span></li>'; }
 		}
 		while ( $stack ) { array_pop( $stack ); echo '</ul></details></li>'; }
 		echo '</ul>';

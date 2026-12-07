@@ -1,6 +1,6 @@
 # Copyright © 2012–2026 David Decker – DECKERWEB. GPL-2.0-or-later.
 msgid ""
-msgstr "Project-Id-Version: Multisite Toolbar Additions 4.2.2\nReport-Msgid-Bugs-To: https://github.com/deckerweb/multisite-toolbar-additions/issues\nPOT-Creation-Date: 2026-10-21 16:00+0200\nPO-Revision-Date: 2026-10-21 16:00+0200\nLast-Translator: David Decker – DECKERWEB\nLanguage-Team: German\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+msgstr "Project-Id-Version: Multisite Toolbar Additions 4.3.0\nReport-Msgid-Bugs-To: https://github.com/deckerweb/multisite-toolbar-additions/issues\nPOT-Creation-Date: 2026-12-07 12:00+0100\nPO-Revision-Date: 2026-12-07 12:00+0100\nLast-Translator: David Decker – DECKERWEB\nLanguage-Team: German\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
 msgid "Archive verification"
 msgstr ""
@@ -1658,4 +1658,376 @@ msgid "Library Settings"
 msgstr ""
 
 msgid "Shared uploader"
+msgstr ""
+
+msgid "PHP Memory and System Information"
+msgstr ""
+
+msgid "Upload Limits"
+msgstr ""
+
+msgid "Website Checks"
+msgstr ""
+
+msgid "Check previous result"
+msgstr ""
+
+msgid "Creates a proposal only; does not apply the domain change. Give review_url to the user for personal review in their signed-in browser. Never open or submit the confirmation on their behalf. After confirmation call the matching -apply ability with proposal_id and one stable 32-character lowercase hexadecimal request_id."
+msgstr ""
+
+msgid "Applies only the exact proposal previously confirmed by the user in their browser. Keep the same request_id for retries. On uncertain outcome query the matching -result ability; never create or execute a replacement change automatically."
+msgstr ""
+
+msgid "Checks a previous application attempt using its original proposal_id and request_id. Never repeats the domain change. An indeterminate outcome requires review rather than another application attempt."
+msgstr ""
+
+msgid "Too many proposals. Please wait before creating another."
+msgstr ""
+
+msgid "This operation is not permitted for the current account and website."
+msgstr ""
+
+msgid "The request contains invalid values."
+msgstr ""
+
+msgid "The operation could not be completed."
+msgstr ""
+
+msgid "The operation returned an invalid result."
+msgstr ""
+
+msgid "The proposed change could not be stored."
+msgstr ""
+
+msgid "The state changed. Create and review a new proposal."
+msgstr ""
+
+msgid "The confirmation is missing, expired or already used."
+msgstr ""
+
+msgid "The outcome is uncertain. Do not repeat the change without checking its result."
+msgstr ""
+
+msgid "Review proposed change"
+msgstr ""
+
+msgid "Review the exact changes below. Confirmation permits this proposal once and does not execute it."
+msgstr ""
+
+msgid "I approve exactly this proposed change."
+msgstr ""
+
+msgid "Confirm proposal"
+msgstr ""
+
+msgid "Cancel proposal"
+msgstr ""
+
+msgid "The proposal is confirmed. It has not been applied."
+msgstr ""
+
+msgid "The proposal was cancelled. Nothing was applied."
+msgstr ""
+
+msgid "Setting"
+msgstr ""
+
+msgid "Before"
+msgstr ""
+
+msgid "After"
+msgstr ""
+
+msgid "Effects"
+msgstr ""
+
+msgid "Please note"
+msgstr ""
+
+msgid "Valid until"
+msgstr ""
+
+msgid "Apply confirmed change"
+msgstr ""
+
+msgid "A circular navigation reference was skipped."
+msgstr ""
+
+msgid "Add shortcuts to the WordPress command palette"
+msgstr ""
+
+msgid "All detected integration links are disabled by the main switch."
+msgstr ""
+
+msgid "Allow read-only assistant diagnostics"
+msgstr ""
+
+msgid "Assistant access is optional and requires WordPress 6.9 or newer. It cannot change settings, menus or installations."
+msgstr ""
+
+msgid "Block navigation"
+msgstr ""
+
+msgid "Classic menu"
+msgstr ""
+
+msgid "Configure toolbar"
+msgstr ""
+
+msgid "Currently saved"
+msgstr ""
+
+msgid "Destination menu"
+msgstr ""
+
+msgid "Detected"
+msgstr ""
+
+msgid "Download settings JSON"
+msgstr ""
+
+msgid "Edit toolbar source menu"
+msgstr ""
+
+msgid "Choose a valid MSTBA settings JSON file, at most 64 KB."
+msgstr ""
+
+msgid "Choose which detected tools may appear. The main integrations switch, target permissions and availability still apply."
+msgstr ""
+
+msgid "Export preferences without menu IDs, website IDs or assistant grants. Import first shows a comparison and uses the configured source website; choose its destination menu before saving."
+msgstr ""
+
+msgid "Hidden by your integration preferences: %s"
+msgstr ""
+
+msgid "Home"
+msgstr ""
+
+msgid "I reviewed the current settings and want to save these changes."
+msgstr ""
+
+msgid "Individual integrations"
+msgstr ""
+
+msgid "Integration"
+msgstr ""
+
+msgid "Manage block navigation"
+msgstr ""
+
+msgid "Network administration"
+msgstr ""
+
+msgid "No"
+msgstr ""
+
+msgid "Not detected"
+msgstr ""
+
+msgid "Only super administrators may see this menu."
+msgstr ""
+
+msgid "Preview import"
+msgstr ""
+
+msgid "No settings have changed yet. Review the differences and choose the destination menu."
+msgstr ""
+
+msgid "Read toolbar configuration status and visibility reasons. Does not expose menu contents or change anything."
+msgstr ""
+
+msgid "Review and confirm these changes first."
+msgstr ""
+
+msgid "Review toolbar settings"
+msgstr ""
+
+msgid "Save reviewed changes"
+msgstr ""
+
+msgid "Settings JSON (maximum 64 KB)"
+msgstr ""
+
+msgid "Settings changed in another tab or session. Your inputs are preserved below. Compare them before saving."
+msgstr ""
+
+msgid "Show"
+msgstr ""
+
+msgid "Show website and network destination hints"
+msgstr ""
+
+msgid "Some menu entries have missing parents or circular relationships and are skipped."
+msgstr ""
+
+msgid "Some navigation entries have no usable label or link and are skipped."
+msgstr ""
+
+msgid "Some navigation targets or referenced menus are missing or unavailable."
+msgstr ""
+
+msgid "Some submenu entries are hidden by the configured depth limit."
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "The block navigation exceeded a safe parsing limit. Simplify the menu."
+msgstr ""
+
+msgid "The custom toolbar menu is disabled."
+msgstr ""
+
+msgid "The menu is restricted to the configured frontend or administration context."
+msgstr ""
+
+msgid "This block menu contains unsupported blocks. Only links and submenus appear in the toolbar."
+msgstr ""
+
+msgid "Toolbar diagnostics"
+msgstr ""
+
+msgid "Transfer settings"
+msgstr ""
+
+msgid "Website administration"
+msgstr ""
+
+msgid "Yes"
+msgstr ""
+
+msgid "Your changes"
+msgstr ""
+
+msgid "Your profile hides the toolbar on the frontend. Check your profile preference."
+msgstr ""
+
+msgid "Comfort and assistant access"
+msgstr ""
+
+msgid "Menu source type"
+msgstr ""
+
+msgid "Creating navigation…"
+msgstr ""
+
+msgid "The navigation could not be created. Your toolbar settings have not changed."
+msgstr ""
+
+msgid "Navigation created and selected in the menu list. Save your toolbar settings to use it. Header and templates remain unchanged."
+msgstr ""
+
+msgid "Edit this block navigation"
+msgstr ""
+
+msgid "Enter a navigation name of at most 100 characters."
+msgstr ""
+
+msgid "The source theme does not provide the native navigation editor."
+msgstr ""
+
+msgid "Create new block navigation"
+msgstr ""
+
+msgid "Create an independent empty menu. No header or template will be changed."
+msgstr ""
+
+msgid "Navigation name"
+msgstr ""
+
+msgid "Create navigation"
+msgstr ""
+
+msgid "Creating navigation here requires JavaScript. You can also use the native navigation editor."
+msgstr ""
+
+msgid "Manage classic menus"
+msgstr ""
+
+msgid "Website and WP-Admin"
+msgstr ""
+
+msgid "WP-Admin only"
+msgstr ""
+
+msgid "WP-Admin"
+msgstr ""
+
+msgid "Network Admin"
+msgstr ""
+
+msgid "WP-Admin, content types and Site Health"
+msgstr ""
+
+msgid "Network Admin and network New menu"
+msgstr ""
+
+msgid "The menu is restricted to the configured website or WP-Admin context."
+msgstr ""
+
+msgid "Toolbar Menu (previous assignment)"
+msgstr ""
+
+msgid "No source menu is available. Choose an existing menu, or use the previous toolbar assignment."
+msgstr ""
+
+msgid "Menu source"
+msgstr ""
+
+msgid "Use the menu from the previous toolbar assignment"
+msgstr ""
+
+msgid "Choose a menu directly. Existing setups from version 3.x can continue to use their previous toolbar assignment."
+msgstr ""
+
+msgid "Toolbar icon"
+msgstr ""
+
+msgid "Main item display"
+msgstr ""
+
+msgid "Text"
+msgstr ""
+
+msgid "Icon and text"
+msgstr ""
+
+msgid "Icon only"
+msgstr ""
+
+msgid "Control center"
+msgstr ""
+
+msgid "Menu tree"
+msgstr ""
+
+msgid "Rocket"
+msgstr ""
+
+msgid "Bookmark"
+msgstr ""
+
+msgid "Network"
+msgstr ""
+
+msgid "Star"
+msgstr ""
+
+msgid "An icon appears on the shared toolbar item or the only root item in your menu. Menus with several root items keep their text labels."
+msgstr ""
+
+msgid "This menu has several root items. Its toolbar entries use text without an icon."
+msgstr ""
+
+msgid "View details"
+msgstr ""
+
+msgid "GitHub repository"
+msgstr ""
+
+msgid "Newsletter"
+msgstr ""
+
+msgid "The settings could not be read from the database. Nothing was saved. Please try again."
 msgstr ""

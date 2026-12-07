@@ -45,16 +45,24 @@
    const fragment = document.createDocumentFragment();
    fragment.append(element('h3',config.labels.preview));
    const model = element('div'); model.className = 'mstba-toolbar-model' + (result.position === 'right' ? ' mstba-model-right' : '');
+   const mainLabel = (tag,text,decorate) => {
+    const node=element(tag);
+    if(decorate && ['both','icon'].includes(result.mainDisplay) && config.icons?.[result.mainIcon]){
+     const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),path=document.createElementNS('http://www.w3.org/2000/svg','path');
+     for(const [key,value] of Object.entries({class:'mstba-main-icon',width:'20',height:'20',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.7','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',focusable:'false'}))svg.setAttribute(key,value);
+     path.setAttribute('d',config.icons[result.mainIcon]);svg.append(path);const label=element('span',text);label.className=result.mainDisplay==='icon'?'screen-reader-text':'mstba-main-label';node.append(svg,label);node.title=text;
+    }else{node.textContent=text;}return node;
+   };
    const note = element('p',config.labels.model); note.className = 'mstba-model-note'; model.append(note);
    let host = model;
-   if (result.group) { const group = element('details'); group.className = 'mstba-model-group'; group.open = true; group.append(element('summary',result.group)); model.append(group); host = group; }
+   if (result.group) { const group = element('details'); group.className = 'mstba-model-group'; group.open = true; group.append(mainLabel('summary',result.group,result.iconTarget==='group')); model.append(group); host = group; }
    const tree = element('ul'); tree.className = 'mstba-preview-tree' + (result.group ? '' : ' mstba-model-roots'); host.append(tree);
    const lists = [tree];
    result.rows.forEach((row,index) => {
     const depth = Math.max(0,Math.min(200,Number(row.depth)||0));
     while (lists.length > depth + 1) lists.pop();
     const li = element('li'); li.classList.add('mstba-level-'+String(Math.min(4,depth))); (lists[depth] || tree).append(li);
-    const label = element(index + 1 < result.rows.length && result.rows[index+1].depth > depth ? 'summary' : 'span',row.title);
+    const label = mainLabel(index + 1 < result.rows.length && result.rows[index+1].depth > depth ? 'summary' : 'span',row.title,result.iconTarget==='root'&&depth===0);
     const level = element('span',' · ' + config.labels.level.replace('%d',String(depth))); level.className = 'screen-reader-text'; label.append(level);
     if (label.tagName === 'SUMMARY') { const details = element('details'); details.open = true; const children = element('ul'); details.append(label,children); li.append(details); lists[depth+1] = children; }
     else { label.className = 'mstba-model-label'; li.append(label); }
@@ -73,9 +81,9 @@
   revision++; controller?.abort(); clearTimeout(timer); panel.removeAttribute('aria-busy');
   status.textContent = config.labels.draft; timer = setTimeout(update, 300);
  };
- const keys = ['enabled','menu_id','source_site','context','audience','position','anchor','child_depth','layout','label','plugin_zip_submenu','theme_zip_submenu','new_plugins','new_themes'];
- form.addEventListener('input',event => { if (keys.some(key => event.target.name === 'mstba[' + key + ']')) schedule(); });
- form.addEventListener('change',event => { if (keys.some(key => event.target.name === 'mstba[' + key + ']')) schedule(); });
+ const keys = ['enabled','menu_id','source_site','context','audience','position','anchor','child_depth','layout','menu_type','menu_display','menu_icon','label','plugin_zip_submenu','theme_zip_submenu','new_plugins','new_themes'];
+ form.addEventListener('input',event => { if ((keys.some(key => event.target.name === 'mstba[' + key + ']') || event.target.name?.startsWith('mstba[integration_choices]['))) schedule(); });
+ form.addEventListener('change',event => { if ((keys.some(key => event.target.name === 'mstba[' + key + ']') || event.target.name?.startsWith('mstba[integration_choices]['))) schedule(); });
  form.addEventListener('reset',event => queueMicrotask(() => { if (!event.defaultPrevented) schedule(); }));
  form.addEventListener('submit', () => { revision++; controller?.abort(); clearTimeout(timer); });
 })();
@@ -116,4 +124,38 @@
  icon.addEventListener('change', refresh);
  label.addEventListener('input', refresh);
  refresh();
+})();
+
+/* One explicit creation request; preserve the surrounding unsaved settings. */
+(() => {
+ 'use strict';
+ const config=window.mstbaNavigationCreate,button=document.getElementById('mstba-navigation-create');
+ if(!config||!button||!window.fetch)return;
+ const container=button.closest('[data-source]'),input=document.getElementById('mstba-navigation-name'),status=document.getElementById('mstba-navigation-create-status'),select=document.getElementById('mstba-menu_id');
+ let busy=false;
+ const refresh=()=>{button.disabled=busy||!input.value.trim();};
+ input.addEventListener('input',refresh);refresh();
+ input.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();if(!button.disabled)button.click();}});
+ button.addEventListener('click',async()=>{
+  if(busy||!input.value.trim())return;
+  busy=true;refresh();input.readOnly=true;status.textContent=config.busy;
+  const data=new FormData();data.set('action','mstba_create_navigation');data.set('nonce',config.nonce);data.set('source',container.dataset.source);data.set('name',input.value);
+  try{
+   const response=await fetch(config.url,{method:'POST',credentials:'same-origin',body:data});const payload=await response.json();
+   if(!response.ok||!payload.success)throw new Error(payload.data?.message||config.error);
+   const menu=payload.data;if(!Number.isInteger(menu.id)||menu.id<1||typeof menu.name!=='string')throw new Error(config.error);
+   const value='block:'+menu.id;select.add(new Option(config.prefix+menu.name,value));select.value=value;select.dispatchEvent(new Event('change',{bubbles:true}));
+   status.textContent=config.created;
+   if(typeof menu.edit_url==='string'&&['http:','https:'].includes(new URL(menu.edit_url,location.href).protocol)){const link=document.createElement('a');link.href=menu.edit_url;link.textContent=config.edit;status.append(document.createTextNode(' '),link);}
+   input.value='';
+  }catch(error){status.textContent=error.message||config.error;}
+  finally{busy=false;input.readOnly=false;refresh();}
+ });
+})();
+
+/* Icon choices are relevant only when the main entry includes an icon. */
+(() => {
+ const display=document.getElementById('mstba-menu_display'),row=document.getElementById('mstba-row-menu_icon');
+ if(!display||!row)return;
+ const refresh=()=>{row.hidden=display.value==='text';};display.addEventListener('change',refresh);refresh();
 })();

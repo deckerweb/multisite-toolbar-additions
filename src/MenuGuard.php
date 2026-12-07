@@ -24,6 +24,8 @@ final class MenuGuard {
 	 * @return void
 	 */
 	public function register() {
+		add_filter( 'pre_set_theme_mod_nav_menu_locations', [ $this, 'preserve_location' ], 10, 2 );
+		add_filter( 'pre_update_option_theme_mods_' . get_option( 'stylesheet' ), [ $this, 'preserve_theme_mods' ], 10, 2 );
 		add_filter( 'map_meta_cap', [ $this, 'capabilities' ], 10, 4 );
 		add_filter( 'rest_pre_dispatch', [ $this, 'rest' ], 10, 3 );
 		add_action( 'customize_register', [ $this, 'customizer' ], 100 );
@@ -36,12 +38,35 @@ final class MenuGuard {
 	 * @return bool Result described above; unrelated hook values remain unchanged.
 	 */
 	private function active( $user_id ) { return is_multisite() && ! is_super_admin( $user_id ) && get_current_blog_id() === $this->settings->source(); }
+	/** Preserve the legacy shared assignment while allowing unrelated locations to change.
+	 * @param mixed $value Proposed complete location map.
+	 * @param mixed $old Previous map read by Core.
+	 * @return mixed Protected map or unchanged proposal outside the guarded scope.
+	 */
+	public function preserve_location( $value, $old ) {
+		if ( ! $this->active( get_current_user_id() ) || 'block' === $this->settings->get( 'menu_type' ) || $this->settings->get( 'menu_id' ) ) { return $value; }
+		if ( ! is_array( $old ) || ! array_key_exists( 'mstba_menu', $old ) ) { return $value; }
+		$value = is_array( $value ) ? $value : [];
+		$value['mstba_menu'] = $old['mstba_menu'];
+		return $value;
+	}
+	/** Guard direct theme-mod option updates as well as Core set_theme_mod calls.
+	 * @param mixed $value Proposed theme mods.
+	 * @param mixed $old Previous theme mods.
+	 * @return mixed Theme mods with the protected location preserved.
+	 */
+	public function preserve_theme_mods( $value, $old ) {
+		$locations = $this->preserve_location( is_array( $value ) ? ( $value['nav_menu_locations'] ?? [] ) : [], is_array( $old ) ? ( $old['nav_menu_locations'] ?? [] ) : [] );
+		if ( is_array( $locations ) && isset( $locations['mstba_menu'] ) ) { $value = is_array( $value ) ? $value : []; $value['nav_menu_locations'] = $locations; }
+		return $value;
+	}
 	/**
 	 * Resolve the protected menu identifier, including the legacy location.
 	 *
 	 * @return int Result described above; unrelated hook values remain unchanged.
 	 */
 	private function menu() {
+		if('block'===$this->settings->get('menu_type')){return 0;}
 		$id = (int) $this->settings->get( 'menu_id' );
 		if ( ! $id ) { $locations = get_nav_menu_locations(); $id = (int) ( $locations['mstba_menu'] ?? 0 ); }
 		return $id;
@@ -145,7 +170,9 @@ final class MenuGuard {
 	 * @return array Result described above; unrelated hook values remain unchanged.
 	 */
 	public function capabilities( $caps, $cap, $user_id, $args ) {
-		if ( ! $this->active( $user_id ) || ! $this->menu() ) { return $caps; }
+		if(!$this->active($user_id)){return $caps;}
+		if('block'===$this->settings->get('menu_type')){ $id=isset($args[0])?absint($args[0]):0; $post=$id?get_post($id):null; if($post&&'revision'===$post->post_type){$id=(int)$post->post_parent;} if(in_array($cap,['edit_post','delete_post'],true)&&$this->block_protected($id)){return ['do_not_allow'];} return $caps; }
+		if(! $this->menu()){return $caps;}
 		if ( in_array( $cap, [ 'edit_term', 'delete_term', 'assign_term' ], true ) && isset( $args[0] ) && (int) $args[0] === $this->menu() ) { return [ 'do_not_allow' ]; }
 		if ( in_array( $cap, [ 'edit_post', 'delete_post' ], true ) && isset( $args[0] ) && $this->item_protected( $args[0] ) ) { return [ 'do_not_allow' ]; }
 		if ( 'edit_theme_options' === $cap && $this->request_protected( array_merge( $_GET, $_POST ) ) ) { return [ 'do_not_allow' ]; }
@@ -162,6 +189,7 @@ final class MenuGuard {
 	public function rest( $result, $server, $request ) {
 		if ( ! $this->active( get_current_user_id() ) || in_array( $request->get_method(), [ 'GET', 'HEAD', 'OPTIONS' ], true ) ) { return $result; }
 		$route = $request->get_route();
+		if('block'===$this->settings->get('menu_type')){if(preg_match('#^/wp/v2/navigation/([0-9]+)(?:/|$)#',$route,$match)&&$this->block_protected((int)$match[1])){return new \WP_Error('mstba_shared_menu',__('Only super administrators may edit the shared toolbar menu.','multisite-toolbar-additions'),['status'=>403]);}return $result;}
 		if ( ! preg_match( '#^/wp/v2/(menus|menu-items)(?:/|$)#', $route, $matches ) ) { return $result; }
 		$params = $request->get_params();
 		$protected = $this->request_protected( $params );
@@ -169,4 +197,9 @@ final class MenuGuard {
 		if ( preg_match( '#^/wp/v2/menu-items/(\d+)#', $route, $id ) ) { $protected = $protected || $this->item_protected( (int) $id[1] ); }
 		return $protected ? new \WP_Error( 'mstba_shared_menu', __( 'Only super administrators may edit the shared toolbar menu.', 'multisite-toolbar-additions' ), [ 'status' => 403 ] ) : $result;
 	}
+	/** Return the selected and reachable shared block-navigation objects. @return array */
+	private function block_ids(): array { return BlockNavigation::protection((int)$this->settings->get('menu_id'))['references']; }
+	/** Fail closed for navigation objects when the bounded reference graph is incomplete. @param int $id Target post. @return bool */
+	private function block_protected(int $id): bool { $graph=BlockNavigation::protection((int)$this->settings->get('menu_id')); return in_array($id,$graph['references'],true)||(!$graph['complete']&&'wp_navigation'===get_post_type($id)); }
+
 }

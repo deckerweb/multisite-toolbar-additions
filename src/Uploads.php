@@ -146,6 +146,7 @@ final class Uploads {
 		if ( self::leitstand( $type ) ) { wp_safe_redirect( self::url( $type ) ); exit; }
 		$action = is_multisite() ? network_admin_url( 'update.php?action=upload-' . $type ) : admin_url( 'update.php?action=upload-' . $type );
 		echo '<div class="wrap mstba-upload"><h1>' . esc_html( self::title( $type ) ) . '</h1><section class="mstba-upload-card">';
+		if((new Settings())->get('context_hints')){echo '<p class="description">'.esc_html(ContextHints::label(is_multisite())).'</p>';}
 		echo '<p>' . esc_html__( 'Choose the installable ZIP from the provider. WordPress checks the package and confirms replacement of an existing version.', 'multisite-toolbar-additions' ) . '</p>';
 		if ( is_multisite() ) { echo '<p>' . esc_html__( 'Files are shared by the entire Multisite installation. Replacing them can affect every website and network using this extension.', 'multisite-toolbar-additions' ) . '</p>'; }
 		echo '<details class="mstba-upload-help"><summary>' . esc_html__( 'What is checked before installation?', 'multisite-toolbar-additions' ) . '</summary><p>' . esc_html__( 'The preview reads package metadata without extracting or running files. It is not a malware scan or compatibility guarantee. Installation sends the selected file to WordPress again.', 'multisite-toolbar-additions' ) . '</p></details>';

@@ -1,0 +1,2 @@
+/* Copyright © 2026 David Decker – DECKERWEB. GPL-2.0-or-later. */
+(()=>{'use strict';if(!window.wp?.commands?.store||!wp.data?.dispatch||!Array.isArray(window.mstbaCommands))return;const store=wp.data.dispatch(wp.commands.store);for(const[id,label,url]of mstbaCommands){if(typeof id!=='string'||typeof label!=='string'||typeof url!=='string')continue;store.registerCommand({name:'mstba/'+id,label,category:'view',callback:({close})=>{close();window.location.assign(url);}});}})();

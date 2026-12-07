@@ -43,6 +43,7 @@ try {
  do_action( 'admin_menu' );
  $bar = tools_bar();
  verify_tools( (bool) $bar->get_node( 'ddw-mstba-admin-tools' ), 'Administrator group' );
+ verify_tools( $bar->get_node('ddw-mstba-admin-tools')->href === '#' && $bar->get_node('ddw-mstba-admin-tools')->meta['tabindex'] === 0, 'Keyboard-focusable native tools disclosure' );
  foreach ( [ 'devkit', 'debug-toolkit', 'admin-cleaner' ] as $id ) {
   $node = $bar->get_node( 'ddw-mstba-'.$id );
   verify_tools( $node && $node->parent === 'ddw-mstba-admin-tools', 'Grouped '.$id );

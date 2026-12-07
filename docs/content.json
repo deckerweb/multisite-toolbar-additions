@@ -1,10 +1,126 @@
 {
-  "version": "4.2.2",
+  "version": "4.3.0",
   "working_tree": {
-    "en": "",
-    "de": ""
+    "en": "**Release preparation:** Version 4.3.0 is prepared for approval. The latest published release remains [4.2.2](https://github.com/deckerweb/multisite-toolbar-additions/releases/tag/v4.2.2). The 4.3.0 download will follow after release approval. Compatibility checks include WordPress 7.2 RC5; this does not certify the forthcoming final Core release.",
+    "de": "**Release-Vorbereitung:** Version 4.3.0 ist zur Freigabe vorbereitet. Die zuletzt veröffentlichte Version bleibt [4.2.2](https://github.com/deckerweb/multisite-toolbar-additions/releases/tag/v4.2.2). Der Download für 4.3.0 folgt nach der Release-Freigabe. Die Kompatibilitätsprüfung umfasst WordPress 7.2 RC5; sie ersetzt keine Prüfung des kommenden finalen Core-Releases."
   },
   "releases": [
+    {
+      "version": "4.3.0",
+      "date": "2026-12-07",
+      "items": [
+        {
+          "category": "New",
+          "en": "Site Essentials shortcuts in Admin Tools open settings, PHP memory and system information, upload limits and website checks. Eligible network administrators can also open its network settings.",
+          "de": "Site-Essentials-Verknüpfungen unter Admin-Werkzeuge öffnen Einstellungen, PHP-Speicher und Systeminformationen, Upload-Limits und Website-Prüfungen. Berechtigte Netzwerkadministratoren erreichen zusätzlich die Netzwerkeinstellungen."
+        },
+        {
+          "category": "Fixed",
+          "en": "The deckerweb Plugin Catalog appears beneath Upload plugin ZIP in New → Install Plugin and respects the Plugin addition’s visibility setting.",
+          "de": "Der deckerweb Plugin-Katalog steht unter Neu → Plugin installieren unterhalb von Plugin-ZIP hochladen und beachtet die Sichtbarkeit des Plugin-Eintrags."
+        },
+        {
+          "category": "Improved",
+          "en": "Plugin information links lead to the appropriate English or German product website.",
+          "de": "Plugin-Informationen verlinken auf die passende englische oder deutsche Produktwebsite."
+        },
+        {
+          "category": "Improved",
+          "en": "The network New menu uses WordPress 7.2’s native SVG plus icon while retaining its fallback on older WordPress versions.",
+          "de": "Das Netzwerkmenü Neu verwendet das native SVG-Plus-Icon von WordPress 7.2 und behält den Rückfall für ältere WordPress-Versionen."
+        },
+        {
+          "category": "Fixed",
+          "en": "Grouped toolbar menus and Admin Tools can be reached by keyboard and opened with Enter.",
+          "de": "Gruppierte Toolbar-Menüs und Admin-Werkzeuge sind per Tastatur erreichbar und lassen sich mit Enter öffnen."
+        },
+        {
+          "category": "New",
+          "en": "Saved block navigation can be selected as a toolbar source without being placed in a website template.",
+          "de": "Gespeicherte Block-Navigation kann ohne Einbindung in ein Website-Template als Toolbar-Quelle gewählt werden."
+        },
+        {
+          "category": "New",
+          "en": "Choose which individual plugin integrations appear in the toolbar.",
+          "de": "Einzeln auswählen, welche Plugin-Integrationen in der Toolbar erscheinen."
+        },
+        {
+          "category": "New",
+          "en": "Export portable settings as JSON and review an import before applying it.",
+          "de": "Übertragbare Einstellungen als JSON exportieren und einen Import vor der Übernahme prüfen."
+        },
+        {
+          "category": "New",
+          "en": "Optional shortcuts in the native WordPress command palette.",
+          "de": "Optionale Verknüpfungen in der nativen WordPress-Befehlspalette."
+        },
+        {
+          "category": "New",
+          "en": "Optional read-only assistant diagnostics through deckerweb Abilities, disabled by default.",
+          "de": "Optionale rein lesende Assistenz-Diagnose über deckerweb Abilities, standardmäßig deaktiviert."
+        },
+        {
+          "category": "Improved",
+          "en": "Visibility diagnostics explain skipped menu entries and personal toolbar preferences.",
+          "de": "Die Sichtbarkeitsdiagnose erklärt übersprungene Menüeinträge und persönliche Toolbar-Einstellungen."
+        },
+        {
+          "category": "Improved",
+          "en": "Destination hints distinguish WP-Admin from Network Admin links.",
+          "de": "Zielhinweise unterscheiden Verknüpfungen zum WP-Admin und zum Netzwerk-Admin."
+        },
+        {
+          "category": "Fixed",
+          "en": "Concurrent settings changes are detected before saving, including first-time site and network setup. A comparison preserves your inputs.",
+          "de": "Gleichzeitige Einstellungsänderungen werden vor dem Speichern erkannt, auch bei der ersten Einrichtung einer Website oder eines Netzwerks. Ein Vergleich erhält deine Eingaben."
+        },
+        {
+          "category": "New",
+          "en": "Create independent block navigation directly in toolbar settings without changing a header or template.",
+          "de": "Eigenständige Block-Navigation direkt in den Toolbar-Einstellungen anlegen, ohne Header oder Templates zu verändern."
+        },
+        {
+          "category": "New",
+          "en": "Eight original SVG icons and text, icon-and-text or icon-only display for a shared toolbar entry or a single menu root.",
+          "de": "Acht eigene SVG-Icons und die Darstellung als Text, Icon und Text oder nur Icon für einen gemeinsamen Toolbar-Eintrag oder einen einzelnen Stamm-Eintrag."
+        },
+        {
+          "category": "Improved",
+          "en": "Clearer menu-source and legacy-assignment labels; consistent WP-Admin terminology.",
+          "de": "Klarere Beschriftungen für Menüquelle und bisherige Toolbar-Zuweisung sowie einheitliche Bezeichnung WP-Admin."
+        },
+        {
+          "category": "Improved",
+          "en": "The Plugins screen offers native plugin details and localized newsletter links.",
+          "de": "Die Plugins-Seite bietet native Plugin-Details und sprachabhängige Newsletter-Links."
+        },
+        {
+          "category": "Improved",
+          "en": "The admin footer links to the repository and localized newsletter.",
+          "de": "Der Admin-Footer verlinkt auf das Repository und den sprachabhängigen Newsletter."
+        },
+        {
+          "category": "Fixed",
+          "en": "Preserve the previous shared toolbar-menu assignment when a site administrator saves other menu locations.",
+          "de": "Die bisherige gemeinsame Toolbar-Menüzuweisung bleibt erhalten, wenn ein Website-Administrator andere Menüpositionen speichert."
+        },
+        {
+          "category": "Improved",
+          "en": "Block-navigation parsing reuses request-local results and enforces cumulative byte, reference and traversal limits. Incomplete graphs never expand edit permissions.",
+          "de": "Die Auswertung von Block-Navigation nutzt Ergebnisse innerhalb der Anfrage erneut und begrenzt Gesamtgröße, Referenzen und Traversierung. Unvollständige Referenzgraphen erweitern keine Bearbeitungsrechte."
+        },
+        {
+          "category": "Fixed",
+          "en": "Enforce the portable-field allowlist again when applying an import, separately from complete settings-conflict review.",
+          "de": "Die Liste übertragbarer Felder wird bei der Importübernahme erneut durchgesetzt, getrennt von der Bestätigung vollständiger Einstellungskonflikte."
+        },
+        {
+          "category": "Fixed",
+          "en": "Distinguish database read failures from missing settings and stop before writing.",
+          "de": "Datenbank-Lesefehler werden von fehlenden Einstellungen unterschieden und stoppen die Speicherung vor dem Schreibzugriff."
+        }
+      ]
+    },
     {
       "version": "4.2.2",
       "date": "2026-11-08",
@@ -549,7 +665,7 @@
       },
       "de": {
         "question": "Ist Multisite erforderlich?",
-        "answer": "Nein. Einzelne WordPress-Websites und Multisite-Netzwerke werden beide seit der ersten Veröffentlichung 2012 unterstützt. Auch auf einer einzelnen Website sind das konfigurierbare Toolbar-Menü, Plugin-/Theme-ZIP-Uploader, Menüvorschau und Einstellungen nutzbar. In Multisite kommen Netzwerkverwaltung und gemeinsame Menüs hinzu."
+        "answer": "Nein. Einzelne WordPress-Websites und Multisite-Netzwerke werden beide seit der ersten Veröffentlichung 2012 unterstützt. Auch auf einer einzelnen Website sind das konfigurierbare Toolbar-Menü, Plugin-/Theme-ZIP-Uploader, Menüvorschau und Einstellungen nutzbar. In Multisite kommen Netzwerk-Admin und gemeinsame Menüs hinzu."
       }
     },
     {
@@ -560,7 +676,7 @@
       },
       "de": {
         "question": "Wo finde ich die Einstellungen?",
-        "answer": "Einzelinstallation: Einstellungen → Toolbar-Erweiterungen. Netzwerkaktivierung: Netzwerkverwaltung → Einstellungen → Toolbar-Erweiterungen. Bei Einzelaktivierung in Multisite verwendet ein Super-Administrator Einstellungen → Toolbar-Erweiterungen auf der aktiven Website; die Einstellungen gelten weiterhin für das Netzwerk."
+        "answer": "Einzelinstallation: Einstellungen → Toolbar-Erweiterungen. Netzwerkaktivierung: Netzwerk-Admin → Einstellungen → Toolbar-Erweiterungen. Bei Einzelaktivierung in Multisite verwendet ein Super-Administrator Einstellungen → Toolbar-Erweiterungen auf der aktiven Website; die Einstellungen gelten weiterhin für das Netzwerk."
       }
     },
     {
@@ -571,7 +687,7 @@
       },
       "de": {
         "question": "Wie wähle ich das Toolbar-Menü?",
-        "answer": "Erstelle ein normales Navigationsmenü und wähle Quellwebsite und Menü in den Einstellungen. Netzwerkaktivierung verwendet standardmäßig die Haupt-Website; Einzelaktivierung die aktive Website. Aktiviere das Plugin auf der Quellwebsite oder netzwerkweit, damit der Schutz des gemeinsamen Menüs greifen kann. Die alte Menüposition mstba_menu bleibt als Rückfalllösung erhalten."
+        "answer": "Erstelle ein normales Navigationsmenü und wähle Quellwebsite und Menü in den Einstellungen. Netzwerkaktivierung verwendet standardmäßig die Haupt-Website; Einzelaktivierung die aktive Website. Aktiviere das Plugin auf der Quellwebsite oder netzwerkweit, damit der Schutz des gemeinsamen Menüs greifen kann. Die bisherige Toolbar-Zuweisung mstba_menu bleibt als Rückfalllösung erhalten."
       }
     },
     {
@@ -670,7 +786,7 @@
       },
       "de": {
         "question": "Was ist die deckerweb Plugin Library?",
-        "answer": "Ein gemeinsamer Installer-Reiter für freigegebene deckerweb Plugins. Library 1.3.0 prüft Paketprüfsummen und Abhängigkeiten, trennt Installation von Aktivierung und verwendet eine gemeinsam gewählte Laufzeit für teilnehmende Plugins. Der mitgelieferte Katalog enthält freigegebene Veröffentlichungen; Online-Katalogupdates sind optional und standardmäßig aus. In Multisite muss ein teilnehmender Host netzwerkweit aktiviert sein, damit die Library in der Netzwerkverwaltung verfügbar ist."
+        "answer": "Ein gemeinsamer Installer-Reiter für freigegebene deckerweb Plugins. Library 1.3.0 prüft Paketprüfsummen und Abhängigkeiten, trennt Installation von Aktivierung und verwendet eine gemeinsam gewählte Laufzeit für teilnehmende Plugins. Der mitgelieferte Katalog enthält freigegebene Veröffentlichungen; Online-Katalogupdates sind optional und standardmäßig aus. In Multisite muss ein teilnehmender Host netzwerkweit aktiviert sein, damit die Library in der Netzwerk-Admin verfügbar ist."
       }
     },
     {
@@ -714,7 +830,7 @@
       },
       "de": {
         "question": "Bleibt mein 3.x-Menü beim Upgrade erhalten?",
-        "answer": "Ja: bestehende Navigationsmenüs bleiben in WordPress. Die alte Menüposition mstba_menu wird weiterhin erkannt. Prüfe nach dem ersten Upgrade neue Einstellungen und optionale Verknüpfungen. Sichere die Installation vor einem großen Versionswechsel."
+        "answer": "Ja: bestehende Navigationsmenüs bleiben in WordPress. Die bisherige Toolbar-Zuweisung mstba_menu wird weiterhin erkannt. Prüfe nach dem ersten Upgrade neue Einstellungen und optionale Verknüpfungen. Sichere die Installation vor einem großen Versionswechsel."
       }
     },
     {
@@ -782,6 +898,50 @@
         "question": "Speichert die Menüvorschau Änderungen?",
         "answer": "Nein. Ohne JavaScript zeigt sie die gespeicherten Einstellungen. Mit JavaScript aktualisiert eine Änderung an den Menüfeldern eine signierte, schreibfreie Vorschau noch nicht gespeicherter Werte. Erst Änderungen speichern sichert die Einstellungen. Vorschau-Einträge führen nicht zu den verlinkten Zielen. Die Vorschau zeigt bis zu 200 Einträge, ohne das tatsächliche Toolbar-Menü zu begrenzen. Die Prüfung des Bezugseintrags gilt für die aktuelle Seite, nicht für sämtliche Frontend- oder Adminansichten. Mit Alle Änderungen speichern in der beim Scrollen erreichbaren Leiste übernimmst du die Einstellungen. Geänderte Formularwerte werden markiert; beim Verlassen oder Neuladen wird vor dem Verwerfen gewarnt. Zurückgenommene Änderungen löschen die Warnung. Das vereinfachte dunkle Toolbar-Modell besitzt per Tastatur aufklappbare Gruppen; die Übersicht der wirksamen Einstellungen folgt danach."
       }
+    },
+    {
+      "group": "menus",
+      "en": {
+        "question": "Can I use a block navigation menu that is not displayed on my website?",
+        "answer": "Yes. Save a published navigation menu and select its Block navigation entry in MSTBA. It does not need a template assignment. Native links, Home links and submenus are supported. Other blocks are skipped and diagnosed. This controls toolbar visibility, not access to linked pages. To create one, open Create new block navigation in MSTBA, enter a name and confirm. It is selected as an unsaved preference; save toolbar settings separately. Use Edit this block navigation to add links in WordPress."
+      },
+      "de": {
+        "question": "Kann ich eine Block-Navigation verwenden, die auf meiner Website nicht angezeigt wird?",
+        "answer": "Ja. Speichere ein veröffentlichtes Navigationsmenü und wähle dessen Eintrag Block-Navigation in MSTBA. Eine Template-Zuordnung ist nicht nötig. Native Links, Startseitenlinks und Untermenüs werden unterstützt. Andere Blöcke werden übersprungen und in der Diagnose erklärt. Das steuert die Toolbar-Anzeige, nicht den Zugriff auf verlinkte Seiten. Zum Anlegen öffnest du Neue Block-Navigation anlegen in MSTBA, gibst einen Namen ein und bestätigst. Das neue Menü wird als ungespeicherte Auswahl übernommen; speichere die Toolbar-Einstellungen separat. Über Diese Block-Navigation bearbeiten ergänzt du die Links in WordPress."
+      }
+    },
+    {
+      "group": "data",
+      "en": {
+        "question": "What does the settings transfer include?",
+        "answer": "Portable preferences only. It excludes website/menu IDs, deletion preferences and assistant grants. Import first displays a comparison. It retains the configured destination website and asks you to choose its menu; it never creates or copies menus. JSON files are bounded to 64 KB and not retained."
+      },
+      "de": {
+        "question": "Was enthält die Einstellungsübertragung?",
+        "answer": "Nur übertragbare Einstellungen. Website-/Menü-IDs, Löschoption und Assistenz-Freigaben sind ausgeschlossen. Der Import zeigt zuerst einen Vergleich. Er behält die eingestellte Zielwebsite bei und lässt dich deren Menü wählen; Menüs werden nicht erstellt oder kopiert. JSON-Dateien sind auf 64 KB begrenzt und werden nicht aufbewahrt."
+      }
+    },
+    {
+      "group": "technical",
+      "en": {
+        "question": "Does assistant access allow changes?",
+        "answer": "No. Explicitly enabling it exposes only mstba/toolbar-status through native WordPress Abilities (REST/MCP). It returns enabled state, source website, menu type and diagnostic reasons. It does not return menu contents or credentials and offers no writes, uploads or installation actions. Core 6.9+ is required for this optional feature; MSTBA remains usable on Core 6.7. No transport account or external connection is created."
+      },
+      "de": {
+        "question": "Darf der Assistenz-Zugang Änderungen vornehmen?",
+        "answer": "Nein. Seine ausdrückliche Aktivierung gibt ausschließlich mstba/toolbar-status über native WordPress Abilities (REST/MCP) frei. Zurückgegeben werden Aktivierungszustand, Quellwebsite, Menüart und Diagnosegründe. Menüinhalte oder Zugangsdaten werden nicht ausgegeben; Schreib-, Upload- oder Installationsaktionen fehlen. Diese optionale Funktion benötigt WordPress ab 6.9; MSTBA bleibt ab 6.7 nutzbar. Es werden kein Transportkonto und keine externe Verbindung angelegt."
+      }
+    },
+    {
+      "group": "menu",
+      "en": {
+        "question": "When does the main toolbar icon appear?",
+        "answer": "Choose Text, Icon and text or Icon only. Text remains the default. One of eight local SVG icons can decorate the shared toolbar parent, or the only root entry when preserving the original menu structure. With several root entries, text remains visible and the preview explains why. Icon-only entries keep an accessible menu name and tooltip. No uploads, icon fonts or external requests are needed."
+      },
+      "de": {
+        "question": "Wann erscheint das Icon am Toolbar-Haupteintrag?",
+        "answer": "Wähle Text, Icon und Text oder Nur Icon. Text bleibt die Standardeinstellung. Eines der acht lokalen SVG-Icons erscheint am gemeinsamen Toolbar-Eintrag oder am einzigen Stamm-Eintrag bei unveränderter Menüstruktur. Bei mehreren Stamm-Einträgen bleibt Text sichtbar; die Vorschau erklärt den Grund. Bei Nur Icon bleibt der Menüname für Screenreader und als Hinweis beim Darüberfahren erhalten. Uploads, Icon-Schriften und externe Anfragen sind nicht nötig."
+      }
     }
   ],
   "unreleased": [],
@@ -793,7 +953,7 @@
       ],
       [
         "Position, visibility and depth",
-        "Choose first/last, before/after a reference item or the right side. Show the menu on the frontend, in administration or both. Choose one to ten child levels, or all. Missing references fall back to the end."
+        "Choose first/last, before/after a reference item or the right side. Show the menu on the frontend, in WP-Admin or both. Choose one to ten child levels, or all. Missing references fall back to the end."
       ],
       [
         "Upload shortcuts",
@@ -813,11 +973,31 @@
       ],
       [
         "Admin Tools",
-        "Active DevKit Pro, WP Debug Toolkit and WP Admin Cleaner appear in a compact group below the website toolbar entry. Verified module and settings links are available to administrators and super administrators only. Plugin access restrictions remain respected. Keep the group below the website entry or place it on the right with one of three original icons. Its label is customizable. WP Debug Toolkit opens its installed Debug Viewer first, using the configured slug; plugin settings remain directly available."
+        "Active DevKit Pro, WP Debug Toolkit and WP Admin Cleaner appear in a compact group below the website toolbar entry. Verified module and settings links are available to administrators and super administrators only. Plugin access restrictions remain respected. Keep the group below the website entry or place it on the right with one of three original icons. Its label is customizable. WP Debug Toolkit opens its installed Debug Viewer first, using the configured slug; plugin settings remain directly available. Site Essentials 1.1.0 or newer adds settings, PHP memory/system information, upload limits and website checks to this group; links are shown only while it is active and the destination is available. Network settings additionally require network activation and matching permissions."
       ],
       [
         "Library shortcuts",
-        "The deckerweb catalog appears under New and Toolbar Settings when available. Library Settings remain accessible even when the catalog is hidden. Multisite links require an active network host and matching permissions."
+        "The deckerweb catalog appears under New → Install Plugin, below Upload plugin ZIP, and under Toolbar Settings when available. Library Settings remain accessible even when the catalog is hidden. Multisite links require an active network host and matching permissions."
+      ],
+      [
+        "Saved block navigation",
+        "Choose a published block navigation menu even when no template uses it. Links, Home links and submenus become native toolbar entries. Search, logos, page lists and arbitrary blocks are not rendered; diagnostics explain skipped content. Manage navigation with the native Site Editor where available. Create an independent empty menu directly in settings; no header or template assignment is changed. Very large or excessively nested sources are stopped with a diagnostic. In Multisite, an incomplete protection graph temporarily prevents site administrators from editing navigation objects on the shared source website; a super administrator can simplify or correct the source."
+      ],
+      [
+        "Individual integration controls",
+        "Show or hide individual detected tools while retaining the main switch and WordPress permission checks. Existing support remains available."
+      ],
+      [
+        "Settings transfer and conflict protection",
+        "Export portable preferences as JSON, preview an import and choose a destination menu. Website/menu IDs and assistant grants are not transferred. Concurrent changes trigger a comparison that preserves your inputs."
+      ],
+      [
+        "Command palette and optional assistance",
+        "Optional native command-palette shortcuts open settings, menu editing and authorized upload/system pages. Optional read-only deckerweb Abilities diagnostics require WordPress 6.9 or newer and explicit activation. They expose status and reasons, not menu contents, and cannot install or change anything."
+      ],
+      [
+        "Your toolbar icon",
+        "Choose from eight original local SVG icons. Keep text, combine icon and text, or show an icon with an accessible label. Available for the shared menu parent or a menu with exactly one root entry."
       ]
     ],
     "de": [
@@ -827,14 +1007,14 @@
       ],
       [
         "Position, Sichtbarkeit und Tiefe",
-        "Wähle zuerst/zuletzt, vor/nach einem Bezugseintrag oder die rechte Seite. Zeige das Menü im Frontend, im Admin oder in beiden. Wähle eine bis zehn Kindebenen oder alle. Fehlt der Bezugseintrag, erscheint das Menü am Ende."
+        "Wähle zuerst/zuletzt, vor/nach einem Bezugseintrag oder die rechte Seite. Zeige das Menü im Frontend, im WP-Admin oder in beiden. Wähle eine bis zehn Kindebenen oder alle. Fehlt der Bezugseintrag, erscheint das Menü am Ende."
       ],
       [
         "Upload-Verknüpfungen",
         "Plugins und Themes stehen im Website-Toolbar-Menü direkt nacheinander, auch in Multisite. Ergänzungen unter Neu stehen am Ende und besitzen unabhängige Schalter: Plugins an, Themes aus. Beide ZIP-Admin-Untermenüs sind standardmäßig an. Upload-Links verwenden die verfügbaren gemeinsamen Upload-Seiten oder eigene Seiten mit Drag-and-drop und begrenzter Metadatenvorschau; WordPress übernimmt die Installation."
       ],
       [
-        "Multisite-Verwaltung",
+        "Multisite-Admin",
         "Nutze eine netzwerkweite Menüquelle mit optionaler Sichtbarkeit für Website-Administratoren. Gemeinsame Menüs dürfen nur Super-Administratoren bearbeiten. Zielseiten-Rechte gelten weiterhin; zusätzliche Website-Verknüpfungen sind begrenzt."
       ],
       [
@@ -847,21 +1027,41 @@
       ],
       [
         "Admin-Werkzeuge",
-        "Aktives DevKit Pro, WP Debug Toolkit und WP Admin Cleaner erscheinen in einer kompakten Gruppe unter dem Website-Eintrag der Toolbar. Geprüfte Modul- und Einstellungslinks sind nur für Administratoren und Super-Administratoren sichtbar. Zugriffsbeschränkungen der Plugins bleiben erhalten. Die Gruppe lässt sich unter dem Website-Eintrag oder rechts mit einem von drei eigenen Icons platzieren. Ihr Name ist anpassbar. WP Debug Toolkit öffnet zuerst seinen eingerichteten Debug Viewer mit dem konfigurierten Slug; die Plugin-Einstellungen bleiben direkt erreichbar."
+        "Aktives DevKit Pro, WP Debug Toolkit und WP Admin Cleaner erscheinen in einer kompakten Gruppe unter dem Website-Eintrag der Toolbar. Geprüfte Modul- und Einstellungslinks sind nur für Administratoren und Super-Administratoren sichtbar. Zugriffsbeschränkungen der Plugins bleiben erhalten. Die Gruppe lässt sich unter dem Website-Eintrag oder rechts mit einem von drei eigenen Icons platzieren. Ihr Name ist anpassbar. WP Debug Toolkit öffnet zuerst seinen eingerichteten Debug Viewer mit dem konfigurierten Slug; die Plugin-Einstellungen bleiben direkt erreichbar. Site Essentials ab 1.1.0 ergänzt diese Gruppe um Einstellungen, PHP-Speicher/Systeminformationen, Upload-Limits und Website-Prüfungen; die Links erscheinen nur bei aktivem Plugin und verfügbarem Ziel. Netzwerkeinstellungen erfordern zusätzlich Netzwerkaktivierung und passende Berechtigungen."
       ],
       [
         "Library-Verknüpfungen",
-        "Der deckerweb Katalog erscheint bei Verfügbarkeit unter Neu und Toolbar-Einstellungen. Library-Einstellungen bleiben auch bei ausgeblendetem Katalog erreichbar. Multisite-Verknüpfungen benötigen einen netzwerkaktiven Host und passende Berechtigungen."
+        "Der deckerweb Katalog erscheint bei Verfügbarkeit unter Neu → Plugin installieren unterhalb von Plugin-ZIP hochladen sowie unter Toolbar-Einstellungen. Library-Einstellungen bleiben auch bei ausgeblendetem Katalog erreichbar. Multisite-Verknüpfungen benötigen einen netzwerkaktiven Host und passende Berechtigungen."
+      ],
+      [
+        "Gespeicherte Block-Navigation",
+        "Wähle ein veröffentlichtes Block-Navigationsmenü, auch wenn es kein Template verwendet. Links, Startseitenlinks und Untermenüs werden zu nativen Toolbar-Einträgen. Suche, Logos, Seitenlisten und beliebige Blöcke werden nicht ausgeführt; die Diagnose erklärt übersprungene Inhalte. Die Navigation verwaltest du mit dem nativen Website-Editor, soweit verfügbar. Ein eigenständiges, leeres Menü lässt sich direkt in den Einstellungen anlegen; Header und Template-Zuordnungen werden nicht verändert. Sehr große oder zu tief verschachtelte Quellen werden mit einem Hinweis gestoppt. Ist der Schutzgraph in Multisite unvollständig, können Website-Administratoren Navigationsobjekte auf der gemeinsamen Quellwebsite vorübergehend nicht bearbeiten; ein Super-Administrator kann die Quelle vereinfachen oder korrigieren."
+      ],
+      [
+        "Einzelne Integrationen steuern",
+        "Blende erkannte Werkzeuge einzeln ein oder aus. Hauptschalter und WordPress-Berechtigungen gelten weiterhin. Die bisherige Unterstützung bleibt erhalten."
+      ],
+      [
+        "Einstellungen übertragen und Konflikte erkennen",
+        "Exportiere übertragbare Einstellungen als JSON, prüfe einen Import und wähle ein Zielmenü. Website-/Menü-IDs und Assistenz-Freigaben werden nicht übertragen. Parallele Änderungen führen zu einem Vergleich, der deine Eingaben erhält."
+      ],
+      [
+        "Befehlspalette und optionale Assistenz",
+        "Optionale Verknüpfungen in der nativen Befehlspalette öffnen Einstellungen, Menübearbeitung und berechtigte Upload-/Systemseiten. Die optionale rein lesende Diagnose über deckerweb Abilities benötigt WordPress ab 6.9 und eine ausdrückliche Aktivierung. Sie liefert Status und Gründe, keine Menüinhalte, und kann nichts installieren oder verändern."
+      ],
+      [
+        "Dein Toolbar-Icon",
+        "Acht eigene lokale SVG-Icons stehen zur Auswahl. Behalte Text, kombiniere Icon und Text oder zeige ein Icon mit zugänglicher Beschriftung. Verfügbar am gemeinsamen Eintrag oder bei einem Menü mit genau einem Stamm-Eintrag."
       ]
     ]
   },
   "intro": {
     "en": "Put your WordPress menu in the toolbar, alongside practical administration shortcuts. Part of the QuickNav family.",
-    "de": "Dein WordPress-Menü in der Toolbar – ergänzt um praktische Schnellzugriffe für die Verwaltung. Teil der QuickNav-Serie."
+    "de": "Dein WordPress-Menü in der Toolbar – ergänzt um praktische Schnellzugriffe für den WP-Admin. Teil der QuickNav-Serie."
   },
   "install": {
     "en": "Requires WordPress 6.7+ and PHP 8.2+. Install the released ZIP via Plugins → Add New → Upload Plugin. Open Settings → Toolbar Additions. For Multisite network activation, use Network Admin → Settings → Toolbar Additions. Site-only activation uses the active site’s settings page and still requires a super administrator for network settings. The optional catalog installer needs PHP ZipArchive. Review custom 3.x snippets before a major upgrade.",
-    "de": "Benötigt WordPress 6.7+ und PHP 8.2+. Installiere die veröffentlichte ZIP über Plugins → Installieren → Plugin hochladen. Öffne Einstellungen → Toolbar-Erweiterungen. Bei Netzwerkaktivierung verwende Netzwerkverwaltung → Einstellungen → Toolbar-Erweiterungen. Einzelaktivierung verwendet die Einstellungsseite der aktiven Website; Netzwerkeinstellungen benötigen weiterhin einen Super-Administrator. Der optionale Katalog-Installer benötigt PHP ZipArchive. Prüfe eigene 3.x-Snippets vor einem großen Upgrade."
+    "de": "Benötigt WordPress 6.7+ und PHP 8.2+. Installiere die veröffentlichte ZIP über Plugins → Installieren → Plugin hochladen. Öffne Einstellungen → Toolbar-Erweiterungen. Bei Netzwerkaktivierung verwende Netzwerk-Admin → Einstellungen → Toolbar-Erweiterungen. Einzelaktivierung verwendet die Einstellungsseite der aktiven Website; Netzwerkeinstellungen benötigen weiterhin einen Super-Administrator. Der optionale Katalog-Installer benötigt PHP ZipArchive. Prüfe eigene 3.x-Snippets vor einem großen Upgrade."
   },
   "groups": {
     "en": {
@@ -903,6 +1103,26 @@
       "file": "preview",
       "en": "Toolbar-style menu preview and effective settings on a single WordPress site.",
       "de": "Toolbar-Menüvorschau und wirksame Einstellungen auf einer einzelnen WordPress-Website."
+    },
+    {
+      "file": "navigation",
+      "en": "Select saved block navigation or create an independent menu without changing the website header.",
+      "de": "Gespeicherte Block-Navigation auswählen oder ein eigenständiges Menü anlegen, ohne den Website-Header zu verändern."
+    },
+    {
+      "file": "icons",
+      "en": "Choose one of eight original icons and combine it with the toolbar entry label.",
+      "de": "Eines von acht eigenen Icons auswählen und mit der Beschriftung des Toolbar-Eintrags kombinieren."
+    },
+    {
+      "file": "transfer",
+      "en": "Export preferences or review a JSON import before applying changes.",
+      "de": "Einstellungen exportieren oder einen JSON-Import vor der Übernahme prüfen."
+    },
+    {
+      "file": "uploader",
+      "en": "Upload a plugin ZIP with clear selection, review and installation steps.",
+      "de": "Eine Plugin-ZIP mit klaren Schritten für Auswahl, Prüfung und Installation hochladen."
     }
   ]
 }

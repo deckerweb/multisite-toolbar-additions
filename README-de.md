@@ -8,15 +8,19 @@
 
 **Für einzelne WordPress-Websites und Multisite-Netzwerke. Beide werden seit 2012 unterstützt.**
 
-Dein WordPress-Menü in der Toolbar – ergänzt um praktische Schnellzugriffe für die Verwaltung. Teil der QuickNav-Serie.
+Dein WordPress-Menü in der Toolbar – ergänzt um praktische Schnellzugriffe für den WP-Admin. Teil der QuickNav-Serie.
 
 Multisite Toolbar Additions habe ich 2012 für meinen eigenen Bedarf entwickelt. Seitdem gehört es zu jeder meiner privaten und Kundeninstallationen und ist bis heute eines meiner liebsten Helferplugins für den WordPress-Alltag.
 
-**Version 4.2.2 · WordPress 6.7+ · PHP 8.2+**
+**Version 4.3.0 · WordPress 6.7+ · PHP 8.2+**
 
+**Release-Vorbereitung:** Version 4.3.0 ist zur Freigabe vorbereitet. Die zuletzt veröffentlichte Version bleibt [4.2.2](https://github.com/deckerweb/multisite-toolbar-additions/releases/tag/v4.2.2). Der Download für 4.3.0 folgt nach der Release-Freigabe. Die Kompatibilitätsprüfung umfasst WordPress 7.2 RC5; sie ersetzt keine Prüfung des kommenden finalen Core-Releases.
 
+[English](README.md) · [Deutsch](README-de.md) · [Website](https://deckerwebplugins.com/de/plugins/multisite-toolbar-additions/) · [Download](https://github.com/deckerweb/multisite-toolbar-additions/releases/latest) · [Fragen nach Themen](https://github.com/deckerweb/multisite-toolbar-additions/wiki/FAQ-Deutsch)
 
-[English](README.md) · [Deutsch](README-de.md) · [Download](https://github.com/deckerweb/multisite-toolbar-additions/releases/latest) · [Fragen nach Themen](https://github.com/deckerweb/multisite-toolbar-additions/wiki/FAQ-Deutsch)
+![Einstellungen auf einer einzelnen WordPress-Website: Toolbar-Menü, Sichtbarkeit, Position und Tiefe.](assets/screenshots/settings-de.png)
+
+Einstellungen auf einer einzelnen WordPress-Website: Toolbar-Menü, Sichtbarkeit, Position und Tiefe.
 
 ## Inhalt
 
@@ -25,17 +29,22 @@ Multisite Toolbar Additions habe ich 2012 für meinen eigenen Bedarf entwickelt.
 ## Auf einen Blick
 
 - Wähle Quellwebsite und Menü unabhängig vom Theme. Zeige Haupteinträge einzeln oder gruppiere sie unter dem Menünamen. Eine eigene Beschriftung ist optional.
-- Wähle zuerst/zuletzt, vor/nach einem Bezugseintrag oder die rechte Seite. Zeige das Menü im Frontend, im Admin oder in beiden. Wähle eine bis zehn Kindebenen oder alle. Fehlt der Bezugseintrag, erscheint das Menü am Ende.
+- Wähle zuerst/zuletzt, vor/nach einem Bezugseintrag oder die rechte Seite. Zeige das Menü im Frontend, im WP-Admin oder in beiden. Wähle eine bis zehn Kindebenen oder alle. Fehlt der Bezugseintrag, erscheint das Menü am Ende.
 - Plugins und Themes stehen im Website-Toolbar-Menü direkt nacheinander, auch in Multisite. Ergänzungen unter Neu stehen am Ende und besitzen unabhängige Schalter: Plugins an, Themes aus. Beide ZIP-Admin-Untermenüs sind standardmäßig an. Upload-Links verwenden die verfügbaren gemeinsamen Upload-Seiten oder eigene Seiten mit Drag-and-drop und begrenzter Metadatenvorschau; WordPress übernimmt die Installation.
 - Nutze eine netzwerkweite Menüquelle mit optionaler Sichtbarkeit für Website-Administratoren. Gemeinsame Menüs dürfen nur Super-Administratoren bearbeiten. Zielseiten-Rechte gelten weiterhin; zusätzliche Website-Verknüpfungen sind begrenzt.
 - Library 1.3.0 bietet kuratierte Plugins mit Voraussetzungs-/Prüfsummenprüfung und optionalen Online-Katalogupdates. Updater 2.4.0 nutzt normale WordPress-Updates. Assets sind lokal; es gibt keine Telemetrie.
 - Prüfe die Menüstruktur mit ausgewählter Tiefe und Gruppierung ohne Speichern. Eine kompakte Übersicht erklärt Sichtbarkeit, Positionierung und verwendete Uploader. Fehlende Quellen und auf der aktuellen Seite fehlende Toolbar-Bezugseinträge werden erläutert.
-- Aktives DevKit Pro, WP Debug Toolkit und WP Admin Cleaner erscheinen in einer kompakten Gruppe unter dem Website-Eintrag der Toolbar. Geprüfte Modul- und Einstellungslinks sind nur für Administratoren und Super-Administratoren sichtbar. Zugriffsbeschränkungen der Plugins bleiben erhalten. Die Gruppe lässt sich unter dem Website-Eintrag oder rechts mit einem von drei eigenen Icons platzieren. Ihr Name ist anpassbar. WP Debug Toolkit öffnet zuerst seinen eingerichteten Debug Viewer mit dem konfigurierten Slug; die Plugin-Einstellungen bleiben direkt erreichbar.
-- Der deckerweb Katalog erscheint bei Verfügbarkeit unter Neu und Toolbar-Einstellungen. Library-Einstellungen bleiben auch bei ausgeblendetem Katalog erreichbar. Multisite-Verknüpfungen benötigen einen netzwerkaktiven Host und passende Berechtigungen.
+- Aktives DevKit Pro, WP Debug Toolkit und WP Admin Cleaner erscheinen in einer kompakten Gruppe unter dem Website-Eintrag der Toolbar. Geprüfte Modul- und Einstellungslinks sind nur für Administratoren und Super-Administratoren sichtbar. Zugriffsbeschränkungen der Plugins bleiben erhalten. Die Gruppe lässt sich unter dem Website-Eintrag oder rechts mit einem von drei eigenen Icons platzieren. Ihr Name ist anpassbar. WP Debug Toolkit öffnet zuerst seinen eingerichteten Debug Viewer mit dem konfigurierten Slug; die Plugin-Einstellungen bleiben direkt erreichbar. Site Essentials ab 1.1.0 ergänzt diese Gruppe um Einstellungen, PHP-Speicher/Systeminformationen, Upload-Limits und Website-Prüfungen; die Links erscheinen nur bei aktivem Plugin und verfügbarem Ziel. Netzwerkeinstellungen erfordern zusätzlich Netzwerkaktivierung und passende Berechtigungen.
+- Der deckerweb Katalog erscheint bei Verfügbarkeit unter Neu → Plugin installieren unterhalb von Plugin-ZIP hochladen sowie unter Toolbar-Einstellungen. Library-Einstellungen bleiben auch bei ausgeblendetem Katalog erreichbar. Multisite-Verknüpfungen benötigen einen netzwerkaktiven Host und passende Berechtigungen.
+- Wähle ein veröffentlichtes Block-Navigationsmenü, auch wenn es kein Template verwendet. Links, Startseitenlinks und Untermenüs werden zu nativen Toolbar-Einträgen. Suche, Logos, Seitenlisten und beliebige Blöcke werden nicht ausgeführt; die Diagnose erklärt übersprungene Inhalte. Die Navigation verwaltest du mit dem nativen Website-Editor, soweit verfügbar. Ein eigenständiges, leeres Menü lässt sich direkt in den Einstellungen anlegen; Header und Template-Zuordnungen werden nicht verändert. Sehr große oder zu tief verschachtelte Quellen werden mit einem Hinweis gestoppt. Ist der Schutzgraph in Multisite unvollständig, können Website-Administratoren Navigationsobjekte auf der gemeinsamen Quellwebsite vorübergehend nicht bearbeiten; ein Super-Administrator kann die Quelle vereinfachen oder korrigieren.
+- Blende erkannte Werkzeuge einzeln ein oder aus. Hauptschalter und WordPress-Berechtigungen gelten weiterhin. Die bisherige Unterstützung bleibt erhalten.
+- Exportiere übertragbare Einstellungen als JSON, prüfe einen Import und wähle ein Zielmenü. Website-/Menü-IDs und Assistenz-Freigaben werden nicht übertragen. Parallele Änderungen führen zu einem Vergleich, der deine Eingaben erhält.
+- Optionale Verknüpfungen in der nativen Befehlspalette öffnen Einstellungen, Menübearbeitung und berechtigte Upload-/Systemseiten. Die optionale rein lesende Diagnose über deckerweb Abilities benötigt WordPress ab 6.9 und eine ausdrückliche Aktivierung. Sie liefert Status und Gründe, keine Menüinhalte, und kann nichts installieren oder verändern.
+- Acht eigene lokale SVG-Icons stehen zur Auswahl. Behalte Text, kombiniere Icon und Text oder zeige ein Icon mit zugänglicher Beschriftung. Verfügbar am gemeinsamen Eintrag oder bei einem Menü mit genau einem Stamm-Eintrag.
 
 ## Installation und erste Schritte
 
-Benötigt WordPress 6.7+ und PHP 8.2+. Installiere die veröffentlichte ZIP über Plugins → Installieren → Plugin hochladen. Öffne Einstellungen → Toolbar-Erweiterungen. Bei Netzwerkaktivierung verwende Netzwerkverwaltung → Einstellungen → Toolbar-Erweiterungen. Einzelaktivierung verwendet die Einstellungsseite der aktiven Website; Netzwerkeinstellungen benötigen weiterhin einen Super-Administrator. Der optionale Katalog-Installer benötigt PHP ZipArchive. Prüfe eigene 3.x-Snippets vor einem großen Upgrade.
+Benötigt WordPress 6.7+ und PHP 8.2+. Installiere die veröffentlichte ZIP über Plugins → Installieren → Plugin hochladen. Öffne Einstellungen → Toolbar-Erweiterungen. Bei Netzwerkaktivierung verwende Netzwerk-Admin → Einstellungen → Toolbar-Erweiterungen. Einzelaktivierung verwendet die Einstellungsseite der aktiven Website; Netzwerkeinstellungen benötigen weiterhin einen Super-Administrator. Der optionale Katalog-Installer benötigt PHP ZipArchive. Prüfe eigene 3.x-Snippets vor einem großen Upgrade.
 
 ## Hauptfunktionen
 
@@ -45,13 +54,13 @@ Wähle Quellwebsite und Menü unabhängig vom Theme. Zeige Haupteinträge einzel
 
 ### Position, Sichtbarkeit und Tiefe
 
-Wähle zuerst/zuletzt, vor/nach einem Bezugseintrag oder die rechte Seite. Zeige das Menü im Frontend, im Admin oder in beiden. Wähle eine bis zehn Kindebenen oder alle. Fehlt der Bezugseintrag, erscheint das Menü am Ende.
+Wähle zuerst/zuletzt, vor/nach einem Bezugseintrag oder die rechte Seite. Zeige das Menü im Frontend, im WP-Admin oder in beiden. Wähle eine bis zehn Kindebenen oder alle. Fehlt der Bezugseintrag, erscheint das Menü am Ende.
 
 ### Upload-Verknüpfungen
 
 Plugins und Themes stehen im Website-Toolbar-Menü direkt nacheinander, auch in Multisite. Ergänzungen unter Neu stehen am Ende und besitzen unabhängige Schalter: Plugins an, Themes aus. Beide ZIP-Admin-Untermenüs sind standardmäßig an. Upload-Links verwenden die verfügbaren gemeinsamen Upload-Seiten oder eigene Seiten mit Drag-and-drop und begrenzter Metadatenvorschau; WordPress übernimmt die Installation.
 
-### Multisite-Verwaltung
+### Multisite-Admin
 
 Nutze eine netzwerkweite Menüquelle mit optionaler Sichtbarkeit für Website-Administratoren. Gemeinsame Menüs dürfen nur Super-Administratoren bearbeiten. Zielseiten-Rechte gelten weiterhin; zusätzliche Website-Verknüpfungen sind begrenzt.
 
@@ -65,21 +74,41 @@ Prüfe die Menüstruktur mit ausgewählter Tiefe und Gruppierung ohne Speichern.
 
 ### Admin-Werkzeuge
 
-Aktives DevKit Pro, WP Debug Toolkit und WP Admin Cleaner erscheinen in einer kompakten Gruppe unter dem Website-Eintrag der Toolbar. Geprüfte Modul- und Einstellungslinks sind nur für Administratoren und Super-Administratoren sichtbar. Zugriffsbeschränkungen der Plugins bleiben erhalten. Die Gruppe lässt sich unter dem Website-Eintrag oder rechts mit einem von drei eigenen Icons platzieren. Ihr Name ist anpassbar. WP Debug Toolkit öffnet zuerst seinen eingerichteten Debug Viewer mit dem konfigurierten Slug; die Plugin-Einstellungen bleiben direkt erreichbar.
+Aktives DevKit Pro, WP Debug Toolkit und WP Admin Cleaner erscheinen in einer kompakten Gruppe unter dem Website-Eintrag der Toolbar. Geprüfte Modul- und Einstellungslinks sind nur für Administratoren und Super-Administratoren sichtbar. Zugriffsbeschränkungen der Plugins bleiben erhalten. Die Gruppe lässt sich unter dem Website-Eintrag oder rechts mit einem von drei eigenen Icons platzieren. Ihr Name ist anpassbar. WP Debug Toolkit öffnet zuerst seinen eingerichteten Debug Viewer mit dem konfigurierten Slug; die Plugin-Einstellungen bleiben direkt erreichbar. Site Essentials ab 1.1.0 ergänzt diese Gruppe um Einstellungen, PHP-Speicher/Systeminformationen, Upload-Limits und Website-Prüfungen; die Links erscheinen nur bei aktivem Plugin und verfügbarem Ziel. Netzwerkeinstellungen erfordern zusätzlich Netzwerkaktivierung und passende Berechtigungen.
 
 ### Library-Verknüpfungen
 
-Der deckerweb Katalog erscheint bei Verfügbarkeit unter Neu und Toolbar-Einstellungen. Library-Einstellungen bleiben auch bei ausgeblendetem Katalog erreichbar. Multisite-Verknüpfungen benötigen einen netzwerkaktiven Host und passende Berechtigungen.
+Der deckerweb Katalog erscheint bei Verfügbarkeit unter Neu → Plugin installieren unterhalb von Plugin-ZIP hochladen sowie unter Toolbar-Einstellungen. Library-Einstellungen bleiben auch bei ausgeblendetem Katalog erreichbar. Multisite-Verknüpfungen benötigen einen netzwerkaktiven Host und passende Berechtigungen.
+
+### Gespeicherte Block-Navigation
+
+Wähle ein veröffentlichtes Block-Navigationsmenü, auch wenn es kein Template verwendet. Links, Startseitenlinks und Untermenüs werden zu nativen Toolbar-Einträgen. Suche, Logos, Seitenlisten und beliebige Blöcke werden nicht ausgeführt; die Diagnose erklärt übersprungene Inhalte. Die Navigation verwaltest du mit dem nativen Website-Editor, soweit verfügbar. Ein eigenständiges, leeres Menü lässt sich direkt in den Einstellungen anlegen; Header und Template-Zuordnungen werden nicht verändert. Sehr große oder zu tief verschachtelte Quellen werden mit einem Hinweis gestoppt. Ist der Schutzgraph in Multisite unvollständig, können Website-Administratoren Navigationsobjekte auf der gemeinsamen Quellwebsite vorübergehend nicht bearbeiten; ein Super-Administrator kann die Quelle vereinfachen oder korrigieren.
+
+### Einzelne Integrationen steuern
+
+Blende erkannte Werkzeuge einzeln ein oder aus. Hauptschalter und WordPress-Berechtigungen gelten weiterhin. Die bisherige Unterstützung bleibt erhalten.
+
+### Einstellungen übertragen und Konflikte erkennen
+
+Exportiere übertragbare Einstellungen als JSON, prüfe einen Import und wähle ein Zielmenü. Website-/Menü-IDs und Assistenz-Freigaben werden nicht übertragen. Parallele Änderungen führen zu einem Vergleich, der deine Eingaben erhält.
+
+### Befehlspalette und optionale Assistenz
+
+Optionale Verknüpfungen in der nativen Befehlspalette öffnen Einstellungen, Menübearbeitung und berechtigte Upload-/Systemseiten. Die optionale rein lesende Diagnose über deckerweb Abilities benötigt WordPress ab 6.9 und eine ausdrückliche Aktivierung. Sie liefert Status und Gründe, keine Menüinhalte, und kann nichts installieren oder verändern.
+
+### Dein Toolbar-Icon
+
+Acht eigene lokale SVG-Icons stehen zur Auswahl. Behalte Text, kombiniere Icon und Text oder zeige ein Icon mit zugänglicher Beschriftung. Verfügbar am gemeinsamen Eintrag oder bei einem Menü mit genau einem Stamm-Eintrag.
 
 ## FAQ
 
 ### Ist Multisite erforderlich?
 
-Nein. Einzelne WordPress-Websites und Multisite-Netzwerke werden beide seit der ersten Veröffentlichung 2012 unterstützt. Auch auf einer einzelnen Website sind das konfigurierbare Toolbar-Menü, Plugin-/Theme-ZIP-Uploader, Menüvorschau und Einstellungen nutzbar. In Multisite kommen Netzwerkverwaltung und gemeinsame Menüs hinzu.
+Nein. Einzelne WordPress-Websites und Multisite-Netzwerke werden beide seit der ersten Veröffentlichung 2012 unterstützt. Auch auf einer einzelnen Website sind das konfigurierbare Toolbar-Menü, Plugin-/Theme-ZIP-Uploader, Menüvorschau und Einstellungen nutzbar. In Multisite kommen Netzwerk-Admin und gemeinsame Menüs hinzu.
 
 ### Wie wähle ich das Toolbar-Menü?
 
-Erstelle ein normales Navigationsmenü und wähle Quellwebsite und Menü in den Einstellungen. Netzwerkaktivierung verwendet standardmäßig die Haupt-Website; Einzelaktivierung die aktive Website. Aktiviere das Plugin auf der Quellwebsite oder netzwerkweit, damit der Schutz des gemeinsamen Menüs greifen kann. Die alte Menüposition mstba_menu bleibt als Rückfalllösung erhalten.
+Erstelle ein normales Navigationsmenü und wähle Quellwebsite und Menü in den Einstellungen. Netzwerkaktivierung verwendet standardmäßig die Haupt-Website; Einzelaktivierung die aktive Website. Aktiviere das Plugin auf der Quellwebsite oder netzwerkweit, damit der Schutz des gemeinsamen Menüs greifen kann. Die bisherige Toolbar-Zuweisung mstba_menu bleibt als Rückfalllösung erhalten.
 
 ### Kann ich Position und Sichtbarkeit ändern?
 
@@ -105,16 +134,53 @@ Deaktivierung erhält alle Einstellungen und WordPress-Menüs. Deinstallation le
 
 ## Screenshots
 
-![Einstellungen auf einer einzelnen WordPress-Website: Toolbar-Menü, Sichtbarkeit, Position und Tiefe.](assets/screenshots/settings-de.png)
-
-Einstellungen auf einer einzelnen WordPress-Website: Toolbar-Menü, Sichtbarkeit, Position und Tiefe.
-
 ![Toolbar-Menüvorschau und wirksame Einstellungen auf einer einzelnen WordPress-Website.](assets/screenshots/preview-de.png)
 
 Toolbar-Menüvorschau und wirksame Einstellungen auf einer einzelnen WordPress-Website.
 
+![Gespeicherte Block-Navigation auswählen oder ein eigenständiges Menü anlegen, ohne den Website-Header zu verändern.](assets/screenshots/navigation-de.png)
+
+Gespeicherte Block-Navigation auswählen oder ein eigenständiges Menü anlegen, ohne den Website-Header zu verändern.
+
+![Eines von acht eigenen Icons auswählen und mit der Beschriftung des Toolbar-Eintrags kombinieren.](assets/screenshots/icons-de.png)
+
+Eines von acht eigenen Icons auswählen und mit der Beschriftung des Toolbar-Eintrags kombinieren.
+
+![Einstellungen exportieren oder einen JSON-Import vor der Übernahme prüfen.](assets/screenshots/transfer-de.png)
+
+Einstellungen exportieren oder einen JSON-Import vor der Übernahme prüfen.
+
+![Eine Plugin-ZIP mit klaren Schritten für Auswahl, Prüfung und Installation hochladen.](assets/screenshots/uploader-de.png)
+
+Eine Plugin-ZIP mit klaren Schritten für Auswahl, Prüfung und Installation hochladen.
+
 ## Changelog
 
+
+### 4.3.0 · 2026-12-07
+
+- **Neu:** Site-Essentials-Verknüpfungen unter Admin-Werkzeuge öffnen Einstellungen, PHP-Speicher und Systeminformationen, Upload-Limits und Website-Prüfungen. Berechtigte Netzwerkadministratoren erreichen zusätzlich die Netzwerkeinstellungen.
+- **Neu:** Gespeicherte Block-Navigation kann ohne Einbindung in ein Website-Template als Toolbar-Quelle gewählt werden.
+- **Neu:** Einzeln auswählen, welche Plugin-Integrationen in der Toolbar erscheinen.
+- **Neu:** Übertragbare Einstellungen als JSON exportieren und einen Import vor der Übernahme prüfen.
+- **Neu:** Optionale Verknüpfungen in der nativen WordPress-Befehlspalette.
+- **Neu:** Optionale rein lesende Assistenz-Diagnose über deckerweb Abilities, standardmäßig deaktiviert.
+- **Neu:** Eigenständige Block-Navigation direkt in den Toolbar-Einstellungen anlegen, ohne Header oder Templates zu verändern.
+- **Neu:** Acht eigene SVG-Icons und die Darstellung als Text, Icon und Text oder nur Icon für einen gemeinsamen Toolbar-Eintrag oder einen einzelnen Stamm-Eintrag.
+- **Verbessert:** Plugin-Informationen verlinken auf die passende englische oder deutsche Produktwebsite.
+- **Verbessert:** Das Netzwerkmenü Neu verwendet das native SVG-Plus-Icon von WordPress 7.2 und behält den Rückfall für ältere WordPress-Versionen.
+- **Verbessert:** Die Sichtbarkeitsdiagnose erklärt übersprungene Menüeinträge und persönliche Toolbar-Einstellungen.
+- **Verbessert:** Zielhinweise unterscheiden Verknüpfungen zum WP-Admin und zum Netzwerk-Admin.
+- **Verbessert:** Klarere Beschriftungen für Menüquelle und bisherige Toolbar-Zuweisung sowie einheitliche Bezeichnung WP-Admin.
+- **Verbessert:** Die Plugins-Seite bietet native Plugin-Details und sprachabhängige Newsletter-Links.
+- **Verbessert:** Der Admin-Footer verlinkt auf das Repository und den sprachabhängigen Newsletter.
+- **Verbessert:** Die Auswertung von Block-Navigation nutzt Ergebnisse innerhalb der Anfrage erneut und begrenzt Gesamtgröße, Referenzen und Traversierung. Unvollständige Referenzgraphen erweitern keine Bearbeitungsrechte.
+- **Behoben:** Der deckerweb Plugin-Katalog steht unter Neu → Plugin installieren unterhalb von Plugin-ZIP hochladen und beachtet die Sichtbarkeit des Plugin-Eintrags.
+- **Behoben:** Gruppierte Toolbar-Menüs und Admin-Werkzeuge sind per Tastatur erreichbar und lassen sich mit Enter öffnen.
+- **Behoben:** Gleichzeitige Einstellungsänderungen werden vor dem Speichern erkannt, auch bei der ersten Einrichtung einer Website oder eines Netzwerks. Ein Vergleich erhält deine Eingaben.
+- **Behoben:** Die bisherige gemeinsame Toolbar-Menüzuweisung bleibt erhalten, wenn ein Website-Administrator andere Menüpositionen speichert.
+- **Behoben:** Die Liste übertragbarer Felder wird bei der Importübernahme erneut durchgesetzt, getrennt von der Bestätigung vollständiger Einstellungskonflikte.
+- **Behoben:** Datenbank-Lesefehler werden von fehlenden Einstellungen unterschieden und stoppen die Speicherung vor dem Schreibzugriff.
 
 ### 4.2.2 · 2026-11-08
 
@@ -166,12 +232,6 @@ Toolbar-Menüvorschau und wirksame Einstellungen auf einer einzelnen WordPress-W
 - **Neu:** Die Toolbar bleibt im Vollbildmodus des Block-Editors verfügbar.
 - **Neu:** Verknüpfungen für Git Updater und DevKit Pro werden unterstützt; Git Updater kann dieses Plugin installieren und aktualisieren.
 - **Verbessert:** Deutsche Sprachdateien enthalten native PHP-Übersetzungskataloge.
-
-### 3.0.0 · 2025-03
-
-- **Verbessert:** Die Verwaltungsverknüpfungen verwenden eine kleinere Auswahl aktueller Integrationen.
-- **Sonstiges:** Das eingeschränkte Website-Administrator-Menü, veraltete Integrationen und die frühere Empfehlungs-Library wurden entfernt; das gemeinsame Super-Administrator-Menü bleibt erhalten.
-- **Sonstiges:** Der Vertrieb wechselte von WordPress.org zur direkten ZIP-Installation und GitHub.
 
 [Vollständiger Verlauf](docs/CHANGELOG-de.md)
 

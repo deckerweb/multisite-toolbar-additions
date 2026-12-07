@@ -2,6 +2,33 @@
 
 [English](Changelog-English.md) · [Deutsch](Changelog-Deutsch.md)
 
+**Release preparation:** Version 4.3.0 is prepared for approval. The latest published release remains [4.2.2](https://github.com/deckerweb/multisite-toolbar-additions/releases/tag/v4.2.2). The 4.3.0 download will follow after release approval. Compatibility checks include WordPress 7.2 RC5; this does not certify the forthcoming final Core release.
+
+### 4.3.0 · 2026-12-07
+
+- **New:** Site Essentials shortcuts in Admin Tools open settings, PHP memory and system information, upload limits and website checks. Eligible network administrators can also open its network settings.
+- **New:** Saved block navigation can be selected as a toolbar source without being placed in a website template.
+- **New:** Choose which individual plugin integrations appear in the toolbar.
+- **New:** Export portable settings as JSON and review an import before applying it.
+- **New:** Optional shortcuts in the native WordPress command palette.
+- **New:** Optional read-only assistant diagnostics through deckerweb Abilities, disabled by default.
+- **New:** Create independent block navigation directly in toolbar settings without changing a header or template.
+- **New:** Eight original SVG icons and text, icon-and-text or icon-only display for a shared toolbar entry or a single menu root.
+- **Improved:** Plugin information links lead to the appropriate English or German product website.
+- **Improved:** The network New menu uses WordPress 7.2’s native SVG plus icon while retaining its fallback on older WordPress versions.
+- **Improved:** Visibility diagnostics explain skipped menu entries and personal toolbar preferences.
+- **Improved:** Destination hints distinguish WP-Admin from Network Admin links.
+- **Improved:** Clearer menu-source and legacy-assignment labels; consistent WP-Admin terminology.
+- **Improved:** The Plugins screen offers native plugin details and localized newsletter links.
+- **Improved:** The admin footer links to the repository and localized newsletter.
+- **Improved:** Block-navigation parsing reuses request-local results and enforces cumulative byte, reference and traversal limits. Incomplete graphs never expand edit permissions.
+- **Fixed:** The deckerweb Plugin Catalog appears beneath Upload plugin ZIP in New → Install Plugin and respects the Plugin addition’s visibility setting.
+- **Fixed:** Grouped toolbar menus and Admin Tools can be reached by keyboard and opened with Enter.
+- **Fixed:** Concurrent settings changes are detected before saving, including first-time site and network setup. A comparison preserves your inputs.
+- **Fixed:** Preserve the previous shared toolbar-menu assignment when a site administrator saves other menu locations.
+- **Fixed:** Enforce the portable-field allowlist again when applying an import, separately from complete settings-conflict review.
+- **Fixed:** Distinguish database read failures from missing settings and stop before writing.
+
 ### 4.2.2 · 2026-11-08
 
 - **Fixed:** Update deckerweb Library to 1.3.0 and Updater to 2.4.0, with catalog-independent updates, bounded downloads and stricter package checks.

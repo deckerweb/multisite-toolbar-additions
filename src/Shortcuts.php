@@ -38,6 +38,14 @@ final class Shortcuts {
 	public function new_last() {
 		global $wp_admin_bar;
 		if ( ! $wp_admin_bar ) { return; }
+		// Keep our catalog directly after our ZIP shortcut, including after late additions.
+		foreach ( [ 'ddw-mstba-addnew_plugin-upload', 'ddw-mstba-new-library' ] as $id ) {
+			$child = $wp_admin_bar->get_node( $id );
+			if ( $child && 'ddw-mstba-addnew_plugin' === $child->parent ) {
+				$wp_admin_bar->remove_node( $id );
+				$wp_admin_bar->add_node( (array) $child );
+			}
+		}
 		foreach ( [ 'ddw-mstba-addnew_plugin', 'ddw-mstba-addnew_theme' ] as $id ) {
 			$node = $wp_admin_bar->get_node( $id );
 			if ( $node ) { $wp_admin_bar->remove_node( $id ); $wp_admin_bar->add_node( (array) $node ); }
@@ -106,7 +114,8 @@ final class Shortcuts {
 		 */
 		if ( is_network_admin() && (bool) apply_filters( 'mstba_filter_display_network_new_content', true ) ) {
 			if ( ! $bar->get_node( 'new-content' ) ) {
-				$bar->add_node( [ 'id' => 'new-content', 'title' => '<span class="ab-icon" aria-hidden="true"></span><span class="ab-label">' . esc_html__( 'New (Network)', 'multisite-toolbar-additions' ) . '</span>', 'href' => network_admin_url( 'site-new.php' ) ] );
+				// Core 7.2 renders the registered SVG; earlier versions retain the empty-span Dashicon fallback.
+				$bar->add_node( [ 'id' => 'new-content', 'icon' => 'core-admin/plus', 'title' => '<span class="ab-icon" aria-hidden="true"></span><span class="ab-label">' . esc_html__( 'New (Network)', 'multisite-toolbar-additions' ) . '</span>', 'href' => network_admin_url( 'site-new.php' ) ] );
 			}
 			$this->link( $bar, 'new-site', 'new-content', __( 'Website', 'multisite-toolbar-additions' ), network_admin_url( 'site-new.php' ), 'create_sites' );
 			$this->link( $bar, 'new-user', 'new-content', __( 'User (Network)', 'multisite-toolbar-additions' ), network_admin_url( 'user-new.php' ), 'create_users' );
@@ -169,7 +178,7 @@ final class Shortcuts {
 		if ( ! wp_is_block_theme() ) { $this->link( $bar, 'navmenus-locations', 'ddw-mstba-navmenus', __( 'Menu Locations', 'multisite-toolbar-additions' ), admin_url( 'nav-menus.php?action=locations' ), 'edit_theme_options' ); }
 		if ( $this->settings->get( 'menu_edit_links' ) && current_user_can( 'edit_theme_options' ) ) {
 			foreach ( wp_get_nav_menus() as $menu ) { $this->link( $bar, 'edit-menu-' . $menu->term_id, 'ddw-mstba-navmenus', $menu->name, add_query_arg( [ 'action' => 'edit', 'menu' => $menu->term_id ], admin_url( 'nav-menus.php' ) ), 'edit_theme_options' ); }
-			$this->link( $bar, 'edit-toolbar-menu', 'ddw-mstba-navmenus', __( 'Shared Toolbar Menu', 'multisite-toolbar-additions' ), get_admin_url( $this->settings->source(), 'nav-menus.php' ) );
+			$this->link( $bar, 'edit-toolbar-menu', 'ddw-mstba-navmenus', __( 'Shared Toolbar Menu', 'multisite-toolbar-additions' ), ('block'===$this->settings->get('menu_type') ? (BlockNavigation::editor_url($this->settings->source()) ?: Admin::url()) : get_admin_url($this->settings->source(),'nav-menus.php')) );
 		}
 		$this->link( $bar, 'site-health', $root, __( 'Site Health', 'multisite-toolbar-additions' ), admin_url( 'site-health.php' ), 'view_site_health_checks' );
 		$this->link( $bar, 'site-health-info', 'ddw-mstba-site-health', __( 'Debug Information', 'multisite-toolbar-additions' ), admin_url( 'site-health.php?tab=debug' ), 'view_site_health_checks' );

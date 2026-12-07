@@ -1,6 +1,6 @@
 # Copyright © 2012–2026 David Decker – DECKERWEB. GPL-2.0-or-later.
 msgid ""
-msgstr "Project-Id-Version: Multisite Toolbar Additions 4.2.2\nReport-Msgid-Bugs-To: https://github.com/deckerweb/multisite-toolbar-additions/issues\nPOT-Creation-Date: 2026-10-21 16:00+0200\nPO-Revision-Date: 2026-10-21 16:00+0200\nLast-Translator: David Decker – DECKERWEB\nLanguage-Team: German\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: de_DE\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr "Project-Id-Version: Multisite Toolbar Additions 4.3.0\nReport-Msgid-Bugs-To: https://github.com/deckerweb/multisite-toolbar-additions/issues\nPOT-Creation-Date: 2026-12-07 12:00+0100\nPO-Revision-Date: 2026-12-07 12:00+0100\nLast-Translator: David Decker – DECKERWEB\nLanguage-Team: German\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: de_DE\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Archive verification"
 msgstr "Archivprüfung"
@@ -902,7 +902,7 @@ msgid "Admin Tools"
 msgstr "Admin-Werkzeuge"
 
 msgid "Administration only"
-msgstr "Nur in der Verwaltung"
+msgstr "Nur im WP-Admin"
 
 msgid "Administrators"
 msgstr "Administratoren"
@@ -1070,7 +1070,7 @@ msgid "First on the left"
 msgstr "Links an erster Stelle"
 
 msgid "Frontend and administration"
-msgstr "Website und Verwaltung"
+msgstr "Website und WP-Admin"
 
 msgid "Frontend only"
 msgstr "Nur auf der Website"
@@ -1202,7 +1202,7 @@ msgid "Network Themes"
 msgstr "Netzwerk-Themes"
 
 msgid "Network administration and network New menu"
-msgstr "Netzwerkverwaltung und Netzwerk-Menü „Neu“"
+msgstr "Netzwerk-Admin und Netzwerk-Menü „Neu“"
 
 msgid "Network-activate this plugin or activate it on the source website before selecting that menu."
 msgstr "Aktiviere dieses Plugin netzwerkweit oder auf der Quellwebsite, bevor du deren Menü auswählst."
@@ -1217,7 +1217,7 @@ msgid "No reachable root entries exist. Check the parent relationships in the Wo
 msgstr "Es sind keine erreichbaren Haupteinträge vorhanden. Prüfe die übergeordneten Einträge im WordPress-Menü."
 
 msgid "No source menu is available. Choose an existing menu, or assign one to the legacy toolbar location."
-msgstr "Es ist kein Quellmenü verfügbar. Wähle ein bestehendes Menü oder weise eines der bisherigen Toolbar-Menüposition zu."
+msgstr "Es ist kein Quellmenü verfügbar. Wähle ein bestehendes Menü oder verwende die bisherige Toolbar-Zuweisung."
 
 msgid "Off by default. Deactivation keeps your data. Uninstall always clears this plugin’s update cache. This option deletes toolbar settings for this site or network; WordPress menus, installed plugins and shared Library data are not deleted by it."
 msgstr "Standardmäßig aus. Deaktivierung erhält deine Daten. Deinstallation leert immer den Updatecache dieses Plugins. Diese Option löscht Toolbar-Einstellungen für diese Website bzw. das Netzwerk; WordPress-Menüs, installierte Plugins und gemeinsame Library-Daten werden dadurch nicht gelöscht."
@@ -1481,7 +1481,7 @@ msgid "This release requires a newer WordPress or PHP version. The installed ver
 msgstr "Dieses Release benötigt eine neuere WordPress- oder PHP-Version. Die installierte Version bleibt erhalten."
 
 msgid "This site-only activation manages network toolbar settings from this website. Network-activate this plugin to use its Library in Network Admin."
-msgstr "Bei dieser Einzelaktivierung verwaltest du die Netzwerk-Toolbar-Einstellungen von dieser Website aus. Aktiviere das Plugin netzwerkweit, um seine Library in der Netzwerkverwaltung zu nutzen."
+msgstr "Bei dieser Einzelaktivierung verwaltest du die Netzwerk-Toolbar-Einstellungen von dieser Website aus. Aktiviere das Plugin netzwerkweit, um seine Library in der Netzwerk-Admin zu nutzen."
 
 msgid "This view describes the saved settings. The preview does not change your menu, grant access to destinations, or override personal toolbar visibility."
 msgstr "Diese Ansicht zeigt die gespeicherten Einstellungen. Die Vorschau verändert dein Menü nicht, erteilt keine Zugriffsrechte auf verlinkte Seiten und setzt die persönliche Toolbar-Sichtbarkeit nicht außer Kraft."
@@ -1490,7 +1490,7 @@ msgid "Toolbar Additions"
 msgstr "Toolbar-Erweiterungen"
 
 msgid "Toolbar Menu (legacy location)"
-msgstr "Toolbar-Menü (bisherige Menüposition)"
+msgstr "Toolbar-Menü (bisherige Zuweisung)"
 
 msgid "Toolbar Settings"
 msgstr "Toolbar-Einstellungen"
@@ -1505,7 +1505,7 @@ msgid "Toolbar settings"
 msgstr "Toolbar-Einstellungen"
 
 msgid "Toolbox"
-msgstr "Werkzeugkasten"
+msgstr "Werkzeugkoffer"
 
 msgid "Tools icon"
 msgstr "Icon der Werkzeuge"
@@ -1610,7 +1610,7 @@ msgid "Website"
 msgstr "Website"
 
 msgid "Website administration, content types and Site Health"
-msgstr "Website-Verwaltung, Inhaltstypen und Website-Zustand"
+msgstr "WP-Admin, Inhaltstypen und Website-Zustand"
 
 msgid "Website name"
 msgstr "Website-Name"
@@ -1659,3 +1659,375 @@ msgstr "Library-Einstellungen"
 
 msgid "Shared uploader"
 msgstr "Gemeinsamer Uploader"
+
+msgid "PHP Memory and System Information"
+msgstr "PHP-Speicher und Systeminformationen"
+
+msgid "Upload Limits"
+msgstr "Upload-Limits"
+
+msgid "Website Checks"
+msgstr "Website-Prüfungen"
+
+msgid "Check previous result"
+msgstr "Vorheriges Ergebnis prüfen"
+
+msgid "Creates a proposal only; does not apply the domain change. Give review_url to the user for personal review in their signed-in browser. Never open or submit the confirmation on their behalf. After confirmation call the matching -apply ability with proposal_id and one stable 32-character lowercase hexadecimal request_id."
+msgstr "Erstellt nur einen Vorschlag und wendet die fachliche Änderung noch nicht an. Gib review_url zur persönlichen Prüfung im angemeldeten Browser an den Benutzer weiter. Öffne oder bestätige das Formular niemals für ihn. Rufe nach seiner Bestätigung die zugehörige -apply-Funktion mit proposal_id und einer gleichbleibenden request_id aus 32 kleinen Hexzeichen auf."
+
+msgid "Applies only the exact proposal previously confirmed by the user in their browser. Keep the same request_id for retries. On uncertain outcome query the matching -result ability; never create or execute a replacement change automatically."
+msgstr "Wendet ausschließlich den zuvor im Browser bestätigten Vorschlag an. Verwende bei Wiederholungen dieselbe request_id. Frage bei unklarem Ausgang die zugehörige -result-Funktion ab; erstelle oder führe nicht automatisch eine Ersatzänderung aus."
+
+msgid "Checks a previous application attempt using its original proposal_id and request_id. Never repeats the domain change. An indeterminate outcome requires review rather than another application attempt."
+msgstr "Prüft einen bisherigen Anwendungsversuch mit dessen ursprünglicher proposal_id und request_id. Wiederholt die fachliche Änderung niemals. Ein unklarer Ausgang erfordert Prüfung statt eines weiteren Anwendungsversuchs."
+
+msgid "Too many proposals. Please wait before creating another."
+msgstr "Zu viele Vorschläge. Bitte warte, bevor du einen weiteren erstellst."
+
+msgid "This operation is not permitted for the current account and website."
+msgstr "Dieser Vorgang ist für das aktuelle Konto und diese Website nicht erlaubt."
+
+msgid "The request contains invalid values."
+msgstr "Die Anfrage enthält ungültige Werte."
+
+msgid "The operation could not be completed."
+msgstr "Der Vorgang konnte nicht abgeschlossen werden."
+
+msgid "The operation returned an invalid result."
+msgstr "Der Vorgang hat ein ungültiges Ergebnis zurückgegeben."
+
+msgid "The proposed change could not be stored."
+msgstr "Der Änderungsvorschlag konnte nicht gespeichert werden."
+
+msgid "The state changed. Create and review a new proposal."
+msgstr "Der Zustand hat sich geändert. Erstelle einen neuen Vorschlag und prüfe ihn."
+
+msgid "The confirmation is missing, expired or already used."
+msgstr "Die Bestätigung fehlt, ist abgelaufen oder bereits verwendet worden."
+
+msgid "The outcome is uncertain. Do not repeat the change without checking its result."
+msgstr "Das Ergebnis ist unklar. Prüfe das Ergebnis, bevor du die Änderung erneut veranlasst."
+
+msgid "Review proposed change"
+msgstr "Änderungsvorschlag prüfen"
+
+msgid "Review the exact changes below. Confirmation permits this proposal once and does not execute it."
+msgstr "Prüfe die folgenden konkreten Änderungen. Die Bestätigung erlaubt diesen Vorschlag einmalig und führt ihn noch nicht aus."
+
+msgid "I approve exactly this proposed change."
+msgstr "Ich stimme genau dieser vorgeschlagenen Änderung zu."
+
+msgid "Confirm proposal"
+msgstr "Vorschlag bestätigen"
+
+msgid "Cancel proposal"
+msgstr "Vorschlag verwerfen"
+
+msgid "The proposal is confirmed. It has not been applied."
+msgstr "Der Vorschlag ist bestätigt. Er wurde noch nicht angewendet."
+
+msgid "The proposal was cancelled. Nothing was applied."
+msgstr "Der Vorschlag wurde verworfen. Es wurde nichts angewendet."
+
+msgid "Setting"
+msgstr "Einstellung"
+
+msgid "Before"
+msgstr "Bisher"
+
+msgid "After"
+msgstr "Danach"
+
+msgid "Effects"
+msgstr "Auswirkungen"
+
+msgid "Please note"
+msgstr "Bitte beachten"
+
+msgid "Valid until"
+msgstr "Gültig bis"
+
+msgid "Apply confirmed change"
+msgstr "Bestätigte Änderung anwenden"
+
+msgid "A circular navigation reference was skipped."
+msgstr "Ein zyklischer Navigationsverweis wurde übersprungen."
+
+msgid "Add shortcuts to the WordPress command palette"
+msgstr "Verknüpfungen zur WordPress-Befehlspalette hinzufügen"
+
+msgid "All detected integration links are disabled by the main switch."
+msgstr "Alle erkannten Integrationslinks sind durch den Hauptschalter deaktiviert."
+
+msgid "Allow read-only assistant diagnostics"
+msgstr "Rein lesende Assistenz-Diagnose erlauben"
+
+msgid "Assistant access is optional and requires WordPress 6.9 or newer. It cannot change settings, menus or installations."
+msgstr "Der Assistenz-Zugang ist optional und benötigt WordPress ab 6.9. Er kann keine Einstellungen, Menüs oder Installationen verändern."
+
+msgid "Block navigation"
+msgstr "Block-Navigation"
+
+msgid "Classic menu"
+msgstr "Klassisches Menü"
+
+msgid "Configure toolbar"
+msgstr "Toolbar konfigurieren"
+
+msgid "Currently saved"
+msgstr "Aktuell gespeichert"
+
+msgid "Destination menu"
+msgstr "Zielmenü"
+
+msgid "Detected"
+msgstr "Erkannt"
+
+msgid "Download settings JSON"
+msgstr "Einstellungen als JSON herunterladen"
+
+msgid "Edit toolbar source menu"
+msgstr "Quellmenü der Toolbar bearbeiten"
+
+msgid "Choose a valid MSTBA settings JSON file, at most 64 KB."
+msgstr "Wähle eine gültige MSTBA-Einstellungsdatei im JSON-Format mit höchstens 64 KB."
+
+msgid "Choose which detected tools may appear. The main integrations switch, target permissions and availability still apply."
+msgstr "Wähle, welche erkannten Werkzeuge erscheinen dürfen. Der Hauptschalter, die Zugriffsrechte und die Verfügbarkeit gelten weiterhin."
+
+msgid "Export preferences without menu IDs, website IDs or assistant grants. Import first shows a comparison and uses the configured source website; choose its destination menu before saving."
+msgstr "Exportiert Einstellungen ohne Menü-IDs, Website-IDs oder Assistenz-Freigaben. Der Import zeigt zuerst einen Vergleich und verwendet die eingestellte Quellwebsite. Wähle deren Zielmenü vor dem Speichern."
+
+msgid "Hidden by your integration preferences: %s"
+msgstr "Durch deine Integrationsauswahl ausgeblendet: %s"
+
+msgid "Home"
+msgstr "Startseite"
+
+msgid "I reviewed the current settings and want to save these changes."
+msgstr "Ich habe die aktuellen Einstellungen geprüft und möchte diese Änderungen speichern."
+
+msgid "Individual integrations"
+msgstr "Einzelne Integrationen"
+
+msgid "Integration"
+msgstr "Integration"
+
+msgid "Manage block navigation"
+msgstr "Block-Navigation verwalten"
+
+msgid "Network administration"
+msgstr "Netzwerk-Admin"
+
+msgid "No"
+msgstr "Nein"
+
+msgid "Not detected"
+msgstr "Nicht erkannt"
+
+msgid "Only super administrators may see this menu."
+msgstr "Nur Super-Administratoren dürfen dieses Menü sehen."
+
+msgid "Preview import"
+msgstr "Importvorschau"
+
+msgid "No settings have changed yet. Review the differences and choose the destination menu."
+msgstr "Bisher wurde nichts geändert. Prüfe die Unterschiede und wähle das Zielmenü."
+
+msgid "Read toolbar configuration status and visibility reasons. Does not expose menu contents or change anything."
+msgstr "Toolbar-Konfiguration und Gründe für die Sichtbarkeit lesen. Gibt keine Menüinhalte preis und verändert nichts."
+
+msgid "Review and confirm these changes first."
+msgstr "Prüfe und bestätige diese Änderungen zuerst."
+
+msgid "Review toolbar settings"
+msgstr "Toolbar-Einstellungen prüfen"
+
+msgid "Save reviewed changes"
+msgstr "Geprüfte Änderungen speichern"
+
+msgid "Settings JSON (maximum 64 KB)"
+msgstr "Einstellungsdatei im JSON-Format (höchstens 64 KB)"
+
+msgid "Settings changed in another tab or session. Your inputs are preserved below. Compare them before saving."
+msgstr "Die Einstellungen wurden in einem anderen Tab oder einer anderen Sitzung geändert. Deine Eingaben stehen weiterhin unten. Vergleiche sie vor dem Speichern."
+
+msgid "Show"
+msgstr "Anzeigen"
+
+msgid "Show website and network destination hints"
+msgstr "Hinweise auf Website- und Netzwerkziele anzeigen"
+
+msgid "Some menu entries have missing parents or circular relationships and are skipped."
+msgstr "Einige Menüeinträge haben fehlende übergeordnete Einträge oder zyklische Zuordnungen und werden übersprungen."
+
+msgid "Some navigation entries have no usable label or link and are skipped."
+msgstr "Einige Navigationseinträge haben keine verwendbare Beschriftung oder Verknüpfung und werden übersprungen."
+
+msgid "Some navigation targets or referenced menus are missing or unavailable."
+msgstr "Einige Navigationsziele oder verknüpfte Menüs fehlen oder sind nicht verfügbar."
+
+msgid "Some submenu entries are hidden by the configured depth limit."
+msgstr "Einige Untermenüeinträge sind durch die eingestellte Menütiefe ausgeblendet."
+
+msgid "Status"
+msgstr "Status"
+
+msgid "The block navigation exceeded a safe parsing limit. Simplify the menu."
+msgstr "Die Block-Navigation überschreitet eine sichere Verarbeitungsgrenze. Vereinfache das Menü."
+
+msgid "The custom toolbar menu is disabled."
+msgstr "Das eigene Toolbar-Menü ist deaktiviert."
+
+msgid "The menu is restricted to the configured frontend or administration context."
+msgstr "Das Menü ist auf den eingestellten Website- oder WP-Admin-Kontext begrenzt."
+
+msgid "This block menu contains unsupported blocks. Only links and submenus appear in the toolbar."
+msgstr "Dieses Block-Menü enthält nicht unterstützte Blöcke. Nur Verknüpfungen und Untermenüs erscheinen in der Toolbar."
+
+msgid "Toolbar diagnostics"
+msgstr "Toolbar-Diagnose"
+
+msgid "Transfer settings"
+msgstr "Einstellungen übertragen"
+
+msgid "Website administration"
+msgstr "WP-Admin"
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "Your changes"
+msgstr "Deine Änderungen"
+
+msgid "Your profile hides the toolbar on the frontend. Check your profile preference."
+msgstr "Dein Profil blendet die Toolbar im Frontend aus. Prüfe deine Profileinstellung."
+
+msgid "Comfort and assistant access"
+msgstr "Komfort und Assistenz-Zugang"
+
+msgid "Menu source type"
+msgstr "Art der Menüquelle"
+
+msgid "Creating navigation…"
+msgstr "Block-Navigation wird angelegt…"
+
+msgid "The navigation could not be created. Your toolbar settings have not changed."
+msgstr "Die Navigation konnte nicht angelegt werden. Deine Toolbar-Einstellungen wurden nicht verändert."
+
+msgid "Navigation created and selected in the menu list. Save your toolbar settings to use it. Header and templates remain unchanged."
+msgstr "Die Navigation wurde angelegt und in der Menüauswahl ausgewählt. Speichere die Toolbar-Einstellungen, um sie zu verwenden. Header und Templates bleiben unverändert."
+
+msgid "Edit this block navigation"
+msgstr "Diese Block-Navigation bearbeiten"
+
+msgid "Enter a navigation name of at most 100 characters."
+msgstr "Gib einen Namen mit höchstens 100 Zeichen ein."
+
+msgid "The source theme does not provide the native navigation editor."
+msgstr "Das Theme der Quellwebsite stellt den nativen Navigationseditor nicht bereit."
+
+msgid "Create new block navigation"
+msgstr "Neue Block-Navigation anlegen"
+
+msgid "Create an independent empty menu. No header or template will be changed."
+msgstr "Legt ein eigenständiges, leeres Menü an. Header und Templates werden nicht verändert."
+
+msgid "Navigation name"
+msgstr "Name der Navigation"
+
+msgid "Create navigation"
+msgstr "Navigation anlegen"
+
+msgid "Creating navigation here requires JavaScript. You can also use the native navigation editor."
+msgstr "Zum Anlegen an dieser Stelle wird JavaScript benötigt. Du kannst auch den nativen Navigationseditor verwenden."
+
+msgid "Manage classic menus"
+msgstr "Klassische Menüs verwalten"
+
+msgid "Website and WP-Admin"
+msgstr "Website und WP-Admin"
+
+msgid "WP-Admin only"
+msgstr "Nur im WP-Admin"
+
+msgid "WP-Admin"
+msgstr "WP-Admin"
+
+msgid "Network Admin"
+msgstr "Netzwerk-Admin"
+
+msgid "WP-Admin, content types and Site Health"
+msgstr "WP-Admin, Inhaltstypen und Website-Zustand"
+
+msgid "Network Admin and network New menu"
+msgstr "Netzwerk-Admin und Netzwerk-Menü „Neu“"
+
+msgid "The menu is restricted to the configured website or WP-Admin context."
+msgstr "Das Menü ist auf den eingestellten Website- oder WP-Admin-Kontext begrenzt."
+
+msgid "Toolbar Menu (previous assignment)"
+msgstr "Toolbar-Menü (bisherige Zuweisung)"
+
+msgid "No source menu is available. Choose an existing menu, or use the previous toolbar assignment."
+msgstr "Es ist kein Quellmenü verfügbar. Wähle ein bestehendes Menü oder verwende die bisherige Toolbar-Zuweisung."
+
+msgid "Menu source"
+msgstr "Menüquelle"
+
+msgid "Use the menu from the previous toolbar assignment"
+msgstr "Menü aus bisheriger Toolbar-Zuweisung verwenden"
+
+msgid "Choose a menu directly. Existing setups from version 3.x can continue to use their previous toolbar assignment."
+msgstr "Wähle ein Menü direkt aus. Für bestehende Einrichtungen aus Version 3.x kannst du weiterhin die bisherige Toolbar-Zuweisung verwenden."
+
+msgid "Toolbar icon"
+msgstr "Toolbar-Icon"
+
+msgid "Main item display"
+msgstr "Darstellung des Haupteintrags"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "Icon and text"
+msgstr "Icon und Text"
+
+msgid "Icon only"
+msgstr "Nur Icon"
+
+msgid "Control center"
+msgstr "Schaltzentrale"
+
+msgid "Menu tree"
+msgstr "Menübaum"
+
+msgid "Rocket"
+msgstr "Rakete"
+
+msgid "Bookmark"
+msgstr "Lesezeichen"
+
+msgid "Network"
+msgstr "Netzwerk"
+
+msgid "Star"
+msgstr "Stern"
+
+msgid "An icon appears on the shared toolbar item or the only root item in your menu. Menus with several root items keep their text labels."
+msgstr "Das Icon erscheint am gemeinsamen Toolbar-Eintrag oder am einzigen Stamm-Eintrag deines Menüs. Bei mehreren Stamm-Einträgen bleiben die Textbeschriftungen erhalten."
+
+msgid "This menu has several root items. Its toolbar entries use text without an icon."
+msgstr "Dieses Menü hat mehrere Stamm-Einträge. Seine Toolbar-Einträge erscheinen deshalb als Text ohne Icon."
+
+msgid "View details"
+msgstr "Details anzeigen"
+
+msgid "GitHub repository"
+msgstr "GitHub-Repository"
+
+msgid "Newsletter"
+msgstr "Newsletter"
+
+msgid "The settings could not be read from the database. Nothing was saved. Please try again."
+msgstr "Die Einstellungen konnten nicht aus der Datenbank gelesen werden. Es wurde nichts gespeichert. Bitte versuche es erneut."

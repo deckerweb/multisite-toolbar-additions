@@ -20,13 +20,13 @@ final class Settings {
 	 */
 	public static function defaults() {
 		return [
-			'enabled' => true, 'source_site' => 0, 'menu_id' => 0, 'context' => 'both',
+			'enabled' => true, 'source_site' => 0, 'menu_id' => 0, 'menu_type' => 'classic', 'context' => 'both',
 			'audience' => 'administrators', 'position' => 'last', 'anchor' => 'site-name',
-			'child_depth' => 0, 'layout' => 'original', 'label' => '',
+			'menu_display' => 'text', 'menu_icon' => 'compass', 'child_depth' => 0, 'layout' => 'original', 'label' => '',
 			'network_links' => true, 'site_links' => true, 'subsite_links' => true,
 			'subsite_limit' => 25, 'menu_edit_links' => true, 'integrations' => true,
 			'admin_tools_position' => 'site', 'admin_tools_label' => '', 'admin_tools_icon' => 'toolbox',
-			'resources' => true, 'file_editors' => false, 'fullscreen' => true,
+			'disabled_integrations' => [], 'commands' => false, 'context_hints' => true, 'assistance_read' => false, 'resources' => true, 'file_editors' => false, 'fullscreen' => true,
 			'new_plugins' => true, 'new_themes' => false, 'plugin_zip_submenu' => true, 'theme_zip_submenu' => true, 'upload_menu_defaults' => 1, 'delete_data' => false,
 		];
 	}
@@ -115,10 +115,10 @@ final class Settings {
 	public function sanitize( $input ) {
 		$input = is_array( $input ) ? $input : [];
 		$out = self::defaults();
-		foreach ( [ 'enabled', 'network_links', 'site_links', 'subsite_links', 'menu_edit_links', 'integrations', 'resources', 'file_editors', 'fullscreen', 'new_plugins', 'new_themes', 'plugin_zip_submenu', 'theme_zip_submenu', 'delete_data' ] as $key ) {
+		foreach ( [ 'enabled', 'network_links', 'site_links', 'subsite_links', 'menu_edit_links', 'integrations', 'resources', 'file_editors', 'fullscreen', 'new_plugins', 'new_themes', 'plugin_zip_submenu', 'theme_zip_submenu', 'delete_data', 'commands', 'context_hints', 'assistance_read' ] as $key ) {
 			$out[ $key ] = isset( $input[ $key ] ) && in_array( $input[ $key ], [ '1', 1, true ], true );
 		}
-		foreach ( [ 'context' => [ 'both', 'admin', 'frontend' ], 'audience' => [ 'administrators', 'site_administrators' ], 'position' => [ 'first', 'last', 'before', 'after', 'right' ], 'anchor' => [ 'wp-logo', 'my-sites', 'site-name', 'updates', 'new-content', 'comments' ], 'admin_tools_position' => [ 'site', 'right' ], 'admin_tools_icon' => [ 'toolbox', 'compass', 'sliders' ], 'layout' => [ 'original', 'grouped' ] ] as $key => $allowed ) {
+		foreach ( [ 'menu_display' => [ 'text', 'both', 'icon' ], 'menu_icon' => array_keys(ToolbarIcon::paths()), 'menu_type' => [ 'classic', 'block' ], 'context' => [ 'both', 'admin', 'frontend' ], 'audience' => [ 'administrators', 'site_administrators' ], 'position' => [ 'first', 'last', 'before', 'after', 'right' ], 'anchor' => [ 'wp-logo', 'my-sites', 'site-name', 'updates', 'new-content', 'comments' ], 'admin_tools_position' => [ 'site', 'right' ], 'admin_tools_icon' => [ 'toolbox', 'compass', 'sliders' ], 'layout' => [ 'original', 'grouped' ] ] as $key => $allowed ) {
 			if ( isset( $input[ $key ] ) && is_string( $input[ $key ] ) && in_array( $input[ $key ], $allowed, true ) ) {
 				$out[ $key ] = $input[ $key ];
 			}
@@ -128,6 +128,10 @@ final class Settings {
 				$out[ $key ] = absint( $input[ $key ] );
 			}
 		}
+		$selection = $input['menu_id'] ?? '';
+		if ( is_string($selection) && preg_match('/^block:([1-9][0-9]*)$/D',$selection,$match) ) { $out['menu_type']='block'; $out['menu_id']=(int)$match[1]; }
+		$out['disabled_integrations'] = array_values(array_unique(array_filter(array_map('sanitize_key',array_filter(array_slice(is_array($input['disabled_integrations']??null)?$input['disabled_integrations']:[],0,100),'is_string')))));
+		foreach (is_array($input['integration_choices']??null)?array_slice($input['integration_choices'],0,100,true):[] as $id=>$enabled) { if(!is_string($id)||sanitize_key($id)!==$id){continue;} $out['disabled_integrations']=array_values(array_diff($out['disabled_integrations'],[$id])); if(!in_array($enabled,['1',1,true],true)){$out['disabled_integrations'][]=$id;} }
 		$out['child_depth'] = min( 10, $out['child_depth'] );
 		$out['subsite_limit'] = max( 1, min( 100, $out['subsite_limit'] ) );
 		$out['label'] = isset( $input['label'] ) && is_string( $input['label'] ) ? sanitize_text_field( $input['label'] ) : $out['label'];
@@ -152,7 +156,7 @@ final class Settings {
  * @return bool Result described above.
  */
 static function () use ( $out ) {
-			return ! $out['menu_id'] || (bool) wp_get_nav_menu_object( $out['menu_id'] );
+			return 'block' === $out['menu_type'] ? BlockNavigation::valid((int)$out['menu_id']) : ( ! $out['menu_id'] || (bool) wp_get_nav_menu_object( $out['menu_id'] ) );
 		} );
 		if ( ! $valid ) {
 			return new \WP_Error( 'invalid_menu', __( 'The selected menu does not exist on the source website. Load its menus and choose again.', 'multisite-toolbar-additions' ) );

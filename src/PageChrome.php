@@ -10,6 +10,38 @@ defined( 'ABSPATH' ) || exit;
 
 /** Provide localized branding, navigation and local settings documentation. */
 final class PageChrome {
+	/** Return the newsletter destination for the loaded admin language. @return string */
+	public static function newsletter_url(): string {
+		$language = 1 === preg_match( '/^de(?:_|$)/i', determine_locale() ) ? 'de' : 'en';
+		return add_query_arg( [ 'source' => 'multisite-toolbar-additions', 'platform' => 'website', 'lang' => $language ], 'https://deckerwebplugins.com/' . $language . '/newsletter/' );
+	}
+
+	/**
+	 * Replace this plugin's website metadata with the native details dialog and newsletter.
+	 * @param string[] $links Existing metadata links.
+	 * @param string $file Plugin basename.
+	 * @return string[] Updated metadata links.
+	 */
+	public static function plugin_metadata_links( array $links, string $file ): array {
+		if ( plugin_basename( MSTBA_PLUGIN_FILE ) !== $file ) { return $links; }
+		if ( current_user_can( 'install_plugins' ) ) {
+			add_thickbox();
+			$url = add_query_arg( [ 'tab' => 'plugin-information', 'plugin' => 'multisite-toolbar-additions', 'TB_iframe' => 'true', 'width' => 600, 'height' => 550 ], network_admin_url( 'plugin-install.php' ) );
+			$details = '<a class="thickbox open-plugin-details-modal" data-title="Multisite Toolbar Additions" href="' . esc_url( $url ) . '">' . esc_html__( 'View details', 'multisite-toolbar-additions' ) . '</a>';
+			$replaced = false;
+			foreach ( $links as $key => $link ) {
+				if ( str_contains( $link, 'open-plugin-details-modal' ) || str_contains( $link, 'deckerwebplugins.com/en/plugins/multisite-toolbar-additions/' ) ) {
+					if ( ! $replaced ) { $links[ $key ] = $details; $replaced = true; } else { unset( $links[ $key ] ); }
+				}
+			}
+			if ( ! $replaced ) { $links[] = $details; }
+		}
+		$newsletter = esc_url( self::newsletter_url() );
+		foreach ( $links as $link ) { if ( str_contains( $link, $newsletter ) ) { return $links; } }
+		$links[] = '<a href="' . $newsletter . '">' . esc_html__( 'Newsletter', 'multisite-toolbar-additions' ) . '</a>';
+		return $links;
+	}
+
 	/**
 	 * Version local presentation files by content, including unpublished same-version test packages.
 	 * @param string $file Fixed asset basename supplied by this plugin.
@@ -43,9 +75,10 @@ final class PageChrome {
 	 * @return void No value; output or hooks are updated as described.
 	 */
 	public static function footer(): void {
-		if ( ! class_exists( '\Deckerweb\AdminFooter\V1\Footer' ) ) { require_once MSTBA_PLUGIN_DIR . 'includes/deckerweb-admin-footer-v1.php'; }
+		if ( ! class_exists( '\Deckerweb\AdminFooter\V1\StructuredFooterWithLinks' ) ) { require_once MSTBA_PLUGIN_DIR . 'includes/deckerweb-admin-footer-v1.php'; }
 		require_once MSTBA_PLUGIN_DIR . 'includes/deckerweb-changelog-v1.php';
 		$repo = 'https://github.com/deckerweb/multisite-toolbar-additions';
+		$language = 1 === preg_match( '/^de(?:_|$)/i', determine_locale() ) ? 'de' : 'en';
 		$german = in_array( determine_locale(), [ 'de_DE', 'de_DE_formal' ], true );
 		$file = 'de_DE_formal' === determine_locale() ? 'readme-de-formal.txt' : ( $german ? 'readme-de.txt' : 'readme.txt' );
 		$path = MSTBA_PLUGIN_DIR . $file;
@@ -57,11 +90,15 @@ final class PageChrome {
 		$changes = preg_match( '/^== Changelog ==\s*\R(.*?)(?=^== [^\r\n]+ ==\s*$|\z)/ms', $text, $match ) ? trim( $match[1] ) : '';
 		if ( is_string( $full_changes ) && $full_changes !== '' ) { $changes = trim( $full_changes ); }
 		$guide = $german ? 'Deutsch' : 'English';
-		\Deckerweb\AdminFooter\V1\StructuredFooter::render( [
+		\Deckerweb\AdminFooter\V1\StructuredFooterWithLinks::render( [
 			'id' => 'mstba', 'name' => 'Multisite Toolbar Additions', 'version' => MSTBA_PLUGIN_VERSION,
 			'version_label' => __( 'Version', 'multisite-toolbar-additions' ), 'about' => __( 'Plugin information', 'multisite-toolbar-additions' ),
 			'slogan' => __( 'Many sites. One move.', 'multisite-toolbar-additions' ), 'copyright' => '© 2012–2026',
-			'repository' => $repo, 'website' => __( 'Plugin website', 'multisite-toolbar-additions' ), 'close' => __( 'Close', 'multisite-toolbar-additions' ),
+			'repository' => 'https://deckerwebplugins.com/' . $language . '/plugins/multisite-toolbar-additions/', 'author_url' => 'https://deckerwebplugins.com/' . $language . '/', 'website' => __( 'Plugin website', 'multisite-toolbar-additions' ), 'close' => __( 'Close', 'multisite-toolbar-additions' ),
+			'links' => [
+				[ 'url' => $repo, 'label' => __( 'GitHub repository', 'multisite-toolbar-additions' ) ],
+				[ 'url' => self::newsletter_url(), 'label' => __( 'Newsletter', 'multisite-toolbar-additions' ) ],
+			],
 			'documents' => [
 				'changelog' => [ 'label' => __( 'Changelog', 'multisite-toolbar-additions' ), 'url' => $repo . '/wiki/Changelog-' . ( $guide === 'Deutsch' ? 'Deutsch' : 'English' ), 'text' => $changes ],
 				'documentation' => [ 'label' => __( 'Documentation', 'multisite-toolbar-additions' ), 'url' => $repo . '/wiki/' . $guide, 'text' => $text ],

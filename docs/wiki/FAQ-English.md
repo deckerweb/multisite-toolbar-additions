@@ -4,6 +4,10 @@
 
 For single WordPress sites and Multisite networks. Both have been supported since 2012.
 
+![Settings on a single WordPress site: toolbar menu, visibility, position and depth.](https://github.com/deckerweb/multisite-toolbar-additions/raw/master/assets/screenshots/settings-en.png)
+
+Settings on a single WordPress site: toolbar menu, visibility, position and depth.
+
 ## Getting started
 
 ### Is Multisite required?
@@ -43,6 +47,10 @@ Yes. The plugin respects WordPress’s user-profile preference for displaying th
 ### Does the menu preview save changes?
 
 No. It shows saved settings without JavaScript. With JavaScript, changing a menu control updates a signed read-only preview of unsaved values. Only Save changes persists settings. Preview entries do not navigate to destinations. The preview shows up to 200 entries without limiting the actual toolbar menu. The anchor check describes the current page, not all frontend or administration contexts. Use Save all changes in the sticky bar to apply settings. Changed form values are marked, and leaving or reloading warns before discarding them. Reverting edits clears the warning. The simplified dark toolbar model has keyboard-accessible expandable groups; the effective-settings summary follows it.
+
+### Can I use a block navigation menu that is not displayed on my website?
+
+Yes. Save a published navigation menu and select its Block navigation entry in MSTBA. It does not need a template assignment. Native links, Home links and submenus are supported. Other blocks are skipped and diagnosed. This controls toolbar visibility, not access to linked pages. To create one, open Create new block navigation in MSTBA, enter a name and confirm. It is selected as an unsaved preference; save toolbar settings separately. Use Edit this block navigation to add links in WordPress.
 
 ## Multisite and permissions
 
@@ -84,6 +92,10 @@ The bundled deckerweb Updater 2.4.0 checks this fixed public repository and cach
 
 Deactivation keeps all settings and WordPress menus. Uninstall clears this plugin’s update cache. Toolbar settings are retained unless the deletion option is enabled for that site or network. On physical removal every network’s own choice is respected. Shared Library cleanup runs only after its last installed host is removed, including inactive hosts; its own deletion option is separate. Installed plugins, navigation menus and foreign content remain untouched.
 
+### What does the settings transfer include?
+
+Portable preferences only. It excludes website/menu IDs, deletion preferences and assistant grants. Import first displays a comparison. It retains the configured destination website and asks you to choose its menu; it never creates or copies menus. JSON files are bounded to 64 KB and not retained.
+
 ## Compatibility and troubleshooting
 
 ### Which versions are supported?
@@ -101,6 +113,10 @@ Shortcuts depend on permissions, installed integrations, Multisite context and t
 ### How does performance scale with large networks?
 
 Menu data is reused within the request, sites are bounded by the configurable subsite limit, and frontend assets load only when needed. There is no full-network scan on every page. Exact speed still depends on your WordPress installation and other plugins.
+
+### Does assistant access allow changes?
+
+No. Explicitly enabling it exposes only mstba/toolbar-status through native WordPress Abilities (REST/MCP). It returns enabled state, source website, menu type and diagnostic reasons. It does not return menu contents or credentials and offers no writes, uploads or installation actions. Core 6.9+ is required for this optional feature; MSTBA remains usable on Core 6.7. No transport account or external connection is created.
 
 ## Support and security
 

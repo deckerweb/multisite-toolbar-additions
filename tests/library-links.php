@@ -21,10 +21,10 @@ try {
  ll_check(isset($links['settings'],$links['catalog']),'Both available for installer');
  ll_check(str_contains($links['catalog'],'plugin-install.php?tab=deckerweb'),'Native catalog tab');
  ll_check(str_contains($links['settings'],is_multisite()?'/network/settings.php':'/options-general.php'),'Correct administration scope');
- $bar=new WP_Admin_Bar();$bar->add_node(['id'=>'ddw-mstba-settings','title'=>'Settings']);$bar->add_node(['id'=>'new-content','title'=>'New']);
+ $bar=new WP_Admin_Bar();$bar->add_node(['id'=>'ddw-mstba-settings','title'=>'Settings']);$bar->add_node(['id'=>'new-content','title'=>'New']);$bar->add_node(['id'=>'ddw-mstba-addnew_plugin','parent'=>'new-content','title'=>'Plugin']);$bar->add_node(['id'=>'ddw-mstba-addnew_plugin-upload','parent'=>'ddw-mstba-addnew_plugin','title'=>'ZIP']);
  LibraryLinks::render($bar);
  ll_check($bar->get_node('ddw-mstba-library-settings')->parent==='ddw-mstba-settings','Settings nested beneath host entry');
- ll_check($bar->get_node('ddw-mstba-new-library')->parent==='new-content','Catalog beneath New');
+ ll_check($bar->get_node('ddw-mstba-new-library')->parent==='ddw-mstba-addnew_plugin','Catalog beneath Plugin installation');
  $bar->add_node(['id'=>'ddw-mstba-addnew_plugin','parent'=>'new-content','title'=>'Plugin']);$bar->add_node(['id'=>'ddw-mstba-addnew_theme','parent'=>'new-content','title'=>'Theme']);$bar->add_node(['id'=>'late-peer','parent'=>'new-content','title'=>'Peer']);
  $GLOBALS['wp_admin_bar']=$bar;(new Shortcuts(new Settings()))->new_last();$ids=array_keys($bar->get_nodes());
  ll_check(array_slice($ids,-2)===['ddw-mstba-addnew_plugin','ddw-mstba-addnew_theme'],'Plugin and theme additions remain last');

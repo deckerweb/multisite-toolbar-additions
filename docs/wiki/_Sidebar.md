@@ -1,5 +1,6 @@
 ## English
 
+- [Home](Home.md)
 - [Getting started](English.md#installation-and-first-steps)
 - [Guide](English.md)
 - [FAQ by topic](FAQ-English.md)
@@ -8,6 +9,7 @@
 
 ## Deutsch
 
+- [Startseite](Home.md)
 - [Erste Schritte](Deutsch.md#installation-und-erste-schritte)
 - [Anleitung](Deutsch.md)
 - [Fragen nach Themen](FAQ-Deutsch.md)

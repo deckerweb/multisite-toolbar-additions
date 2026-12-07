@@ -1,13 +1,13 @@
 <?php
 /**
  * Plugin Name: Multisite Toolbar Additions
- * Plugin URI: https://github.com/deckerweb/multisite-toolbar-additions
+ * Plugin URI: https://deckerwebplugins.com/en/plugins/multisite-toolbar-additions/
  * Description: Configurable WordPress toolbar menus and practical shortcuts for single sites and Multisite networks.
- * Version: 4.2.2
+ * Version: 4.3.0
  * Requires at least: 6.7
  * Requires PHP: 8.2
  * Author: David Decker – DECKERWEB
- * Author URI: https://github.com/deckerweb
+ * Author URI: https://deckerwebplugins.com/
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: multisite-toolbar-additions
@@ -20,7 +20,7 @@
  */
 
 defined( 'ABSPATH' ) || exit;
-define( 'MSTBA_PLUGIN_VERSION', '4.2.2' );
+define( 'MSTBA_PLUGIN_VERSION', '4.3.0' );
 define( 'MSTBA_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MSTBA_PLUGIN_FILE', __FILE__ );
 
@@ -51,6 +51,8 @@ try {
 } catch ( \Throwable $error ) {
 	$GLOBALS['mstba_library_unavailable'] = true;
 }
+
+Deckerweb\MultisiteToolbar\Assistance::register();
 
 add_action( 'plugins_loaded', /** Run the scoped WordPress callback without persisting settings.
  * @return void No return value.

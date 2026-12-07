@@ -8,9 +8,9 @@ parser.add_argument('--validation',action='store_true',help='Build a local test 
 args=parser.parse_args()
 root=Path(__file__).resolve().parents[1]
 out=Path(args.output or root/'dist').resolve();out.mkdir(parents=True,exist_ok=True)
-version=re.search(r'Version:\s*(\d+\.\d+\.\d+)',(root/'multisite-toolbar-additions.php').read_text()).group(1)
+version=re.search(r'^ \* Version: (\d+\.\d+\.\d+(?:-RC[1-9]\d*)?)$',(root/'multisite-toolbar-additions.php').read_text(),re.M).group(1)
 explicit={'multisite-toolbar-additions.php','uninstall.php','index.php','LICENSE','readme.txt','readme-de.txt','readme-de-formal.txt','SECURITY.md','SECURITY-de.md'}
-styles={'upload.css','upload.js','editor.css','toolbar.css','settings.css','settings.js','deckerweb-footer.css','deckerweb-footer.js'}
+styles={'commands.js','upload.css','upload.js','editor.css','toolbar.css','settings.css','settings.js','deckerweb-footer.css','deckerweb-footer.js'}
 brand={'FONT-LICENSE.txt','icon.svg','icon-128x128.png','icon-256x256.png',*[f'banner-{lang}-{size}.png' for lang in ('en','de') for size in ('772x250','1544x500')]}
 docs={'changelog.txt','changelog-de.txt','changelog-full.txt','changelog-full-de.txt',*[f'{name}{suffix}.md' for name in ('LIBRARIES','DATA','MIGRATION-4.0','RELEASE-POLICY','GLOSSARY') for suffix in ('','-de')]}
 files=sorted(p for p in root.rglob('*') if p.is_file() and not set(p.relative_to(root).parts)&{'.git','__pycache__','dist'} and out not in p.parents and p.name!='.DS_Store')

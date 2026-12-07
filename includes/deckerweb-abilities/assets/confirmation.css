@@ -1,0 +1,9 @@
+/* Local review view, no external dependencies. */
+#error-page { box-sizing: border-box; max-width: 760px; }
+#error-page .wp-die-message { min-width: 0; overflow-wrap: anywhere; }
+#error-page table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+#error-page th, #error-page td { text-align: start; vertical-align: top; padding: .6em; border-bottom: 1px solid #c3c4c7; overflow-wrap: anywhere; }
+#error-page label { display: inline-block; padding-block: .5em; }
+#error-page button { min-height: 44px; padding: .5em 1em; margin: .25em; font: inherit; cursor: pointer; }
+#error-page :focus-visible { outline: 2px solid #2271b1; outline-offset: 3px; }
+@media (max-width: 480px) { #error-page { margin: 1em; padding: 1em; width: auto; } }

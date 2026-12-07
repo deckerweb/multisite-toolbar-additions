@@ -10,15 +10,8 @@ defined( 'ABSPATH' ) || exit;
 
 /** Compact registry: loaded only for eligible users when integrations are enabled. */
 final class Integrations {
-	/**
-	 * Add capability-checked shortcuts for detected integrations and custom hooks.
-	 *
-	 * @param \WP_Admin_Bar $bar Toolbar instance receiving public nodes.
-	 * @return void No value; output or hooks are updated as described.
-	 */
-	public function render( $bar ) {
-		$site = $bar->get_node( 'site-name' ) ? 'site-name' : false;
-		$network = $bar->get_node( 'network-admin' ) ? 'network-admin' : false;
+	/** Return detected integration destinations without rendering or writing. @return array */
+	public static function destinations(): array {
 		$links = [];
 		if ( class_exists( 'Code_Snippets' ) || function_exists( 'Code_Snippets\\code_snippets' ) ) {
 			$links[] = [ 'codesnippets', __( 'Code Snippets', 'multisite-toolbar-additions' ), 'admin.php?page=snippets', 'manage_snippets', false ];
@@ -69,6 +62,19 @@ final class Integrations {
 			$links[] = [ 'widget-import', __( 'Import Widgets', 'multisite-toolbar-additions' ), 'tools.php?page=widget-settings-import', 'edit_theme_options', false ];
 		}
 		if ( class_exists( 'RestrictWidgets' ) ) { $links[] = [ 'restrict-widgets', 'Restrict Widgets', 'widgets.php#widgets-options', 'manage_widgets', false ]; }
+		return $links;
+	}
+
+	/**
+	 * Add capability-checked shortcuts for detected integrations and custom hooks.
+	 *
+	 * @param \WP_Admin_Bar $bar Toolbar instance receiving public nodes.
+	 * @return void No value; output or hooks are updated as described.
+	 */
+	public function render( $bar ) {
+		$site = $bar->get_node( 'site-name' ) ? 'site-name' : false;
+		$network = $bar->get_node( 'network-admin' ) ? 'network-admin' : false;
+		$links = self::destinations();
 		/**
 		 * Filter detected integration destinations before capability checks.
 		 *
@@ -77,12 +83,13 @@ final class Integrations {
 		 * @param array $links Destinations to amend and return; invalid rows are ignored.
 		 */
 		$links = apply_filters( 'mstba_integration_links', $links );
+		$disabled=(array)(new Settings())->get('disabled_integrations');
 		foreach ( is_array( $links ) ? $links : [] as $link ) {
 			if ( ! is_array( $link ) || count( $link ) !== 5 ) { continue; }
 			[ $id, $label, $path, $cap, $is_network ] = array_values( $link );
 			if ( ! is_string( $id ) || ! is_string( $label ) || ! is_string( $path ) || ! is_string( $cap ) || ! is_bool( $is_network ) ) { continue; }
 			$parent = $is_network ? $network : $site;
-			if ( ! $parent || ! current_user_can( $cap ) ) { continue; }
+			if ( in_array($id,$disabled,true) || ! $parent || ! current_user_can( $cap ) ) { continue; }
 			$group = $is_network ? 'ddw-mstba-networkextgroup' : 'ddw-mstba-siteextgroup';
 			$constant = $is_network ? 'MSTBA_DISPLAY_NETWORK_EXTEND_GROUP' : 'MSTBA_DISPLAY_SITE_EXTEND_GROUP';
 			if ( defined( $constant ) && ! constant( $constant ) ) { continue; }

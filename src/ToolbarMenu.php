@@ -39,7 +39,7 @@ final class ToolbarMenu {
 	 * @return void No value; output or hooks are updated as described.
 	 */
 	public function assets() {
-		if ( $this->visible() ) { wp_enqueue_style( 'mstba-toolbar', plugins_url( 'assets/toolbar.css', MSTBA_PLUGIN_FILE ), [ 'admin-bar' ], MSTBA_PLUGIN_VERSION ); }
+		if ( $this->visible() ) { wp_enqueue_style( 'mstba-toolbar', plugins_url( 'assets/toolbar.css', MSTBA_PLUGIN_FILE ), [ 'admin-bar' ], PageChrome::asset_version('toolbar.css') ); }
 	}
 
 	/**
@@ -97,8 +97,13 @@ final class ToolbarMenu {
 		if ( ! $items ) { return; }
 		$grouped = 'grouped' === $this->settings->get( 'layout' );
 		$right = 'right' === $this->settings->get( 'position' );
+		$decorate = in_array($this->settings->get('menu_display'),['both','icon'],true) && ToolbarIcon::eligible($grouped,$items);
+		$mode = $decorate ? $this->settings->get('menu_display') : 'text';
+		$icon = (string)$this->settings->get('menu_icon');
+		$icon_class = $decorate ? ' mstba-with-main-icon'.('icon'===$mode?' mstba-main-icon-only':'') : '';
 		if ( $grouped ) {
-			$bar->add_node( [ 'id' => 'mstba-menu', 'parent' => $right ? 'top-secondary' : false, 'title' => esc_html( $this->settings->get( 'label' ) ?: $this->menus->name() ), 'meta' => [ 'class' => 'mstba-menu mstba-root' ] ] );
+			// Use a native anchor toggle so Core also synchronizes aria-expanded on keyboard interaction.
+			$bar->add_node( [ 'id' => 'mstba-menu', 'parent' => $right ? 'top-secondary' : false, 'href' => '#', 'title' => $decorate ? wp_kses(ToolbarIcon::title((string)($this->settings->get('label') ?: $this->menus->name()),$mode,$icon),ToolbarIcon::tags()) : esc_html($this->settings->get('label') ?: $this->menus->name()), 'meta' => [ 'class' => 'mstba-menu mstba-root'.$icon_class, 'title'=>$decorate?wp_strip_all_tags((string)($this->settings->get('label') ?: $this->menus->name())):'', 'tabindex' => 0 ] ] );
 			$this->roots[] = 'mstba-menu';
 		}
 		foreach ( $items as [ $item, $depth ] ) {
@@ -110,8 +115,8 @@ final class ToolbarMenu {
 			$rel = array_map( 'sanitize_key', $rel );
 			if ( $target ) { $rel = array_merge( $rel, [ 'noopener', 'noreferrer' ] ); }
 			$bar->add_node( [
-				'id' => $id, 'parent' => $parent, 'title' => esc_html( $item->title ), 'href' => esc_url( $item->url ),
-				'meta' => [ 'target' => $target, 'rel' => implode( ' ', array_unique( $rel ) ), 'title' => (string) ( $item->attr_title ?? '' ), 'class' => 'mstba ' . ( ! $depth && ! $grouped ? 'mstba-root ' : '' ) . implode( ' ', $classes ) ],
+				'id' => $id, 'parent' => $parent, 'title' => (!$depth && !$grouped && $decorate) ? wp_kses(ToolbarIcon::title((string)$item->title,$mode,$icon),ToolbarIcon::tags()) : esc_html($item->title), 'href' => esc_url( $item->url ),
+				'meta' => [ 'target' => $target, 'rel' => implode( ' ', array_unique( $rel ) ), 'title' => (!$depth && !$grouped && $decorate)?wp_strip_all_tags((string)$item->title).(!empty($item->attr_title)?' — '.wp_strip_all_tags((string)$item->attr_title):''):(string)($item->attr_title??''), 'class' => 'mstba ' . ( ! $depth && ! $grouped ? 'mstba-root'.$icon_class.' ' : '' ) . implode( ' ', $classes ) ],
 			] );
 			if ( ! $depth && ! $grouped ) { $this->roots[] = $id; }
 		}
